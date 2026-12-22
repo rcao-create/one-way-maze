@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>One-way maze</title>
-<meta name="claude:search" content="A tiny browser game played on a maze that starts at 2x2 and grows with every win. You move a yellow dot from ENTR to EXIT, but can only cross walls in the direction their arrows point. Each maze has exactly one winning route. Landing in a dead end or going in a circle is game over, with a button to retry the same level. Straight white lines on black, in the spirit of the offline dinosaur game.">
+<meta name="claude:search" content="A small browser puzzle game on a maze of one-way arrows that grows every level. You move a yellow dot from ENTR to EXIT with three hearts, avoid little red devils and collect pentagram stars. Only one path survives with every star. A menu turns stars, enemies and rectangles on or off, and wrap, where edges of the same color are joined like portals. White lines on black.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
 <style>
@@ -11,7 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.35 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
-main{min-height:100%;max-width:480px;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+main{min-height:100%;max-width:640px;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -22,7 +22,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 h1{margin:0;font-size:32px;line-height:1.05;font-weight:400}
 header p{margin:0;color:var(--dim);white-space:nowrap}
 header b{color:var(--ink);font-weight:400;font-size:24px}
-#board{display:block;width:100%;height:min(100vw - 32px,448px,max(240px,100vh - 312px));touch-action:none;overflow:visible;user-select:none;-webkit-user-select:none}
+#board{display:block;width:100%;height:min(100vw - 32px,608px,max(240px,100vh - 356px));touch-action:pinch-zoom;overflow:visible;user-select:none;-webkit-user-select:none}
 #board path{fill:none;stroke:var(--ink);stroke-width:calc(5*var(--k,1));stroke-linecap:round;stroke-linejoin:round}
 #board text{fill:var(--ink);font-size:calc(58px*var(--t,1));text-anchor:middle}
 #board #trail{stroke:var(--dot);stroke-width:calc(6*var(--k,1))}
@@ -38,8 +38,19 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 <h1>One-way maze</h1>
 <p>Level <b id="level">1</b> &nbsp;Best <b id="best">1</b></p>
 </header>
+<style>
+#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px}
+#hud>span{display:flex;gap:3px;flex:1}#hud>span:last-child{justify-content:flex-end}
+#hud svg{width:25px;height:25px;overflow:visible;fill:none;stroke:var(--dead);stroke-width:2;stroke-linejoin:round;opacity:.55}
+#hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--dot)}
+#board .star{stroke:var(--dead);stroke-width:7}#board .star.got{stroke:var(--dot)}
+#board .devil{fill:var(--dead);stroke:var(--dead);stroke-width:9}#board .devil.hit{opacity:.35}
+#board .devil path{stroke:var(--dead);stroke-width:9}#board .devil .eyes{stroke:#000;stroke-width:9}
+#board text.num{font-size:54px}
+</style>
+<div id="hud"><span id="hearts" role="img"></span><span id="stars" role="img"></span></div>
 <svg id="board" viewBox="-8 -8 416 416" role="img" aria-label="Maze">
-<g id="walls"></g><path id="trail"/>
+<g id="walls"></g><g id="things"></g><path id="trail"/>
 <g id="dot"><g id="body"><circle r="25"/><path id="face"/></g></g>
 </svg>
 <style>
@@ -50,11 +61,13 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 button{font:inherit;color:var(--ink);background:#1d1d1c;border:3px solid var(--ink);border-radius:14px 18px 13px 20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{background:#4a4a46}
 button:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
-#redo{grid-area:1/3;border-color:transparent;background:none;color:var(--dim);line-height:1.1;text-decoration:underline;text-underline-offset:4px}
+#menu{grid-area:1/1}#redo{grid-area:1/3}
+#menu,#redo{padding:0;font-size:18px;line-height:1.1;border-color:transparent;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
 #pad svg{width:36px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #end{text-align:center}
 #end h2{margin:0 0 14px;font-size:52px;line-height:1;font-weight:400}
-#go{background:var(--dot);border-color:var(--dot);color:#000;font-size:26px;padding:10px 32px;min-height:56px}
+#go{background:var(--dot);border-color:var(--dot);color:#000;}
+#go,#retry{margin:0 6px;font-size:24px;padding:8px 20px;min-height:56px}
 #go:active{background:#fff}
 #go:focus-visible{outline-color:var(--ink)}
 .over #end h2{color:var(--dead)}
@@ -67,116 +80,326 @@ button:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
 <button data-d="L" aria-label="Left"><svg viewBox="0 0 36 36"><path d="M24 6 11 18 24 30"/></svg></button>
 <button data-d="D" aria-label="Down"><svg viewBox="0 0 36 36"><path d="M6 12 18 25 30 12"/></svg></button>
 <button data-d="R" aria-label="Right"><svg viewBox="0 0 36 36"><path d="M12 6 25 18 12 30"/></svg></button>
+<button id="menu">Menu</button>
 <button id="redo">Restart level</button>
 </div>
-<div id="end" hidden><h2 id="result"></h2><button id="go"></button></div>
+<div id="end" hidden><h2 id="result"></h2><button id="go"></button> <button id="retry">Try again</button></div>
 </div>
 </main>
+<style>
+dialog{width:min(100% - 32px,380px);padding:20px;color:var(--ink);background:#141413;border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 8px;font-size:32px;line-height:1.05;font-weight:400}
+dialog [role=switch]{display:grid;grid-template-columns:1fr 52px;align-items:center;gap:0 12px;width:100%;padding:10px 0;text-align:left;font-size:22px;line-height:1.2;background:none;border:0;border-radius:0}
+dialog small{grid-column:1;font-size:16px;color:var(--dim)}
+dialog i{grid-area:1/2/3/3;height:30px;border:3px solid var(--dim);border-radius:15px;padding:3px}
+dialog i::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--dim);transition:transform .15s}
+dialog [aria-checked=true] i{border-color:var(--dot);background:var(--dot)}
+dialog [aria-checked=true] i::before{background:#000;transform:translateX(22px)}
+#done{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#000;background:var(--dot);border-color:var(--dot)}
+</style>
+<dialog id="options" aria-labelledby="menu-title">
+<h2 id="menu-title">Menu</h2>
+<button role="switch" id="opt-stars">Stars<small>Collect them all for a perfect maze</small><i></i></button>
+<button role="switch" id="opt-enemies">Enemies<small>Devils that cost a heart, and 3 hearts</small><i></i></button>
+<button role="switch" id="opt-wrap">Wrap<small>Edges of the same color are joined</small><i></i></button>
+<button role="switch" id="opt-rect">Rectangular<small>Off makes random shapes</small><i></i></button>
+<button id="done">Done</button>
+</dialog>
 <script>
 {
 const $ = id => document.getElementById(id);
 
-// Cells are numbered left to right, top to bottom. A maze's edges say which way
-// each inner wall can be crossed: [from, to] pairs.
-const DRAWN = {cols:2, rows:2, start:0, exit:3, edges:[[0,1],[0,2],[1,3],[3,2]]};
-const MAX = 8; // biggest board that is still readable on a phone
-const exitsFrom = (m, c) => m.edges.filter(e => e[0] === c).map(e => e[1]);
+/* A maze is a list of squares, numbered left to right and top to bottom, plus edges.
+   An edge is [from, to, side you leave by, side you arrive on, glue].
+   glue is only there for wrapped edges: {color, n} says which door it is. */
+const DRAWN = {cols:2, rows:2, cells:[0,1,2,3], start:0, exit:3, stars:[1], devils:[],
+  edges:[[0,1,'R','L'],[0,2,'D','U'],[1,3,'D','U'],[3,2,'L','R']]};
+const MAX = 12;    // widest board that is still readable on a phone
+const HEARTS = 3;
+const DIRS = {U:[0,-1], D:[0,1], L:[-1,0], R:[1,0]};
+const TURN = {R:0, D:90, L:180, U:270};
+const COLORS = ['#2fe6cf','#ff5a4f','#3b93ff','#b066ff','#5be35b','#ff9a2e','#ff8ad8'];
+
 const rnd = n => Math.random() * n | 0;
 const shuffle = a => { for (let i = a.length; i-- > 1;) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const flip = e => { [e[0], e[1], e[2], e[3]] = [e[1], e[0], e[3], e[2]]; };
 
-// 2x2, 2x3, 3x3, 3x4, 4x4 ...
-function sizeFor(wins) { return [Math.min(MAX, 2 + (wins >> 1)), Math.min(MAX, 2 + (wins + 1 >> 1))]; }
+// ---------- board shapes ----------
 
-function around(c, cols, rows) {
-  const x = c % cols, out = [];
-  if (x > 0) out.push(c - 1);
-  if (x < cols - 1) out.push(c + 1);
-  if (c >= cols) out.push(c - cols);
-  if (c < cols * (rows - 1)) out.push(c + cols);
-  return out;
+// Boards are 2 wide, then 3, 4, 5 ... so the area grows as the square of the level.
+function sideFor(wins) { return Math.min(MAX, wins + 2); }
+
+function rectangle(side) {
+  return {cols:side, rows:side, cells:[...Array(side * side).keys()]};
 }
-/* Builds a maze with exactly one winning route:
-   - The route never runs beside itself, so it has no shortcuts.
-   - Every other cell is a trap or a decoy. Traps lead to dead ends or round in circles.
-     A trap can lead back to the route, but only to a square you must already have
-     visited, which is a circle and so game over.
-   - Decoys point into the route but can't be entered, so working back from EXIT is harder. */
-function trapsFrom(edges, kind, c) {
-  const seen = new Set([c]);
-  for (const q of seen) for (const e of edges) if (e[0] === q && kind[e[1]] === 'trap') seen.add(e[1]);
-  return seen;
+// A random connected shape with no holes and about side x side squares.
+function randomShape(side) {
+  const area = Math.min(100, side * side), box = Math.min(MAX, Math.ceil(side * 1.4)), N = box * box;
+  const beside = Array.from({length:N}, (_, c) => [c % box && c - 1, c % box < box - 1 && c + 1, c >= box && c - box, c < N - box && c + box]
+    .filter((k, i) => k !== false && (i || c % box)));
+  const on = new Set(), rim = new Set([(box >> 1) * box + (box >> 1)]);
+  while (on.size < area) {
+    const c = [...rim][rnd(rim.size)];
+    // Mostly fill corners in, sometimes stick out, so shapes are lumpy but not stringy.
+    if (on.size && beside[c].filter(k => on.has(k)).length < 2 && Math.random() > .3) continue;
+    on.add(c); rim.delete(c);
+    for (const k of beside[c]) if (!on.has(k)) rim.add(k);
+  }
+  // Anything empty that can't be reached from the rim of the box is a hole: fill it.
+  const all = [...Array(N).keys()];
+  const outside = new Set(all.filter(c => !on.has(c) && beside[c].length < 4));
+  for (const c of outside) for (const k of beside[c]) if (!on.has(k)) outside.add(k);
+  const cells = all.filter(c => !outside.has(c));
+  const xs = cells.map(c => c % box), ys = cells.map(c => c / box | 0);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), cols = Math.max(...xs) - x0 + 1, rows = Math.max(...ys) - y0 + 1;
+  return {cols, rows, cells:cells.map((c, i) => (ys[i] - y0) * cols + xs[i] - x0)};
 }
-function attempt(cols, rows) {
-  const n = cols * rows, near = c => around(c, cols, rows), route = [rnd(n)];
-  for (;;) {
+
+// All the places two squares meet, before arrows are chosen.
+function joins(shape, wrap) {
+  const {cols, rows, cells} = shape, has = new Set(cells), list = [], met = new Set();
+  const join = (a, b, da, db, glue) => { met.add(a + ',' + b).add(b + ',' + a); list.push(glue ? [a, b, da, db, glue] : [a, b, da, db]); };
+  for (const c of cells) {
+    if (c % cols < cols - 1 && has.has(c + 1)) join(c, c + 1, 'R', 'L');
+    if (has.has(c + cols)) join(c, c + cols, 'D', 'U');
+  }
+  if (!wrap) return list;
+  // Cut each pair of opposite sides into runs and glue most of them, some back to front.
+  const palette = shuffle([...COLORS.keys()]);
+  for (const [count, line, da, db] of [[rows, c => c / cols | 0, 'L', 'R'], [cols, c => c % cols, 'U', 'D']]) {
+    const longest = Math.ceil(count / 3);
+    for (let i = 0; i < count;) {
+      const len = Math.min(count - i, longest - rnd(Math.ceil(longest / 2))), flipped = len > 1 && Math.random() < .4;
+      const run = [];
+      for (let k = 0; k < len; k++) {
+        const first = cells.filter(c => line(c) === i + k), last = cells.filter(c => line(c) === i + (flipped ? len - 1 - k : k));
+        run.push([first[0], last[last.length - 1]]);
+      }
+      i += len;
+      if (!palette.length || Math.random() < .15 || run.some(([a, b]) => a === b || met.has(a + ',' + b))) continue;
+      const color = palette.pop();
+      run.forEach(([a, b], k) => join(a, b, da, db, {color, n:len > 1 ? k + 1 : 0}));
+    }
+  }
+  return list;
+}
+
+// ---------- the solver: how many ways survive AND collect every star? ----------
+// Stops at 2. Returns 99 if the search gets too long, so that maze is not used.
+function perfectWays(m, stars = m.stars) {
+  const out = []; for (const c of m.cells) out[c] = [];
+  for (const e of m.edges) out[e[0]].push(e[1]);
+  const devil = new Set(m.devils), on = new Set([m.start]);
+  let ways = 0, work = 0;
+  // Can EXIT and every missing star still be reached with the hearts left?
+  const hopeful = (c, hearts) => {
+    const seen = new Set([c]);
+    let layer = [c];
+    for (; hearts > 0 && layer.length; hearts--) {
+      const next = [];
+      for (const q of layer) if (q !== m.exit) for (const k of out[q]) if (!on.has(k) && !seen.has(k)) {
+        seen.add(k); (devil.has(k) ? next : layer).push(k);
+      }
+      layer = next;
+    }
+    return seen.has(m.exit) && stars.every(s => on.has(s) || seen.has(s));
+  };
+  const go = (c, hearts) => {
+    if (ways > 1 || work > 3000) return;
+    if (c === m.exit) { if (stars.every(s => on.has(s))) ways++; return; }
+    if (!hopeful(c, hearts)) return;
+    work++;
+    for (const k of out[c]) if (!on.has(k)) {
+      const left = hearts - devil.has(k);
+      if (left) { on.add(k); go(k, left); on.delete(k); }
+    }
+  };
+  go(m.start, HEARTS);
+  return work > 3000 ? 99 : ways;
+}
+
+// ---------- the generator ----------
+/* - The perfect route is drawn first and never runs beside itself.
+   - Trap zones can be entered from the route, but lead to dead ends or round in circles.
+   - Decoy zones are the reverse: they flow into the route, and above all into EXIT, but
+     nothing leads into them. Working backwards from EXIT, they look like the way.
+   - Stars go on the route. Devils go everywhere, at most two of them on the route.
+   - addShortcuts then opens other ways to EXIT that miss a star or cost too many hearts. */
+function attempt(shape, {wrap, stars:useStars, enemies}) {
+  const {cols, rows, cells} = shape, n = cells.length, edges = joins(shape, wrap);
+  const nb = []; for (const c of cells) nb[c] = [];
+  for (const [a, b] of edges) { nb[a].push(b); nb[b].push(a); }
+  const near = c => nb[c];
+
+  const longest = 1 + Math.round(n * (.3 + Math.random() * .2));
+  const route = [cells[rnd(n)]], at = [];
+  while (route.length < longest) {
     const c = route[route.length - 1];
     const next = near(c).filter(k => !route.includes(k) && near(k).every(q => q === c || !route.includes(q)));
     if (!next.length) break;
     route.push(next[rnd(next.length)]);
   }
-  if (route.length < 3) return null;
-  const kind = Array.from({length:n}, (_, c) => route.includes(c) ? 'route' : Math.random() < .3 ? 'decoy' : 'trap');
-  const rank = [];       // the order traps are walked in; arrows go from low to high
-  let count = 0;
-  const walk = c => { rank[c] = count++; for (const k of shuffle(near(c))) if (kind[k] !== 'route' && rank[k] === undefined) walk(k); };
-  for (const c of shuffle([...kind.keys()])) if (kind[c] !== 'route' && rank[c] === undefined) walk(c);
+  if (route.length < 4) return null;
+  route.forEach((c, i) => { at[c] = i; });
+  const start = route[0], exit = route[route.length - 1];
+
+  // Grow the decoy zones outwards from EXIT, plus a few from elsewhere on the route.
+  const kind = []; for (const c of cells) kind[c] = at[c] === undefined ? 'trap' : 'route';
+  const goal = Math.round((n - route.length) * (.35 + Math.random() * .2)), decoys = [];
+  const free = c => near(c).filter(k => kind[k] === 'trap');
+  while (decoys.length < goal) {
+    const from = !decoys.length ? [exit] : Math.random() < .12 ? route.slice(1) : decoys;
+    let rim = from.filter(c => free(c).length);
+    if (!rim.length) rim = [...route.slice(1), ...decoys].filter(c => free(c).length);
+    if (!rim.length) break;
+    const f = free(rim[rnd(rim.length)]), c = f[rnd(f.length)];
+    kind[c] = 'decoy'; decoys.push(c);
+  }
+
+  // Number each zone along a wandering walk. Arrows mostly run from low to high, which
+  // makes long corridors, and a quarter run backwards, which makes circles.
+  const rank = []; let count = 0;
+  const walk = c => { rank[c] = count++; for (const k of shuffle([...near(c)])) if (kind[k] === kind[c] && rank[k] === undefined) walk(k); };
+  for (const c of shuffle([...cells])) if (kind[c] !== 'route' && rank[c] === undefined) walk(c);
   const level = {decoy:0, route:1, trap:2};
-  const forward = (a, b) => kind[a] !== kind[b] ? level[kind[a]] < level[kind[b]]
-    : kind[a] === 'route' ? route.indexOf(a) < route.indexOf(b) : rank[a] < rank[b];
-  const edges = [];
-  for (let a = 0; a < n; a++) for (const b of near(a)) if (a < b) {
-    const ok = forward(a, b) !== (kind[a] === 'trap' && kind[b] === 'trap' && Math.random() < .25);
-    edges.push(ok ? [a, b] : [b, a]);
+  for (const e of edges) {
+    const [a, b] = e;
+    const ok = kind[a] !== kind[b] ? level[kind[a]] < level[kind[b]]
+      : kind[a] === 'route' ? at[a] < at[b] : rank[a] < rank[b] !== Math.random() < .25;
+    if (!ok) flip(e);
   }
-  // Turn some route -> trap arrows round to make circles, where that can't open a second way to win.
-  let circles = 0;
+  // A decoy with no arrow into it gives itself away, so turn a neighbour's arrow round.
+  const into = c => edges.filter(e => e[1] === c).length;
+  for (const c of shuffle([...decoys])) if (!into(c)) {
+    const e = shuffle(edges.filter(e => e[0] === c && kind[e[1]] === 'decoy')).find(e => into(e[1]) > 1);
+    if (e) flip(e);
+  }
+  // Turn some route -> trap arrows round to make circles, where that can't open another way to EXIT.
   for (const e of shuffle([...edges])) {
-    const [a, b] = e, at = route.indexOf(a);
-    if (at < 0 || kind[b] !== 'trap' || Math.random() < .4) continue;
-    e[0] = b; e[1] = a;
+    const [a, b] = e;
+    if (kind[a] !== 'route' || kind[b] !== 'trap' || Math.random() < .5) continue;
+    flip(e);
     // The earliest route square that still leads to trap b must not come before a.
-    const first = route.findIndex(c => trapsFrom(edges, kind, c).has(b));
-    if (first >= at) circles++; else { e[0] = a; e[1] = b; }
+    let first = Infinity;
+    const seen = new Set([b]);
+    for (const q of seen) for (const [x, y] of edges) if (y === q) {
+      if (kind[x] === 'trap') seen.add(x); else if (kind[x] === 'route') first = Math.min(first, at[x]);
+    }
+    if (first < at[a]) flip(e);
   }
+
+  // Stars are spread along the route, one per stretch.
+  const inside = route.slice(1, -1), stars = [];
+  const want = !useStars ? 0 : Math.min(inside.length, n < 16 ? 2 : n < 49 ? 3 : n < 95 ? 4 : 5);
+  for (let i = 0; i < want; i++) {
+    const lo = Math.floor(i * inside.length / want), hi = Math.floor((i + 1) * inside.length / want);
+    stars.push(inside[lo + rnd(hi - lo)]);
+  }
+  const devils = !enemies ? [] : shuffle(inside.filter(c => !stars.includes(c))).slice(0, Math.random() < .75 ? 2 : 1);
+  if (enemies) for (const c of cells) if (kind[c] !== 'route' && Math.random() < .17) devils.push(c);
+  if (enemies && !devils.length) devils.push(shuffle(cells.filter(c => kind[c] !== 'route'))[0]);
+
+  // Score how hard it is both ways: wrong turns on the route, and the size of the wrong zones.
+  const spread = (c, from, to) => {
+    const seen = new Set([c]);
+    for (const q of seen) for (const e of edges) if (e[from] === q) seen.add(e[to]);
+    return [...seen].filter(k => kind[k] !== 'route').length;
+  };
+  const steps = route.length - 1;
   const forks = route.slice(0, -1).filter(c => edges.some(e => e[0] === c && kind[e[1]] === 'trap')).length;
-  return forks && {score:route.length + forks + Math.min(circles, 4) + Math.random() * 3, maze:{cols, rows, start:route[0], exit:route[route.length - 1], edges}};
+  const backForks = route.slice(1).filter(c => edges.some(e => e[1] === c && kind[e[0]] !== 'route')).length;
+  if (!forks) return null;
+  const wraps = route.slice(1).filter((c, i) => edges.some(e => e[4] && e[0] === route[i] && e[1] === c)).length;
+  const score = Math.min(1, route.length / (.4 * n)) + forks / steps + 1.5 * backForks / steps
+    + Math.min(1, spread(start, 0, 1) / (.25 * n)) + 1.5 * Math.min(1, spread(exit, 1, 0) / (.35 * n))
+    + (edges.some(e => e[1] === exit && kind[e[0]] === 'decoy') ? 1 : 0) + (wrap ? .5 * Math.min(2, wraps) : 0);
+  return {score, kind, maze:{cols, rows, cells, start, exit, stars, devils, edges}};
 }
-// Try a batch and keep the one with the longest route and the most wrong turns.
-function makeMaze(cols, rows) {
-  let top = null;
-  for (let i = 0; i < 60 || !top; i++) {
-    const t = attempt(cols, rows);
-    if (t && (!top || t.score > top.score)) top = t;
+// Open other ways to EXIT, keeping each one only if the perfect way is still the only perfect way.
+function addShortcuts({maze, kind}) {
+  let left = 2 + (maze.cells.length / 20 | 0), added = 0;
+  for (const e of shuffle([...maze.edges])) {
+    if (!left) break;
+    if (kind[e[0]] !== 'route' || kind[e[1]] !== 'trap') continue;
+    flip(e);
+    // Skip it if the trap can no longer be entered, since that opens nothing.
+    if (canReach(maze, maze.start, e[0]) && perfectWays(maze) === 1) { left--; added++; } else flip(e);
   }
-  return top.maze;
+  return added;
+}
+function canReach(m, from, to) {
+  const seen = new Set([from]);
+  for (const q of seen) if (q !== m.exit) for (const e of m.edges) if (e[0] === q) seen.add(e[1]);
+  return seen.has(to);
+}
+// Try a batch, then take the hardest one that can be given shortcuts.
+function makeMaze(side, opts) {
+  for (let tries = 0;; tries++) {
+    const batch = [];
+    for (let i = 0; i < (side > 7 ? 24 : 60); i++) {
+      const t = attempt(opts.rect ? rectangle(side) : randomShape(side), opts);
+      if (t) batch.push(t);
+    }
+    batch.sort((a, b) => b.score - a.score);
+    // It must have one perfect way. With stars, there must also be a way to survive that misses some.
+    for (const t of batch.slice(0, 20)) {
+      if (opts.stars || opts.enemies) addShortcuts(t);
+      if (perfectWays(t.maze) === 1 && (!opts.stars || perfectWays(t.maze, []) > 1 || tries > 5)) return t.maze;
+    }
+  }
 }
 
+// ---------- the game ----------
+const opts = {stars:true, enemies:true, wrap:false, rect:false};
 let best = 0;
-try { best = +localStorage.getItem('maze-best') || 0; } catch {}
-let g = {maze:DRAWN, path:[0], streak:0, status:'play'};
+try {
+  best = +localStorage.getItem('maze-best') || 0;
+  for (const k in opts) { const v = localStorage.getItem('maze-' + k); if (v) opts[k] = v === '1'; }
+} catch {}
+const mazeFor = wins => wins ? makeMaze(sideFor(wins), opts) : {...DRAWN, stars:opts.stars ? DRAWN.stars : []};
+const fresh = (maze, streak) => ({maze, streak, path:[maze.start], via:[], status:'play'});
+
+let g = fresh(mazeFor(0), 0);
 let endedAt = 0, endTimer = 0;
+const here = () => g.path[g.path.length - 1];
+const heartsLeft = () => HEARTS - g.maze.devils.filter(c => g.path.includes(c)).length;
+const gotStars = () => g.maze.stars.filter(c => g.path.includes(c)).length;
 
 const spot = c => [100 + c % g.maze.cols * 200, 100 + (c / g.maze.cols | 0) * 200];
-const line = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}"/>`;
+const side = (c, d, far = 100) => { const [x, y] = spot(c); return [x + DIRS[d][0] * far, y + DIRS[d][1] * far]; };
+const star = r => {
+  const p = [0, 2, 4, 1, 3].map(i => { const a = (i * 72 - 90) * Math.PI / 180; return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); });
+  return `M${p.join('L')}ZM${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+};
 
 function drawMaze() {
-  const {maze} = g;
-  const {cols, rows} = maze, W = cols * 200, H = rows * 200;
-  // Bigger boards have smaller cells, so lines, arrows and labels get bolder.
-  const f = (Math.max(cols, rows) - 2) / 6, board = $('board');
-  board.setAttribute('viewBox', `-12 -12 ${W + 24} ${H + 24}`);
+  const {maze} = g, {cols, rows, cells} = maze, board = $('board'), has = new Set(cells);
+  // Bigger boards have smaller squares, so lines, arrows and labels get bolder.
+  const f = (Math.max(cols, rows) - 2) / 6, glued = maze.edges.some(e => e[4]), pad = glued ? 84 : 12;
+  board.setAttribute('viewBox', `${-pad} ${-pad} ${cols * 200 + 2 * pad} ${rows * 200 + 2 * pad}`);
   board.style.setProperty('--k', 1 + 1.4 * f);
   board.style.setProperty('--t', 1 + .12 * f);
-  $('body').setAttribute('transform', `scale(${1 + .4 * f})`);
-  let h = '';
-  for (let x = 0; x <= cols; x++) h += line(x * 200, 0, x * 200, H);
-  for (let y = 0; y <= rows; y++) h += line(0, y * 200, W, y * 200);
-  h = `<g opacity="${1 - .55 * f}">${h}</g>`;
-  for (const [a, b] of maze.edges) {
-    const [ax, ay] = spot(a), [bx, by] = spot(b), side = ay === by;
-    const x = side ? (ax + bx) / 2 : ax, y = side ? ay : (ay + by) / 2;
-    const turn = side ? (bx > ax ? 0 : 180) : (by > ay ? 90 : 270);
-    h += `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${1 + .5 * f})" style="stroke-width:${5 * (1 + 1.4 * f) / (1 + .5 * f)}" d="M-15 -21 17 0 -15 21"/>`;
+  $('body').setAttribute('transform', `scale(${1 + .4 * Math.min(1, f)})`);
+  // Each square's four sides: shared sides are inner lines, the rest are the outline.
+  let inner = '', outer = '';
+  const next = (c, d) => { const x = c % cols + DIRS[d][0]; return x >= 0 && x < cols && has.has(c + DIRS[d][0] + DIRS[d][1] * cols); };
+  const wall = (c, d) => { const [x, y] = side(c, d); return DIRS[d][0] ? `M${x} ${y - 100}v200` : `M${x - 100} ${y}h200`; };
+  for (const c of cells) for (const d in DIRS)
+    if (!next(c, d)) outer += wall(c, d); else if (d === 'R' || d === 'D') inner += wall(c, d);
+  let h = `<path d="${inner}" opacity="${1 - .55 * Math.min(1, f)}"/><path d="${outer}"/>`;
+  const thin = 5 * (1 + 1.4 * f), big = 1 + .5 * f;
+  const arrow = (c, d, turn, color) => `<path transform="translate(${side(c, d).join(' ')}) rotate(${turn}) scale(${big})" style="stroke-width:${thin / big}${color ? ';stroke:' + color : ''}" d="M-15 -21 17 0 -15 21"/>`;
+  for (const [a, b, da, db, glue] of maze.edges) {
+    if (!glue) { h += arrow(a, da, TURN[da]); continue; }
+    const color = COLORS[glue.color];
+    for (const [c, d] of [[a, da], [b, db]]) {
+      h += `<path d="${wall(c, d)}" style="stroke:${color};stroke-width:${thin * 2}"/>` + arrow(c, d, TURN[da], color);
+      if (glue.n) {
+        const [x, y] = side(c, d, 144), up = !DIRS[d][0];
+        h += `<text class="num" x="${x + (up ? 64 : 0)}" y="${y + (up ? 18 : 82)}" style="fill:${color}">${glue.n}</text>`;
+      }
+    }
   }
   for (const [c, t] of [[maze.start,'ENTR'],[maze.exit,'EXIT']]) {
     const [x, y] = spot(c);
@@ -184,23 +407,53 @@ function drawMaze() {
     h += [...t].map((l, i) => `<text x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
   }
   $('walls').innerHTML = h;
+  const at = c => `translate(${spot(c).join(' ')})`, w = `style="stroke-width:${7 + 5 * f}"`;
+  $('things').innerHTML = maze.stars.map(c => `<path class="star" data-c="${c}" transform="${at(c)}" ${w} d="${star(46)}"/>`).join('')
+    + maze.devils.map(c => `<g class="devil" data-c="${c}" transform="${at(c)}"><circle cy="10" r="30"/><path d="M-22 -6Q-42 -22 -34 -46M22 -6Q42 -22 34 -46"/><path class="eyes" d="M-13 2l8 5M13 2l-8 5M-9 24q9-8 18 0"/></g>`).join('');
   const name = c => `row ${(c / cols | 0) + 1} column ${c % cols + 1}`;
-  $('board').setAttribute('aria-label', `Maze, ${cols} by ${rows}. Enter ${name(maze.start)}, exit ${name(maze.exit)}. Arrows: `
-    + maze.edges.map(e => name(e[0]) + ' to ' + name(e[1])).join(', '));
+  board.setAttribute('aria-label', `Maze, ${cols} by ${rows}. Enter ${name(maze.start)}, exit ${name(maze.exit)}. Arrows: `
+    + maze.edges.map(e => name(e[0]) + ' to ' + name(e[1]) + (e[4] ? ' by wrapping' : '')).join(', ')
+    + `. Stars: ${maze.stars.map(name).join(', ')}. Devils: ${maze.devils.map(name).join(', ') || 'none'}.`);
+}
+function icons(id, total, on, d, label) {
+  $(id).innerHTML = Array.from({length:total}, (_, i) => `<svg viewBox="-12 -12 24 24" class="${i < on ? 'on' : ''}"><path d="${d}"/></svg>`).join('');
+  $(id).setAttribute('aria-label', `${on} of ${total} ${label}`);
 }
 function drawDot() {
-  const p = g.path.map(spot), [x, y] = p[p.length - 1];
-  $('dot').style.transform = `translate(${x}px,${y}px)`;
-  $('trail').setAttribute('d', 'M' + p.map(q => q.join(' ')).join('L'));
+  const [x, y] = spot(here()), dot = $('dot'), last = g.via[g.via.length - 1];
+  if (last?.[4]) { // came through a glued edge: pop out of the matching edge
+    const [ex, ey] = side(here(), last[3]);
+    dot.style.transition = 'none';
+    dot.style.transform = `translate(${ex}px,${ey}px)`;
+    dot.getBoundingClientRect(); dot.style.transition = '';
+  }
+  dot.style.transform = `translate(${x}px,${y}px)`;
+  let d = 'M' + spot(g.path[0]).join(' ');
+  for (const [a, b, da, db, glue] of g.via) {
+    if (glue) d += 'L' + side(a, da).join(' ') + 'M' + side(b, db).join(' ');
+    d += 'L' + spot(b).join(' ');
+  }
+  $('trail').setAttribute('d', d);
   $('face').setAttribute('d', g.status === 'over'
     ? 'M-14-9l8 8m0-8l-8 8M6-9l8 8m0-8l-8 8M-8 13q8-8 16 0'
     : g.status === 'won' ? 'M-14-3q4-7 8 0M6-3q4-7 8 0M-10 6q10 13 20 0'
     : 'M-9-7v5M9-7v5M-7 9h14');
   document.body.classList.toggle('over', g.status === 'over');
+  for (const el of $('things').children) el.classList.toggle(el.classList.contains('star') ? 'got' : 'hit', g.path.includes(+el.dataset.c));
+  icons('hearts', HEARTS, heartsLeft(), 'M0 10C-16-1-10-11-4-10Q-1-9 0-5Q1-9 4-10C10-11 16-1 0 10Z', 'hearts');
+  $('hearts').style.visibility = opts.enemies ? '' : 'hidden';
+  icons('stars', g.maze.stars.length, gotStars(), star(10), 'stars');
   // g.streak and best count levels won, so the level being played is one more.
   const won = g.status === 'won';
   $('level').textContent = won ? g.streak : g.streak + 1;
   $('best').textContent = won && g.streak === best ? best : best + 1;
+}
+function ending() {
+  const all = g.maze.stars.length, got = gotStars();
+  if (g.status === 'won' && !all) return 'You found the only way out.';
+  if (g.status === 'won') return got === all ? `Perfect! You got ${all > 2 ? `all ${all} stars` : all > 1 ? 'both stars' : 'the star'}.` : `You got ${got} of ${all} stars. One path gets them all.`;
+  if (g.path.indexOf(here()) < g.path.length - 1) return 'You went in a circle.';
+  return heartsLeft() ? 'Dead end. No arrows lead out of here.' : 'The devils took all your hearts.';
 }
 function showPanel() {
   const done = g.status !== 'play', won = g.status === 'won';
@@ -208,16 +461,17 @@ function showPanel() {
   $('end').hidden = !done;
   if (!done) return;
   $('result').textContent = won ? 'You win!' : 'Game over';
-  $('go').textContent = won ? 'Next: ' + sizeFor(g.streak).join(' × ') : 'Try again';
-  $('msg').textContent = won ? 'You made it to the exit.'
-    : g.path.indexOf(g.path[g.path.length - 1]) < g.path.length - 1 ? 'You went in a circle.' : 'Dead end. No arrows lead out of here.';
+  $('go').textContent = won ? 'Next level' : 'Try again';
+  $('retry').hidden = !won || gotStars() === g.maze.stars.length;
+  $('msg').textContent = ending();
   endedAt = Date.now();
   $('go').focus({preventScroll:true});
 }
+const intro = () => g.streak && opts.stars ? `Get every star and reach EXIT${opts.enemies ? ' alive' : ''}.` : 'Follow the arrows from ENTR to EXIT.';
 function begin(maze, streak) {
   clearTimeout(endTimer);
-  g = {maze, path:[maze.start], streak, status:'play'};
-  $('msg').textContent = 'Follow the arrows from ENTR to EXIT.';
+  g = fresh(maze, streak);
+  $('msg').textContent = intro();
   const dot = $('dot');
   dot.style.transition = 'none'; // jump to the new start instead of sliding there
   drawMaze(); drawDot(); showPanel();
@@ -230,36 +484,53 @@ function bump(text) {
 }
 function move(d) {
   if (g.status !== 'play') return;
-  const c = g.path[g.path.length - 1];
-  const {cols, rows} = g.maze;
-  const x = c % cols + (d === 'R') - (d === 'L'), y = (c / cols | 0) + (d === 'D') - (d === 'U');
-  if (x < 0 || x >= cols || y < 0 || y >= rows) return bump('That’s a wall.');
-  const to = y * cols + x;
-  if (!exitsFrom(g.maze, c).includes(to)) return bump('Wrong way. That arrow points at you.');
-  const circle = g.path.includes(to);
-  g.path.push(to);
+  const {maze} = g, c = here(), e = maze.edges.find(e => e[0] === c && e[2] === d);
+  if (!e) return bump(maze.edges.some(e => e[1] === c && e[3] === d) ? 'Wrong way. That arrow points at you.' : 'That’s a wall.');
+  const to = e[1], circle = g.path.includes(to);
+  g.path.push(to); g.via.push(e);
   $('msg').textContent = '';
-  if (to === g.maze.exit) {
+  if (!circle && maze.devils.includes(to)) bump(`Ouch! ${heartsLeft()} ${heartsLeft() === 1 ? 'heart' : 'hearts'} left.`);
+  if (!circle && maze.stars.includes(to)) $('msg').textContent = `Star ${gotStars()} of ${maze.stars.length}!`;
+  if (circle || !heartsLeft()) g.status = 'over';
+  else if (to === maze.exit) {
     g.status = 'won'; g.streak++;
     if (g.streak > best) { best = g.streak; try { localStorage.setItem('maze-best', best); } catch {} }
-  } else if (circle || !exitsFrom(g.maze, to).length) g.status = 'over';
+  } else if (!maze.edges.some(e => e[0] === to)) g.status = 'over';
   drawDot();
   if (g.status !== 'play') endTimer = setTimeout(showPanel, 220);
 }
+const tooSoon = () => $('end').hidden || Date.now() - endedAt < 250; // ignore a leftover tap
 function again() {
-  if ($('end').hidden || Date.now() - endedAt < 250) return; // ignore a leftover tap
-  g.status === 'won' ? begin(makeMaze(...sizeFor(g.streak)), g.streak) : begin(g.maze, g.streak); // same level, same maze
+  if (!tooSoon()) begin(g.status === 'won' ? mazeFor(g.streak) : g.maze, g.streak); // a loss repeats the same maze
 }
+$('retry').addEventListener('click', () => { if (!tooSoon()) begin(g.maze, g.streak - 1); });
 
 $('pad').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) move(b.dataset.d); });
 $('go').addEventListener('click', again);
 const redo = () => { if (g.status === 'play') begin(g.maze, g.streak); };
 $('redo').addEventListener('click', redo);
+
+// The menu. Changes take effect together when it closes, with a new maze at the same level.
+const options = $('options');
+let before = '';
+const showOpts = () => { for (const k in opts) $('opt-' + k).setAttribute('aria-checked', opts[k]); };
+$('menu').addEventListener('click', () => { before = JSON.stringify(opts); showOpts(); options.showModal(); });
+for (const k in opts) $('opt-' + k).addEventListener('click', () => {
+  opts[k] = !opts[k];
+  try { localStorage.setItem('maze-' + k, opts[k] ? '1' : '0'); } catch {}
+  showOpts();
+});
+$('done').addEventListener('click', () => options.close());
+options.addEventListener('click', e => { if (e.target === options) { // a tap outside the box
+  const b = options.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) options.close();
+} });
+options.addEventListener('close', () => { if (JSON.stringify(opts) !== before) begin(mazeFor(g.streak), g.streak); });
 const KEYS = {ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'U',s:'D',a:'L',d:'R'};
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (options.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const d = KEYS[e.key] || KEYS[e.key.toLowerCase()];
-  if (e.key.toLowerCase() === 'r') redo();
+  if (e.key.toLowerCase() === 'r') { if (!e.repeat) redo(); }
   else if (d) { e.preventDefault(); if (!e.repeat) move(d); }
   else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest?.('button')) { e.preventDefault(); again(); }
 });
@@ -276,7 +547,7 @@ addEventListener('pointercancel', () => { from = null; });
 
 const hot = window.claude?.hot;
 hot?.snapshot(() => g);
-const start = data => { if (data?.maze) { g = data; g.maze.cols ||= 2; g.maze.rows ||= 2; } drawMaze(); drawDot(); showPanel(); };
+const start = data => { if (data?.maze?.stars && data.via) g = data; drawMaze(); drawDot(); showPanel(); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }
 </script>
