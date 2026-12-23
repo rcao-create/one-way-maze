@@ -109,6 +109,8 @@ maze whose only perfect path is that line, turned into squares.
   are too close together it uses smaller squares by itself.
 - Stars, enemies, hearts, teleporters, wrap and Rectangular come from the menu.
   Separate pieces are ignored, and teleporters are never on the drawn path.
+- The outline must not give the drawing away: the maze fills most of a roomy box, and
+  the line can be anywhere inside it.
 - It plays like a maze from a code, so levels and progress aren't touched.
 - Its code holds the whole line (12 letters or more), so copy and paste it. The code
   isn't printed.
@@ -728,23 +730,30 @@ function pieces(side, {rect, tele:amount, boards, wrap, squares}) {
   return {cols, rows:y - 1, cells, tele:list};
 }
 // A board around a route somebody drew, with room beside it for wrong turns. path is {cols, rows, route}.
-function around({cols, rows, route}, {rect, tele:amount}) {
-  const m = rect ? 1 : 3, W = cols + 2 * m, H = rows + 2 * m, line = route.map(c => ((c / cols | 0) + m) * W + c % cols + m);
+// The outline must not give the line away, so the board fills most of a roomy box that is never long and thin,
+// with the line anywhere inside it.
+const boxAround = ({cols, rows}, rect) => { const extra = rect ? 2 : 4, least = Math.max(5, Math.ceil(Math.max(cols, rows) * .65)); return [Math.max(cols + extra, least), Math.max(rows + extra, least)]; };
+function around(path, {rect, tele:amount}) {
+  const {cols, rows, route} = path, [W, H] = boxAround(path, rect), left = 1 + rnd(W - cols - 1), top = 1 + rnd(H - rows - 1);
+  const line = route.map(c => ((c / cols | 0) + top) * W + c % cols + left);
   let cells = [...Array(W * H).keys()];
   if (!rect) {
-    const beside = c => { const x = c % W, out = []; if (x) out.push(c - 1); if (x < W - 1) out.push(c + 1); if (c >= W) out.push(c - W); if (c + W < W * H) out.push(c + W); return out; };
-    const on = new Set(line), rim = [], add = c => { for (const k of beside(c)) if (!on.has(k)) rim.push(k); };
-    line.forEach(add);
-    const area = Math.min(W * H * .9, line.length * (2.1 + .4 * random()) + 4);
-    while (on.size < area && rim.length) { // grow outwards from the route, filling corners in more often than sticking out
-      const i = rnd(rim.length), c = rim[i];
-      if (!on.has(c) && beside(c).filter(k => on.has(k)).length < 2 && random() > .3) continue;
+    // Nibble at the edges all the way round, so the bites say nothing about where the line is.
+    const P = W + 2, on = new Set(cells.map(c => ((c / W | 0) + 1) * P + c % W + 1)), keep = new Set(line.map(c => ((c / W | 0) + 1) * P + c % W + 1));
+    const ring = [-P, 1 - P, 1, P + 1, P, P - 1, -1, -P - 1], area = Math.max(line.length * 1.2, W * H * (.72 + .1 * random()));
+    const rim = [...on].filter(c => !on.has(c + 1) || !on.has(c - 1) || !on.has(c + P) || !on.has(c - P));
+    while (on.size > area && rim.length) {
+      const i = rnd(rim.length), c = rim[i], near = ring.map(d => on.has(c + d)), gone = 4 - near[0] - near[2] - near[4] - near[6];
+      if (on.has(c) && !keep.has(c) && gone < 2 && random() > .3) continue; // mostly round off corners, now and then start a new bite
       rim[i] = rim[rim.length - 1]; rim.pop();
-      if (!on.has(c)) { on.add(c); add(c); }
+      if (!on.has(c) || keep.has(c)) continue;
+      let groups = 0; // never split the board or make a hole
+      for (let k = 0; k < 8; k += 2) if (near[k] && !(near[k + 1] && near[(k + 2) % 8])) groups++;
+      if (groups !== 1) continue;
+      on.delete(c);
+      for (let k = 0; k < 8; k += 2) if (near[k]) rim.push(c + ring[k]);
     }
-    const outside = new Set(cells.filter(c => !on.has(c) && beside(c).length < 4)); // and no holes
-    for (const c of outside) for (const k of beside(c)) if (!on.has(k)) outside.add(k);
-    cells = cells.filter(c => !outside.has(c));
+    cells = [...on].map(c => ((c / P | 0) - 1) * W + c % P - 1).sort((a, b) => a - b);
   }
   const xs = cells.map(c => c % W), ys = cells.map(c => c / W | 0), min = a => a.reduce((x, y) => Math.min(x, y)), max = a => a.reduce((x, y) => Math.max(x, y));
   const x0 = min(xs), y0 = min(ys), w = max(xs) - x0 + 1, move = c => ((c / W | 0) - y0) * w + c % W - x0;
@@ -1383,7 +1392,7 @@ function readCode(text) {
   if (length >= DRAWN_CODE) {
     const drawn = readDrawn(v);
     if (!drawn) return null;
-    const {path} = drawn, squares = (path.cols + 2) * (path.rows + 2);
+    const {path} = drawn, [w, h] = boxAround(path, drawn.rect), squares = w * h;
     return {code, squares, job:[Math.sqrt(squares), {...settle(drawn.stars, drawn.foes, drawn.tele, drawn.wrap), rect:drawn.rect, path}, drawn.seed]};
   }
   if (length === LEVEL_CODE) {
