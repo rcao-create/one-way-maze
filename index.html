@@ -5,28 +5,35 @@
 <title>One-way maze</title>
 <meta name="claude:search" content="A small browser puzzle game on a maze of one-way arrows that grows every level. You move a yellow dot from ENTR to EXIT with three hearts, avoid little red devils and collect pentagram stars. Only one path survives with every star. Progress is saved, with a level picker. A menu has sliders for stars, enemies, teleporters and separate map pieces, and switches for rectangles and wrap, where edges of the same color are joined like portals. White lines on black.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Cinzel:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Cinzel&family=Klee+One:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--end:#8a701c;--dead:#ff6b5e}
 *{box-sizing:border-box;min-width:0}
-h1,h2,h3,.maze text,#mine,#uncover{font-family:Cinzel,"Palatino Linotype",Palatino,Georgia,serif}
+/* Old lettering for the title and its line only; everything else is neat pen handwriting. */
+h1,#sheet h2{font-family:Cinzel,"Palatino Linotype",Palatino,Georgia,serif}
+#verse,#sheet .verse{font-family:Caudex,"Palatino Linotype",Palatino,Georgia,serif}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 Caudex,"Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
-main{min-height:100%;max-width:640px;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 "Klee One","Segoe Print",Optima,Candara,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:640px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <style>
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h1{margin:0;font-size:min(25px,5.7vw);line-height:1.2;font-weight:400;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:4px 12px}
+header div{flex:1}
+header small{display:block;font-size:13px;line-height:1.1;color:var(--dim)}
+h1{margin:0;font-size:min(var(--fit,25px),(min(100vw,412px) - 174px)/(var(--word,8)*.86));line-height:1.12;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+#verse{flex:none;width:100%;margin:0;min-height:34px;font-size:13px;line-height:17px;text-wrap:balance}
+#verse cite{font-style:normal;color:var(--dim)}
+@media (max-height:700px) and (max-width:859px){header small{display:none}}
 header p{margin:0;color:var(--dim);white-space:nowrap}
 header b{color:var(--ink);font-weight:400;font-size:21px}
-#view{height:min(100vw - 32px,608px,max(240px,100vh - 412px));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#view{height:min(100vw - 32px,608px,max(236px,100vh - 446px));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #view>[data-pan]{display:none;padding:0;color:var(--dot);background:none;border:0;place-items:center}
 #view>[data-pan] svg{width:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-#view.in{height:min(100vw + 40px,660px,max(240px,100vh - 412px));grid-template:32px minmax(0,1fr) 32px/32px minmax(0,1fr) 32px;margin-inline:-8px}
+#view.in{height:min(100vw + 40px,660px,max(236px,100vh - 446px));grid-template:32px minmax(0,1fr) 32px/32px minmax(0,1fr) 32px;margin-inline:-8px}
 #view.in>[data-pan]{display:grid}#view.in>[data-pan].off{visibility:hidden}
 #view.in #board{grid-area:2/2;overflow:hidden}
 [data-pan=U]{grid-area:1/2}[data-pan=D]{grid-area:3/2}[data-pan=L]{grid-area:2/1}[data-pan=R]{grid-area:2/3}
@@ -52,8 +59,9 @@ header b{color:var(--ink);font-weight:400;font-size:21px}
 @keyframes bump{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 </style>
 <header>
-<h1>One-way maze</h1>
+<div><small>One-way maze</small><h1 id="title"></h1></div>
 <p><span id="word">Level</span> <b id="level">1</b> <span id="bestbox">&nbsp;Best <b id="best">1</b></span></p>
+<blockquote id="verse"></blockquote>
 </header>
 <style>
 #hud{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px}
@@ -99,7 +107,7 @@ button:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
 #menu,#redo,#levels{padding:0;font-size:18px;line-height:1.1;border-color:transparent;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
 #pad svg{width:36px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #end{text-align:center}
-#end h2{margin:0 0 14px;font-size:44px;line-height:1;font-weight:400}
+#end h2{margin:0 0 14px;font-size:46px;line-height:1;font-weight:400}
 #go{background:var(--dot);border-color:var(--dot);color:#000;}
 #go,#retry{margin:0 6px;font-size:24px;padding:8px 20px;min-height:56px}
 #go:active{background:#fff}
@@ -127,10 +135,10 @@ footer{grid-area:6/2}header{grid-area:2/2}#hud{grid-area:3/2}#note{grid-area:4/2
 </div>
 <style>
 footer{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;min-height:32px;color:var(--dim)}
-#print,#code{height:32px;padding:0 2px;font-size:min(16px,4.2vw);line-height:1;color:var(--dim);background:none;border:0;text-decoration:underline;text-underline-offset:4px}
-#count{margin:0;display:flex;align-items:center;gap:6px;font-size:min(15px,4vw)}
+#print,#code{height:32px;padding:0 2px;font-size:min(16px,4.1vw);line-height:1;color:var(--dim);background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+#count{margin:0;display:flex;align-items:center;gap:6px;font-size:min(15px,3.9vw)}
 #count span{display:flex;gap:2px}
-@media (max-width:370px){#count b{display:none}}
+@media (max-width:350px){#count b{display:none}}
 #count i{font-style:normal;width:19px;height:27px;line-height:27px;text-align:center;font-size:20px;color:var(--dot);background:#1d1d1c;border-radius:4px;box-shadow:inset 0 0 0 1px #4a4a46}
 </style>
 <footer><button id="print">Print</button><button id="code">Get / enter code</button><p id="count" hidden><span id="ticker" aria-hidden="true"></span><b id="count-word" style="font-weight:400"></b></p></footer>
@@ -147,12 +155,11 @@ body>*:not(#sheet){display:none!important}
 #sheet .bar span{display:flex;align-items:center;gap:1.2mm}
 #sheet .bar svg{width:6.5mm;height:6.5mm;overflow:visible;fill:none;stroke-width:1.3;stroke-linejoin:round}
 #sheet .bar b{width:16mm;height:6mm;border-bottom:.3mm solid #000}
-#sheet p{margin:0 auto;max-width:175mm;text-wrap:balance;font-size:7.5pt;line-height:1.3;color:#666}
-#sheet .verse{margin-bottom:3mm;font-size:11pt;line-height:1.25;color:#000}
+#sheet p{margin:0 auto;max-width:175mm;text-wrap:balance;font-size:7.5pt;font-weight:600;line-height:1.3;color:#666}
+#sheet .verse{margin-bottom:3mm;font-weight:400;font-size:11pt;line-height:1.25;color:#000}
 #sheet .verse small{display:block;font-size:8.5pt;color:#666}
 #sheet .code{margin-top:2mm;color:#000}
-#sheet .motto{margin:4mm auto 3mm;font-size:14pt;line-height:1.2;color:#000}
-#sheet .motto{font-family:Cinzel,Palatino,Georgia,serif}
+#sheet .motto{margin:4mm auto 3mm;font-size:17pt;font-weight:400;line-height:1.1;color:#000}
 }
 </style>
 <style id="page"></style>
@@ -226,7 +233,7 @@ dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#00
 <style>
 #codes h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:400}
 #codes p{margin:0;color:var(--dim);line-height:1.25}
-#mine{display:block;margin:6px 0 10px;text-align:center;font-size:36px;font-weight:600;line-height:1.1;letter-spacing:.1em;color:var(--dot);user-select:all;-webkit-user-select:all}
+#mine{display:block;margin:6px 0 10px;text-align:center;font-size:40px;line-height:1.1;letter-spacing:.12em;color:var(--dot);user-select:all;-webkit-user-select:all}
 #codes .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#codes .two button,#fresh{min-height:48px;font-size:20px}#fresh{width:100%;margin-top:10px}
 #codes form{margin:18px 0 0;padding-top:14px;border-top:2px solid #444}
 #codes form div{display:grid;grid-template-columns:1fr 84px;gap:10px}
@@ -1148,6 +1155,11 @@ function drawMaze() {
   board.style.setProperty('--k', 1 + .6 * f);
   board.style.setProperty('--t', 1 + .12 * f);
   $('body').setAttribute('transform', `scale(${1 + .4 * Math.min(1, f)})`);
+  const [title, text, who] = titleOf(maze); // the same ones as on paper
+  $('title').textContent = title;
+  $('title').style.setProperty('--fit', Math.max(17, Math.min(25, 290 / title.length)) + 'px'); // long ones get smaller, then use two lines
+  $('title').style.setProperty('--word', Math.max(...title.split(' ').map(w => w.length))); // and the longest word must fit
+  $('verse').innerHTML = `${text} <cite>— ${who}</cite>`;
   const art = mazeArt(maze, f);
   $('walls').innerHTML = art.walls;
   $('things').innerHTML = art.things;
@@ -1310,7 +1322,7 @@ $('clear').addEventListener('click', () => {
 });
 
 // ---------- titles ----------
-// Every printed maze gets a title and a line of verse or prose, picked from its code, so the same code always gets
+// Every maze gets a title and a line of verse or prose, picked from its code, so the same code always gets
 // the same ones. Everything quoted was published before 1929, so it is free to use; keep it that way.
 // BOOKS: titles from a book, myth or poem, with lines from that same book or author. Never mix them up.
 const BOOKS = [
