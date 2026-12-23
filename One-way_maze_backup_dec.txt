@@ -1,0 +1,2456 @@
+ONE-WAY MAZE: BACKUP
+Everything needed to carry on in a new chat. Made December 22, 2026.
+Part 1 is the notes. Part 2, at the bottom, is the complete code of the game.
+
+
+HOW TO USE THIS FILE
+
+1. Start a new chat with Claude and attach this file.
+2. Paste this message and add your change at the end:
+
+   This is the backup of my browser game, One-way maze. It has notes and the
+   full code of index.html. Read all of it before changing anything. Keep
+   everything that already works, test that each maze still has exactly one
+   right path, and send me back a full new index.html to upload to GitHub.
+   Don't save anything to my Claude account, just send me files. I'm on an
+   Android phone, so keep the steps simple. Here is what I want to change:
+
+If the game on GitHub is newer than this file, attach that index.html too and
+say it is the newest one.
+
+
+======================================================================
+PART 1: NOTES
+======================================================================
+
+LINKS
+
+Play the game (send this to friends):
+  https://rcao-create.github.io/one-way-maze/
+The code on GitHub:
+  https://github.com/rcao-create/one-way-maze
+Upload a new version:
+  https://github.com/rcao-create/one-way-maze/upload/main
+Website settings:
+  https://github.com/rcao-create/one-way-maze/settings/pages
+
+
+HOW TO UPDATE THE SITE
+
+1. Download the new index.html.
+2. Check the name is exactly index.html. Phones often save it as
+   "index (1).html", so rename it if needed.
+3. Open the upload page above, pick the file and tap Commit changes. It
+   replaces the old one, so there is nothing to delete.
+4. Wait a few minutes, then refresh the game. If it still looks old after 10
+   minutes, try an incognito tab.
+
+The site runs on GitHub Pages: Deploy from a branch, branch main, folder
+/ (root). The repository has to stay public on a free account.
+
+
+RULES OF THE GAME
+
+Move the yellow dot from ENTR to EXIT. Every wall between two squares has an
+arrow, and you can only cross it the way the arrow points.
+
+- Dying: you lose if you reach a dead end, step on a square you already
+  visited (going in a circle), or run out of hearts. Dying restarts the same
+  maze.
+- Wrong way: going against an arrow or into a wall just shakes the map.
+- Hearts and devils: 3 hearts per maze, and each devil takes one. Heart squares
+  give one back, up to 3. On bigger maps the right path usually can't be
+  survived without them.
+- Stars (pentagrams): collecting all of them is a perfect run. You can still
+  win without them.
+- Teleporters: stepping on one drops you on the other one with the same shape
+  and color. Each pair works once per try.
+- Wrap: outer walls with the same color and number are joined, so walking out
+  of one brings you in through the other. The arrows on them still count.
+
+One right path: every maze has exactly one path that survives and collects
+every star. With stars on, there are usually other ways to EXIT that miss
+some. With stars off, there is only one way to reach EXIT alive.
+
+ENTR and EXIT: every arrow around ENTR points out of it, and every arrow around
+EXIT points into it, wrapped walls included.
+
+Size: level 1 is always a 3x3 square (very full menu settings can make it a bit
+bigger). Then the maps are about 4x4, 5x5 and so on, up to 12x12 at level 10.
+Random shapes stop at about 100
+squares.
+
+
+MENU, LEVELS AND CONTROLS
+
+Changing the menu makes a new maze at the same level. Settings are remembered.
+
+- Stars, 0 to 9, starts at 5. 0 is none, 1 is exactly one, 9 is the most.
+- Enemies, 0 to 9, starts at 5. Same scale. At 0 the hearts disappear too.
+- Hearts, 0 to 9, starts at 5. Same scale. Only works when there are enemies.
+- Teleporters, 0 to 9, starts at 0. Same scale, counted in pairs.
+- Separate pieces, 1 to 6, starts at 1 (all connected). More pieces need
+  teleporters, so they turn on by themselves.
+- Wrap, 0 to 9, starts at 0. 1 joins one pair of walls, 9 joins every outer
+  wall of every piece, including the walls inside notches. Wrapped walls never
+  lead to another piece; only teleporters do. Tiny pieces grow a little if
+  their own walls can't all be paired.
+- Rectangular, on or off, starts off. Off makes random shapes.
+- Day mode, on or off, starts off. White background and black walls, like the
+  printed page but with straight arrows. Changing it doesn't change the maze.
+- Timer, on or off, starts off. Covers each new maze until you tap START, then runs
+  until you win, through deaths and restarts. Changing it doesn't change the maze.
+
+Make maze (button at the bottom of the menu): draw one line on a pad and get a
+maze whose only perfect path is that line, turned into squares.
+- The line can't cross itself: it stops where it would, except for tiny wobbles, which
+  are cut out. You can lift your finger and carry on from the end.
+- Detail sets how many squares the drawing is across (6 to 40). If parts of the line
+  are too close together it uses smaller squares by itself.
+- Stars, enemies, hearts, teleporters, wrap and Rectangular come from the menu.
+  Separate pieces are ignored, and teleporters are never on the drawn path.
+- It plays like a maze from a code, so levels and progress aren't touched.
+- Its code holds the whole line (12 letters or more), so copy and paste it. The code
+  isn't printed.
+- After winning, the map zooms out and your path shows the drawing.
+
+Moving: tap the arrow buttons, swipe on the map, or use the arrow keys or WASD.
+R restarts the level. E turns Draft on or off. Shift with an arrow key looks around.
+
+Draft: the Draft button lets you plan a path in yellow. Drag on the map to draw,
+start along a drawn line to erase it, back up to undo, or tap a wall to add or
+remove one line. Lines ignore the arrows and never move the dot. The arrow
+buttons still move while Draft is on. Clear removes all lines, and then turns
+into Undo. Lines stay after dying, restarting or a refresh.
+
+Zoom: maps more than 7 squares wide or tall start zoomed in, with yellow arrows
+on the edges to look around. Zoom out shows the whole map.
+
+Levels: replay any level you have reached. A star in the corner means a perfect
+run, which needs the Stars slider at 1 or more. Start over erases all progress
+but keeps the menu settings.
+
+Bonus level: beating level 10 unlocks it at the bottom of Levels. A slider picks
+100 to 10,000 squares. With Rectangular on there are height and width boxes
+instead: each at least 4, and at most 10,000 squares in all, always in one piece.
+The menu settings apply too. The top corner shows how many squares the maze has
+and the most ever beaten. Tapping a zoomed-out huge map zooms in there. Levels 11
+and up are still there.
+
+Codes: Get / enter code at the bottom. Entering a code gives the exact same maze on
+any device, whatever the menu says there, and doesn't touch levels or progress.
+Levels have 6 characters, bonus mazes 8. There is no share
+link button, but the game's address with #CODE after it still opens that maze. Mazes made before codes existed don't have one.
+
+Print: prints the maze on screen, or saves it as a PDF. White page, black walls,
+thin pen lines and a faint grid, modelled on the hand-drawn maze STELA (2019).
+Each maze has its own title and a line of verse or prose, on screen and on paper, always the same for the
+same code. A title from a book must have a line from that book or author (BOOKS);
+plain words (WORDS) get a line that names no book (LINES). Everything is from before 1929, because
+later poems and lyrics are under copyright. Above the maze are hollow hearts and stars to fill in with a pencil.
+
+Player counter: bottom corner. Counts each browser once, on its first move.
+
+Saved progress stays after a refresh, but only in that browser on that device.
+A level keeps its maze until the menu settings change.
+
+
+HOW THE CODE WORKS (FOR CLAUDE)
+
+One self-contained HTML file with plain CSS and JavaScript, drawn as SVG. No
+build step and no library. The only outside files are three fonts from
+Google Fonts: Cinzel (Roman carved capitals) for the maze's title, Caudex (medieval
+manuscript) for the line under it, and Klee One (neat pen handwriting) for everything else.
+
+Maze data: {cols, rows, cells, start, exit, stars, devils, edges, tele}.
+Squares are numbered left to right, top to bottom; cells lists the ones that
+exist. An edge is [from, to, side you leave by, side you arrive on, glue],
+where glue is {color, n} for wrapped walls only. tele holds [a, b, look].
+
+Making a maze (makeMaze):
+1. boardFor picks the shape: rectangle, random shape without holes, or pieces.
+2. joins lists every place two squares meet, including the wrapped walls.
+3. attempt draws the right path first (the longest of up to 30 random walks,
+   about half the map), never letting it run beside itself. The
+   other squares become traps (you can enter, but can't get out alive) or decoys
+   (they flow into the path and EXIT, but nothing leads into them). Decoys make
+   working backwards from EXIT hard. Squares beside ENTR are always traps and
+   squares beside EXIT are always decoys.
+4. Stars go on the right path. At most two devils go on it, the rest elsewhere.
+5. addShortcuts opens other ways to EXIT, keeping each one only if there is
+   still one perfect path and the shortest way out stays at least 70% as long.
+6. perfectWays is the solver. A maze is used only if it returns exactly 1.
+Many attempts are scored by hardness (path length, shortest way out, and how much
+of the map a random search covers from ENTR and backwards from EXIT) and one of
+the hardest is used. If the settings are too
+cramped, the board grows a little so the search can't run forever.
+
+Hearts: maze.hearts. attempt puts them on the right path so that each one pays for
+one more devil, and the rest go elsewhere. heartsLeft walks the path in order.
+
+Bonus level: it is level number -1 (BONUS), saved in save.bonus {squares, wide,
+high, key, maze, won, best}. enter() makes the maze in a Web Worker, which runs a
+copy of the script from "A maze is a list" up to "the game" - so that part must
+not use anything from outside itself. Maps over HUGE (150) squares use longRoute
+and stretch for the right path, exactShape for the exact number of squares, and
+addManyShortcuts, which opens many ways at once and checks them in batches.
+With several rectangular pieces the number of squares can be slightly off.
+
+Codes: a code is a number holding all the settings, the size and a seed (newCode,
+readCode). Nothing is stored online. makeMaze(side, opts, seed) must give the same
+maze for the same seed on every device, so nothing between "A maze is a list" and
+"the game" may use Math.random or the clock; use random() and rnd(). CHANGING THE
+MAZE MAKER OR THE CODES MAKES EVERY OLD CODE GIVE A DIFFERENT MAZE. A maze from a
+code is played as level number -2 (SHARED), saved in save.shared, and save.back is
+the level to return to.
+
+Timer: clock, setClock, cover. Time so far is kept in maze.ms when the page closes.
+
+Print: drawSheet fills #sheet, and mazeArt draws for both the screen and paper.
+
+Counter: a free service, abacus.jasoncameron.dev, holds the number (COUNT_KEY).
+If it can't be reached the counter hides. It forgets a number unused for 6 months.
+
+Draft lines are edge numbers in maze.draft, saved with the maze. See the "draft
+mode" part of the code: startStroke, strokeTo, endStroke, mark, drawDraft.
+
+Game state: g holds the maze, the path so far, the level, and whether you are
+playing, won or dead. Hearts and collected stars are worked out from the path.
+begin starts a maze, move handles a step, openLevel loads or makes a level.
+
+localStorage: maze-save (best level, current level, mazes, perfect runs),
+maze-settings (the menu), maze-zoomout, maze-timer,
+maze-day and maze-counted. Older saves are converted on load,
+and that should keep working. Each saved maze's key ends in "rules 3", 4 or
+5 depending on the settings (see openLevel); raise the number when the maze rules change, so old mazes get replaced but progress stays.
+
+Wrap walls use 7 colors measured to look as different as possible (COLORS), with
+other versions for print (PAPER). Teleporters use 13 shapes in 4 colors (INKS), given
+out in order by lookOf when drawing. The print has to work in black and white too:
+there every joined pair of walls has its own number, and no two teleporter pairs
+share both a shape and a similar grey.
+
+Day mode: the class day on <html> swaps the colors at the top of the CSS, and
+mazeArt draws as it does for paper, but with straight arrows (only print is wonky).
+On big mazes the teleporters get thinner lines and are a bit bigger, on screen and in print,
+so the spirals stay clear. Use --gold, not --dot, for yellow text and
+lines, because --dot can't be read on white.
+
+Look: black background, white lines, yellow for the player and buttons, red for
+hearts, stars and devils. ENTR and EXIT are written two letters over two, in
+white on dull gold squares (pale yellow with black letters in print). From
+860 pixels wide, the controls sit beside the map.
+
+What to test after a change:
+- A separately written checker finds exactly one right path, across all the
+  settings at low, middle and high.
+- Real playthroughs of many levels, with teleporters and wrap on.
+- No arrow points into ENTR or out of EXIT.
+- Nothing overlaps the map on phone and desktop sizes.
+- An existing save still loads.
+- The same code gives the same maze in two browsers, and in another JavaScript
+  engine (quickjs-emscripten works).
+- The bonus level at 100, 1000 and 10,000 squares: one right path, and quick to make.
+- Swiping by touch, with real touch events, not just keys and buttons.
+- Drafting by touch: draw, erase, tap, wrapped walls, two fingers, refresh.
+
+
+BUGS ALREADY FIXED (DON'T BRING THESE BACK)
+
+- Using a teleporter whose exit was the top-left square froze the level. That
+  square is number 0, which the code treated as "nothing".
+- Tiny maps with many pieces and full wrap could search for a maze forever.
+- With Wrap at 9, walls inside notches had no portals. Every outer wall must
+  have one.
+- On small levels with many pieces, wrapped walls could lead to another piece.
+- An old tab could save over progress made in a newer tab. store() now merges.
+- Browsers sometimes show an old copy of the page. If a newer copy had added a key
+  to maze-settings, the old one crashed: no swiping, drafting or menu. New settings
+  need their own localStorage key, like maze-timer.
+- Tall maps covered the text and buttons when zoomed out.
+
+
+IDEAS NOT BUILT YET
+
+- A New maze button that swaps the current level's maze in one tap.
+- A big star on the "You win!" screen for a perfect run.
+- A star for winning mazes that have no stars in them.
+- A countdown (not the Timer, which counts up) that gets shorter each level.
+- Set levels that are the same for everyone (codes already let friends race).
+
+
+======================================================================
+PART 2: THE COMPLETE CODE OF index.html
+Everything below the next line, to the end of this file, is index.html.
+======================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-way maze</title>
+<meta name="claude:search" content="A small browser puzzle game on a maze of one-way arrows that grows every level. You move a yellow dot from ENTR to EXIT with three hearts, avoid little red devils and collect pentagram stars. Only one path survives with every star. Progress is saved, with a level picker. A menu has sliders for stars, enemies, teleporters and separate map pieces, and switches for rectangles and wrap, where edges of the same color are joined like portals. White lines on black.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Cinzel&family=Klee+One:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--gold:#ffe04a;--end:#8a701c;--dead:#ff6b5e;--btn:#1d1d1c;--press:#4a4a46;--card:#141413;--rule:#444;--well:#000}
+/* Day mode looks like the printed page. --dot is yellow to fill things with, --gold is for yellow text and lines. */
+:root.day{color-scheme:light;--bg:#fff;--ink:#1c1c1c;--dim:#6a6a66;--dot:#ffd62e;--gold:#a67400;--end:#ffefa0;--dead:#d91e18;--btn:#f7f6f2;--press:#dddad0;--card:#fffefb;--rule:#d8d5cc;--well:#fff}
+.day #dot #body circle{fill:#ffb700}.day .over #dot #body circle{fill:var(--dead)}.day #board #draft{stroke:#ffc800;opacity:.6}.day #board #trail{stroke:#d08c00}.day.day .over #board #trail{stroke:var(--dead)}.day dialog::backdrop{background:#0006}
+*{box-sizing:border-box;min-width:0}
+/* Old lettering for the title and its line only; everything else is neat pen handwriting. */
+h1,#sheet h2{font-family:Cinzel,"Palatino Linotype",Palatino,Georgia,serif}
+#verse,#sheet .verse{font-family:Caudex,"Palatino Linotype",Palatino,Georgia,serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 "Klee One","Segoe Print",Optima,Candara,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:640px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#000">
+<script data-early>try{if(localStorage.getItem('maze-day')==='1')document.documentElement.classList.add('day')}catch{}</script>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:4px 12px}
+header div{flex:1}
+header small{display:block;font-size:13px;line-height:1.1;color:var(--dim)}
+h1{margin:0;font-size:min(var(--fit,25px),(min(100vw,412px) - var(--side,174px))/(var(--word,8)*.86));line-height:1.12;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+#verse{flex:none;width:100%;margin:0;min-height:34px;font-size:13px;line-height:17px;text-wrap:balance}
+#verse cite{font-style:normal;color:var(--dim)}
+@media (max-height:700px) and (max-width:859px){header small{display:none}}
+header p{text-align:right}p.two #bestbox:not([hidden]),p.coded #word{display:block}header p{margin:0;color:var(--dim);white-space:nowrap}
+header b{color:var(--ink);font-weight:400;font-size:21px}
+#view{height:min(100vw - 32px,608px,max(236px,100vh - 446px));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#view>[data-pan]{display:none;padding:0;color:var(--gold);background:none;border:0;place-items:center}
+#view>[data-pan] svg{width:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#view.in{height:min(100vw + 40px,660px,max(236px,100vh - 446px));grid-template:32px minmax(0,1fr) 32px/32px minmax(0,1fr) 32px;margin-inline:-8px}
+#view.in>[data-pan]{display:grid}#view.in>[data-pan].off{visibility:hidden}
+#view.in #board{grid-area:2/2;overflow:hidden}
+[data-pan=U]{grid-area:1/2}[data-pan=D]{grid-area:3/2}[data-pan=L]{grid-area:2/1}[data-pan=R]{grid-area:2/3}
+#cover{grid-area:1/1/-1/-1;z-index:1;place-self:center;width:min(100%,300px);padding:20px;text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
+#view #uncover{display:block;width:100%;min-height:56px;margin-top:14px;font-size:28px;color:#000;background:var(--dot);border:3px solid var(--dot);border-radius:14px 18px 13px 20px}
+#cover p{margin:0}
+.covered #board,.covered #view [data-pan]{visibility:hidden}
+#print:disabled{opacity:.4;cursor:default}
+#board{display:block;width:100%;height:100%;touch-action:pinch-zoom;overflow:visible;user-select:none;-webkit-user-select:none}
+.maze path{fill:none;stroke:var(--ink);stroke-width:calc(5*var(--k,1));stroke-linecap:round;stroke-linejoin:round}
+.maze text{font-weight:600;fill:var(--ink);font-size:calc(58px*var(--t,1));text-anchor:middle}
+#board #trail{stroke:var(--gold);stroke-width:calc(6*var(--k,1))}
+#board #draft{stroke:var(--gold);stroke-width:calc(26*var(--k,1));opacity:.65}
+#board.reveal #trail{stroke-width:60}
+#board.drafting{cursor:crosshair}
+#dot{transform:translate(100px,100px);transition:transform .15s ease-out}
+#dot circle{fill:var(--dot)}
+#dot #ring{fill:none;stroke:var(--ink);stroke-width:10;opacity:0}#dot.pop #ring{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
+#dot path{stroke:#000;stroke-width:4}
+.over #dot #body circle{fill:var(--dead)}
+.over #board #trail{stroke:var(--dead)}
+.bump{animation:bump .22s}
+@keyframes bump{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+<header>
+<div><small>One-way maze</small><h1 id="title"></h1></div>
+<p><span id="word">Level</span> <b id="level">1</b> <span id="bestbox">&nbsp;Best <b id="best">1</b></span></p>
+<blockquote id="verse"></blockquote>
+</header>
+<style>
+#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px}
+#zoom{height:36px;padding:0 12px;font-size:17px;line-height:1;color:var(--dim);background:none;border:2px solid var(--dim);border-radius:18px;white-space:nowrap}
+#zoom[aria-pressed=true]{color:#000;background:var(--dot);border-color:var(--dot)}
+#hud>span{display:flex;gap:3px;flex:1}#hud>span:last-child{justify-content:flex-end}
+#hud svg{width:25px;height:25px;overflow:visible;fill:none;stroke:var(--dead);stroke-width:2;stroke-linejoin:round;opacity:.55}
+#hud b{font-weight:400;font-size:22px;line-height:25px}
+#hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--gold)}
+.maze rect.end{fill:var(--end)}
+.maze .star{stroke:var(--dead);stroke-width:7}.maze .star.got{stroke:var(--gold)}
+.maze .inked .ring{stroke:var(--ink)}.maze .inked .five{stroke:var(--dead)}.maze .inked.got path{stroke:var(--gold)}
+.maze .devil{fill:var(--dead);stroke:var(--dead);stroke-width:9}.maze .devil.hit,.maze .heart.hit{opacity:.35}
+.maze .heart{fill:var(--dead);stroke:none}
+.maze .devil path{stroke:var(--dead);stroke-width:9}.maze .devil .eyes{stroke:var(--bg);stroke-width:9}
+.maze text.num{font-size:54px}
+</style>
+<div id="hud"><span id="hearts" role="img"></span><button id="zoom" aria-pressed="false" hidden>Zoom out</button><span id="stars" role="img"></span></div>
+<div id="view">
+<svg id="board" class="maze" viewBox="-8 -8 416 416" role="img" aria-label="Maze">
+<path id="draft"/><g id="walls"></g><g id="things"></g><path id="trail"/>
+<g id="dot"><circle id="ring" r="34"/><g id="body"><circle r="25"/><path id="face"/></g></g>
+</svg>
+<div id="cover" hidden><p id="cover-text"></p><button id="uncover" class="main">START</button></div>
+<button data-pan="U" aria-label="Look up"><svg viewBox="0 0 36 36"><path d="M4 25 18 10 32 25"/></svg></button>
+<button data-pan="L" aria-label="Look left"><svg viewBox="0 0 36 36"><path d="M25 4 10 18 25 32"/></svg></button>
+<button data-pan="R" aria-label="Look right"><svg viewBox="0 0 36 36"><path d="M11 4 26 18 11 32"/></svg></button>
+<button data-pan="D" aria-label="Look down"><svg viewBox="0 0 36 36"><path d="M4 11 18 26 32 11"/></svg></button>
+</div>
+<style>
+#clock{flex:none;font-weight:400;font-size:24px;line-height:1;color:var(--gold)}
+#note{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px}
+#msg{margin:0;text-align:center;color:var(--dim)}
+#clear{flex:none;height:36px;padding:0 12px;font-size:17px;line-height:1;color:var(--gold);background:none;border:2px solid var(--gold);border-radius:18px}
+#panel{height:176px;display:grid;place-items:center}
+#pad{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:80px 80px;gap:8px}
+#pad [data-d=U]{grid-area:1/2}#pad [data-d=L]{grid-area:2/1}#pad [data-d=D]{grid-area:2/2}#pad [data-d=R]{grid-area:2/3}
+button{font:inherit;color:var(--ink);background:var(--btn);border:3px solid var(--ink);border-radius:14px 18px 13px 20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{background:var(--press)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#more,#tools{grid-area:1/1;display:grid;grid-template-rows:1fr 1fr}#tools{grid-area:1/3}
+#pen{height:36px;align-self:center;padding:0;font-size:18px;line-height:1;color:var(--gold);background:none;border:2px solid var(--gold);border-radius:18px}
+#pen[aria-pressed=true]{color:#000;background:var(--dot)}
+#menu,#redo,#levels{padding:0;font-size:18px;line-height:1.1;border-color:transparent;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+#pad svg{width:36px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#end{text-align:center}
+#end h2{margin:0 0 14px;font-size:46px;line-height:1;font-weight:400}
+#go{background:var(--dot);border-color:var(--dot);color:#000;}
+#go,#retry{margin:0 6px;font-size:24px;padding:8px 20px;min-height:56px}
+#go:active{background:#fff}
+#go:focus-visible{outline-color:var(--ink)}
+.over #end h2{color:var(--dead)}
+[hidden]{display:none!important}
+/* Wide screens: the map on the left, everything else beside it. */
+@media (min-width:860px) and (min-height:440px){
+main{display:grid;grid-template:1fr auto auto auto auto auto 1fr/minmax(0,1fr) 370px;gap:16px 40px;max-width:1200px;padding:16px 32px}
+#view,#view.in{grid-area:1/1/-1/2;height:calc(100vh - 32px);margin:0}
+footer{grid-area:6/2}header{grid-area:2/2}#hud{grid-area:3/2}#note{grid-area:4/2}#panel{grid-area:5/2}
+}
+</style>
+<div id="note"><b id="clock" role="timer" hidden></b><p id="msg" role="status">Follow the arrows from ENTR to EXIT.</p><button id="clear" hidden>Clear</button></div>
+<div id="panel">
+<div id="pad">
+<button data-d="U" aria-label="Up"><svg viewBox="0 0 36 36"><path d="M6 24 18 11 30 24"/></svg></button>
+<button data-d="L" aria-label="Left"><svg viewBox="0 0 36 36"><path d="M24 6 11 18 24 30"/></svg></button>
+<button data-d="D" aria-label="Down"><svg viewBox="0 0 36 36"><path d="M6 12 18 25 30 12"/></svg></button>
+<button data-d="R" aria-label="Right"><svg viewBox="0 0 36 36"><path d="M12 6 25 18 12 30"/></svg></button>
+<div id="more"><button id="menu">Menu</button><button id="levels">Levels</button></div>
+<div id="tools"><button id="pen" aria-pressed="false">Draft</button><button id="redo" aria-label="Restart level">Restart</button></div>
+</div>
+<div id="end" hidden><h2 id="result"></h2><button id="go"></button> <button id="retry">Try again</button></div>
+</div>
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;min-height:32px;color:var(--dim)}
+#print,#code{height:32px;padding:0 2px;font-size:min(16px,4.1vw);line-height:1;color:var(--dim);background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+#count{margin:0;display:flex;align-items:center;gap:6px;font-size:min(15px,3.9vw)}
+#count span{display:flex;gap:2px}
+@media (max-width:350px){#count b{display:none}}
+#count i{font-style:normal;width:19px;height:27px;line-height:27px;text-align:center;font-size:20px;color:var(--gold);background:var(--btn);border-radius:4px;box-shadow:inset 0 0 0 1px var(--press)}
+</style>
+<footer><button id="print">Print</button><button id="code">Get / enter code</button><p id="count" hidden><span id="ticker" aria-hidden="true"></span><b id="count-word" style="font-weight:400"></b></p></footer>
+</main>
+<style>
+#sheet{display:none}
+@media print{
+html,body{height:auto;background:#fff;color-scheme:light}
+body>*:not(#sheet){display:none!important}
+#sheet{display:block;--end:#ffefa0;--ink:#000;--bg:#fff;--dead:#d91e18;color:#000;text-align:center;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#sheet h2{margin:0 0 1.5mm;font-size:24pt;line-height:1.1;font-weight:400;text-transform:uppercase;letter-spacing:.18em}
+#sheet .maze{display:block;margin:auto}
+#sheet .bar{display:flex;justify-content:space-between;align-items:center;margin:0 auto 3mm;font-size:15pt;line-height:1}
+#sheet .bar span{display:flex;align-items:center;gap:1.2mm}
+#sheet .bar svg{width:6.5mm;height:6.5mm;overflow:visible;fill:none;stroke-width:1.3;stroke-linejoin:round}
+#sheet .bar b{width:16mm;height:6mm;border-bottom:.3mm solid #000}
+#sheet p{margin:0 auto;max-width:175mm;text-wrap:balance;font-size:7.5pt;font-weight:600;line-height:1.3;color:#666}
+#sheet .verse{margin-bottom:3mm;font-weight:400;font-size:11pt;line-height:1.25;color:#000}
+#sheet .verse small{display:block;font-size:8.5pt;color:#666}
+#sheet .code{margin-top:2mm;color:#000}
+#sheet .motto{margin:4mm auto 3mm;font-size:17pt;font-weight:400;line-height:1.1;color:#000}
+}
+</style>
+<style id="page"></style>
+<section id="sheet" aria-hidden="true"></section>
+<style>
+dialog{width:min(100% - 32px,380px);padding:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 8px;font-size:28px;line-height:1.05;font-weight:400}
+dialog [role=switch]{display:grid;grid-template-columns:1fr 52px;align-items:center;gap:0 12px;width:100%;padding:7px 0;text-align:left;font-size:22px;line-height:1.2;background:none;border:0;border-radius:0}
+dialog label{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;line-height:1.2;margin-top:4px}
+dialog output{font-size:17px;color:var(--dim)}
+dialog input{display:block;width:100%;height:32px;margin:0;accent-color:var(--gold);cursor:pointer}
+dialog input:focus-visible{outline:3px solid var(--gold);outline-offset:-2px;border-radius:8px}
+dialog input:disabled{opacity:.35;cursor:default}
+dialog>small{display:block;margin-bottom:6px}
+dialog small{grid-column:1;font-size:16px;color:var(--dim)}
+dialog i{grid-area:1/2/3/3;height:30px;border:3px solid var(--dim);border-radius:15px;padding:3px}
+dialog i::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--dim);transition:transform .15s}
+dialog [aria-checked=true] i{border-color:var(--dot);background:var(--dot)}
+dialog [aria-checked=true] i::before{background:#000;transform:translateX(22px)}
+dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#000;background:var(--dot);border-color:var(--dot)}
+</style>
+<dialog id="options" aria-labelledby="menu-title">
+<h2 id="menu-title">Menu</h2>
+<label for="opt-stars">Stars <output id="out-stars"></output></label>
+<input type="range" id="opt-stars" min="0" max="9">
+<label for="opt-enemies">Enemies <output id="out-enemies"></output></label>
+<input type="range" id="opt-enemies" min="0" max="9">
+<label for="opt-hearts">Hearts <output id="out-hearts"></output></label>
+<input type="range" id="opt-hearts" min="0" max="9">
+<label for="opt-tele">Teleporters <output id="out-tele"></output></label>
+<input type="range" id="opt-tele" min="0" max="9">
+<label for="opt-boards">Separate pieces <output id="out-boards"></output></label>
+<input type="range" id="opt-boards" min="1" max="6">
+<label for="opt-wrap">Wrap <output id="out-wrap"></output></label>
+<input type="range" id="opt-wrap" min="0" max="9">
+<small>Outer walls that match are joined</small>
+<button role="switch" id="opt-rect">Rectangular<small>Off makes random shapes</small><i></i></button>
+<button role="switch" id="opt-day">Day mode<small>White, like the printed page</small><i></i></button>
+<button role="switch" id="opt-timer">Timer<small>Hides each maze until START</small><i></i></button>
+<div class="pair"><button id="own">Make maze</button><button id="done" class="main">Done</button></div>
+</dialog>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pair button{min-height:52px;font-size:min(20px,5.2vw);padding:0 2px}.pair .main{margin:0}
+#own{border-color:var(--gold)}
+#drawer p{margin:0 0 8px;font-size:17px;line-height:1.2;color:var(--dim);min-height:41px}#drawer p.bad{color:var(--dead)}
+#sketch{display:block;width:min(100%,100vh - 372px);min-width:200px;margin:0 auto 8px;aspect-ratio:1;touch-action:none;background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#sketch path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sketch .fill{fill:var(--end);stroke:var(--bg);stroke-width:1}#sketch .line{stroke:var(--gold);stroke-width:4}
+#sketch circle{fill:var(--gold)}#sketch text{font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--well);stroke-width:4px;stroke-linejoin:round}
+#create:disabled,#rub:disabled{opacity:.4;cursor:default}
+#nope{display:block;width:100%;min-height:44px;margin-top:4px;color:var(--dim);background:none;border-color:transparent}
+</style>
+<dialog id="drawer" aria-labelledby="drawer-title">
+<h2 id="drawer-title">Make a maze</h2>
+<p id="hint" role="status"></p>
+<svg id="sketch" viewBox="0 0 300 300" role="img" aria-label="Drawing pad"></svg>
+<label for="detail">Detail <output id="out-detail"></output></label>
+<input type="range" id="detail" min="6" max="40" value="14">
+<div class="pair"><button id="rub">Clear</button><button id="create" class="main">Make maze</button></div>
+<button id="nope">Cancel</button>
+</dialog>
+<style>
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:34vh;overflow-y:auto;padding:4px;margin:12px -4px}
+#grid button{position:relative;height:56px;font-size:24px;padding:0}
+#grid .now{border-color:var(--gold)}
+#grid svg{position:absolute;right:3px;top:3px;width:16px;fill:none;stroke:var(--gold);stroke-width:2.5}
+#picker p{margin:0;color:var(--dim)}
+#bonus{border-top:2px solid var(--rule);padding-top:8px}#size{display:grid;grid-template-columns:1fr 84px 20px 84px;align-items:center;text-align:center;font-size:22px}#size span{text-align:left}#size b{font-weight:400;color:var(--dim)}
+#size input{height:46px;padding:0 4px;font:inherit;text-align:center;color:var(--ink);background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:text;appearance:textfield;-moz-appearance:textfield}#size input::-webkit-inner-spin-button{display:none}
+#size em{font-style:normal;font-size:15px;color:var(--dim)}#size em:first-of-type{grid-column:2}#size em:last-of-type{grid-column:4}
+#fits{margin:2px 0 4px!important;font-size:17px;line-height:1.2}#fits.bad{color:var(--dead)!important}
+#play{width:100%;min-height:48px;margin-top:4px;font-size:22px;border-color:var(--gold)}
+#play:disabled{color:var(--dim);border-color:var(--dim);cursor:default}
+#busy{text-align:center;font-size:24px}#busy p{margin:0}
+#wipe{display:block;width:100%;min-height:48px;margin-top:8px;color:var(--dead);background:none;border-color:transparent}
+#sure{margin-top:14px}#sure div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#sure button{min-height:52px}
+#yes{color:#000;background:var(--dead);border-color:var(--dead)}
+</style>
+<dialog id="picker" aria-labelledby="levels-title">
+<h2 id="levels-title">Levels</h2>
+<p>Play any level you have reached. A star means you got a perfect run.</p>
+<div id="grid"></div>
+<div id="bonus"><label id="by-squares" for="squares">Bonus level <output id="out-squares"></output></label>
+<input type="range" id="squares" min="0" step="1">
+<div id="size" role="group" aria-label="Bonus level size"><span>Bonus level</span><input id="high" type="number" inputmode="numeric" min="4" aria-label="Height"><b aria-hidden="true">×</b><input id="wide" type="number" inputmode="numeric" min="4" aria-label="Width"><em aria-hidden="true">height</em><em aria-hidden="true">width</em></div>
+<p id="fits" role="status"></p>
+<button id="play">Play bonus level</button></div>
+<div id="normal"><button id="close" class="main">Close</button><button id="wipe">Start over</button></div>
+<div id="sure" hidden><p>Erase all your progress and go back to level 1?</p><div><button id="no">Cancel</button><button id="yes">Erase</button></div></div>
+</dialog>
+<style>
+#codes h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:400}
+#codes p{margin:0;color:var(--dim);line-height:1.25}
+#mine{display:block;margin:6px 0 10px;text-align:center;font-size:40px;line-height:1.1;letter-spacing:.12em;color:var(--gold);user-select:all;-webkit-user-select:all}
+#mine.long{max-height:66px;overflow:auto;font-size:15px;letter-spacing:.04em;overflow-wrap:anywhere}
+#copy,#fresh{width:100%;min-height:48px;font-size:20px}#fresh{margin-top:10px}
+#codes form{margin:18px 0 0;padding-top:14px;border-top:2px solid var(--rule)}
+#codes form div{display:grid;grid-template-columns:1fr 84px;gap:10px}
+#theirs{height:52px;padding:0 10px;font:inherit;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:text}
+#codes form button{font-size:22px;color:#000;background:var(--dot);border-color:var(--dot)}
+#codes #wrong{min-height:24px;margin-top:4px;color:var(--dead)}
+#shut{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--dim);background:none;border-color:transparent}
+</style>
+<dialog id="codes" aria-labelledby="codes-title">
+<h3 id="codes-title">Get code</h3>
+<p id="about"></p>
+<output id="mine"></output>
+<div id="give"><button id="copy">Copy code</button></div>
+<button id="fresh">Make a new maze</button>
+<form novalidate><h3><label for="theirs" style="display:inline;margin:0">Enter code</label></h3>
+<div><input id="theirs" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Go</button></div>
+<p id="wrong" role="alert"></p></form>
+<button id="shut">Close</button>
+</dialog>
+<dialog id="busy"><p id="busy-text" role="status"></p><button id="stop" class="main">Cancel</button></dialog>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* A maze is a list of squares, numbered left to right and top to bottom, plus edges.
+   An edge is [from, to, side you leave by, side you arrive on, glue].
+   glue is only there for wrapped edges: {color, n} says which door it is. */
+const MAX = 12;    // widest board that is still readable on a phone
+const HEARTS = 3;
+const DIRS = {U:[0,-1], D:[0,1], L:[-1,0], R:[1,0]};
+const TURN = {R:0, D:90, L:180, U:270};
+// Teleporters: a color and the corners of a shape, drawn as a spiral.
+const round = (n, f = () => 1) => Array.from({length:n}, (_, i) => { const a = i / n * 2 * Math.PI, k = f(a); return [k * Math.sin(a), -Math.cos(a)]; });
+const CIRCLE = round(16), SQUARE = [[-.85,-.85],[.85,-.85],[.85,.85],[-.85,.85]];
+const TRIANGLE = [[0,-1],[1,.8],[-1,.8]], DROP = round(16, a => .8 * Math.sin(a / 2) ** 1.5), DIAMOND = [[0,-1.1],[1,0],[0,1.1],[-1,0]];
+const FLIPPED = TRIANGLE.map(([x, y]) => [x, -y]), turned = (shape, times) => times ? turned(shape.map(([x, y]) => [-y, x]), times - 1) : shape;
+const DOME = [[-1,.6],...Array.from({length:9}, (_, i) => [-Math.cos(i * Math.PI / 8), .6 - 1.3 * Math.sin(i * Math.PI / 8)]).slice(1, -1),[1,.6]];
+// Thirteen shapes (the drop and the half circle each point four ways) in only four colors, each with its color on
+// paper. The four are far apart even as greys, so a black and white print still works. The first thirteen looks all
+// have different shapes, no color is used twice for drops or half circles among them, and a shape that comes back
+// does so in a very different color.
+const INKS = [['#ffffff','#000000'], ['#7058ff','#5a35ff'], ['#00ff88','#009a60'], ['#ff8800','#ffa030']];
+const SHAPES = [[CIRCLE, 0], [SQUARE, 1], [TRIANGLE, 2], [DIAMOND, 3], [FLIPPED, 0],
+  [DROP, 3], [DOME, 1], [turned(DROP, 2), 2], [turned(DOME, 2), 0], [turned(DROP, 1), 1], [turned(DOME, 1), 3], [turned(DROP, 3), 0], [turned(DOME, 3), 2]];
+const TELES = Array.from({length:39}, (_, i) => { const [shape, ink] = SHAPES[i % 13]; return [INKS[(ink + [0, 2, 1][i / 13 | 0]) % 4], shape]; });
+const LOOKS = 14, MANY = 35; // most pairs in an ordinary level, and in the bonus level
+// Pairs get their looks in order, starting at a different shape in each maze.
+const lookOf = (maze, i) => TELES[(maze.tele[0][2] % 5 + i) % TELES.length];
+const HUGE = 150;  // more squares than any ordinary level; only the bonus level gets here
+// Picked by measuring to look as different from each other as possible, and from yellow (the player) and white (walls).
+const COLORS = ['#00bbff','#e81c44','#7058ff','#75750a','#00ff88','#ff8800','#ffaaee'];
+// The same colors for white paper, from dark to light, so they also differ as greys.
+const PAPER = {'#7058ff':'#3000b0', '#e81c44':'#a80028', '#75750a':'#7a6c00', '#00ff88':'#009a50', '#00bbff':'#35aaf5', '#ffaaee':'#ff80d8', '#ff8800':'#ffb000'};
+
+// Everything random in the maze maker goes through random(). With a seed it gives the same numbers every time, on
+// every device, so a code can rebuild a maze. For the same reason nothing in here may depend on the clock.
+let random = Math.random;
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rnd = n => random() * n | 0;
+const shuffle = a => { for (let i = a.length; i-- > 1;) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const flip = e => { [e[0], e[1], e[2], e[3]] = [e[1], e[0], e[3], e[2]]; };
+
+// ---------- board shapes ----------
+
+// Boards are 3 wide, then 4, 5, 6 ... so the area grows as the square of the level.
+function sideFor(wins) { return Math.min(MAX, wins + 3); }
+
+function rectangle(cols, rows) {
+  return {cols, rows, cells:[...Array(cols * rows).keys()]};
+}
+// A random connected shape with no holes, about `area` squares, inside a bw x bh box.
+function randomShape(bw, bh, area) {
+  const all = [...Array(bw * bh).keys()];
+  const beside = all.map(c => {
+    const x = c % bw, out = [];
+    if (x > 0) out.push(c - 1);
+    if (x < bw - 1) out.push(c + 1);
+    if (c >= bw) out.push(c - bw);
+    if (c + bw < bw * bh) out.push(c + bw);
+    return out;
+  });
+  const on = new Set(), rim = new Set([(bh >> 1) * bw + (bw >> 1)]);
+  while (on.size < area) {
+    const c = [...rim][rnd(rim.size)];
+    // Mostly fill corners in, sometimes stick out, so shapes are lumpy but not stringy.
+    if (on.size && beside[c].filter(k => on.has(k)).length < 2 && random() > .3) continue;
+    on.add(c); rim.delete(c);
+    for (const k of beside[c]) if (!on.has(k)) rim.add(k);
+  }
+  // Anything empty that can't be reached from the rim of the box is a hole: fill it.
+  const outside = new Set(all.filter(c => !on.has(c) && beside[c].length < 4));
+  for (const c of outside) for (const k of beside[c]) if (!on.has(k)) outside.add(k);
+  const cells = all.filter(c => !outside.has(c));
+  const xs = cells.map(c => c % bw), ys = cells.map(c => c / bw | 0);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), cols = Math.max(...xs) - x0 + 1, rows = Math.max(...ys) - y0 + 1;
+  return {cols, rows, cells:cells.map((c, i) => (ys[i] - y0) * cols + xs[i] - x0)};
+}
+// The same, but with exactly `area` squares: filling holes adds a few, so take some off the rim again.
+function exactShape(bw, bh, area) {
+  const {cols, rows, cells} = randomShape(bw, bh, area), W = cols + 2, on = new Set(cells.map(c => ((c / cols | 0) + 1) * W + c % cols + 1));
+  const ring = [-W, 1 - W, 1, W + 1, W, W - 1, -1, -W - 1];
+  while (on.size > area) {
+    const list = shuffle([...on]), before = on.size;
+    for (const c of list) {
+      if (on.size === area) break;
+      // Only squares whose neighbours stay joined without them, so the shape never splits or gets a hole.
+      const near = ring.map(d => on.has(c + d));
+      let groups = 0;
+      for (let i = 0; i < 8; i += 2) if (near[i] && !(near[(i + 1) % 8] && near[(i + 2) % 8])) groups++;
+      if (groups === 1) on.delete(c);
+    }
+    if (on.size === before) break;
+  }
+  const xs = [...on].map(c => c % W), ys = [...on].map(c => c / W | 0), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 + 1;
+  return {cols:w, rows:Math.max(...ys) - y0 + 1, cells:xs.map((x, i) => (ys[i] - y0) * w + x - x0).sort((a, b) => a - b)};
+}
+// Sliders go from 0 (none) to 9. 1 makes exactly one, 5 makes the usual number, 9 makes `most` times that.
+const howMany = (slider, usual, most) => !slider ? 0
+  : Math.max(1, Math.round(slider <= 5 ? usual ** ((slider - 1) / 4) : usual * most ** ((slider - 5) / 4)));
+const pairCount = (n, slider) => slider === 1 ? 1
+  : Math.max(1, Math.min(n > HUGE ? MANY : LOOKS, Math.floor(n * .24), howMany(slider, n > HUGE ? Math.max(7, n / 50) : Math.min(7, Math.max(2, n / 5)), 2.2)));
+const looks = count => shuffle([...TELES.keys()].slice(0, Math.max(LOOKS, count))).slice(0, count);
+
+// Teleporters on one connected board, with the two ends well apart where there is room.
+function addTeleporters(shape, amount) {
+  const {cols, cells} = shape, left = shuffle([...cells]), tele = [];
+  const far = (a, b) => Math.abs(a % cols - b % cols) + Math.abs((a / cols | 0) - (b / cols | 0));
+  for (const icon of looks(pairCount(cells.length, amount))) {
+    const a = left.pop();
+    let i = left.findIndex(b => far(a, b) > 3);
+    if (i < 0) i = left.findIndex(b => far(a, b) > 1);
+    if (i < 0) break;
+    tele.push([a, left.splice(i, 1)[0], icon]);
+  }
+  return {...shape, tele};
+}
+// Several separate boards, joined only by pairs of teleporters.
+// They sit in rows like bricks: 2, 2+1, 2+2, 3+2 or 3+3.
+function pieces(side, {rect, tele:amount, boards, wrap, squares}) {
+  const area = Math.round(side * side), count = Math.min(boards, area < 16 ? 2 : Math.floor(area / 5)), WIDE = 14;
+  const plan = count < 3 ? [count] : [Math.ceil(count / 2), count >> 1];
+  let made = 0;
+  const rows = plan.map(m => {
+    const w = Math.max(2, Math.round(side / m)), h = Math.max(2, Math.round(area / count / w));
+    const bw = Math.max(w, Math.min(Math.ceil(w * 1.4), Math.floor((WIDE - m + 1) / m))), bh = Math.min(MAX, h + 1 + (h > 5));
+    const size = Math.min(w * h, Math.max(4, bw * bh * .75 | 0));
+    const parts = Array.from({length:m}, () => {
+      const share = Math.floor(area / count) + (made++ < area % count);
+      // With every wall wrapped, a tiny piece can run out of squares to join, so it grows until its own walls all pair up.
+      for (let tries = 0;; tries++) {
+        const more = tries / 8 | 0, part = rect ? rectangle(w, h + more)
+          : squares ? exactShape(Math.ceil(w * 1.25), Math.ceil(h * 1.25) + more, share + more) : randomShape(bw, bh + more, size + more);
+        if (wrap !== 9 || joins(part, wrap)) return part;
+      }
+    });
+    return {parts, w:parts.reduce((t, p) => t + p.cols + 1, -1), h:Math.max(...parts.map(p => p.rows))};
+  });
+  const cols = Math.max(...rows.map(r => r.w)), pools = [];
+  let y = 0;
+  for (const row of rows) {
+    let x = cols - row.w >> 1;
+    for (const p of row.parts) {
+      const top = y + (row.h - p.rows >> 1);
+      pools.push(shuffle(p.cells.map(c => (top + (c / p.cols | 0)) * cols + x + c % p.cols)));
+      x += p.cols + 1;
+    }
+    y += row.h + 1;
+  }
+  const cells = pools.flat().sort((a, b) => a - b), icons = looks(Math.max(count - 1, pairCount(cells.length, amount))), list = [];
+  shuffle(pools);
+  // First link every board to an earlier one, so all of them can matter; then add more links.
+  for (const icon of icons) {
+    const i = list.length + 1;
+    const [a, b] = i < count ? [pools[i], pools[rnd(i)]] : shuffle(pools.filter(p => p.length > 2));
+    if (!a?.length || !b?.length) break;
+    list.push([a.pop(), b.pop(), icon]);
+  }
+  return {cols, rows:y - 1, cells, tele:list};
+}
+// A board around a route somebody drew, with room beside it for wrong turns. path is {cols, rows, route}.
+function around({cols, rows, route}, {rect, tele:amount}) {
+  const m = rect ? 1 : 3, W = cols + 2 * m, H = rows + 2 * m, line = route.map(c => ((c / cols | 0) + m) * W + c % cols + m);
+  let cells = [...Array(W * H).keys()];
+  if (!rect) {
+    const beside = c => { const x = c % W, out = []; if (x) out.push(c - 1); if (x < W - 1) out.push(c + 1); if (c >= W) out.push(c - W); if (c + W < W * H) out.push(c + W); return out; };
+    const on = new Set(line), rim = [], add = c => { for (const k of beside(c)) if (!on.has(k)) rim.push(k); };
+    line.forEach(add);
+    const area = Math.min(W * H * .9, line.length * (2.1 + .4 * random()) + 4);
+    while (on.size < area && rim.length) { // grow outwards from the route, filling corners in more often than sticking out
+      const i = rnd(rim.length), c = rim[i];
+      if (!on.has(c) && beside(c).filter(k => on.has(k)).length < 2 && random() > .3) continue;
+      rim[i] = rim[rim.length - 1]; rim.pop();
+      if (!on.has(c)) { on.add(c); add(c); }
+    }
+    const outside = new Set(cells.filter(c => !on.has(c) && beside(c).length < 4)); // and no holes
+    for (const c of outside) for (const k of beside(c)) if (!on.has(k)) outside.add(k);
+    cells = cells.filter(c => !outside.has(c));
+  }
+  const xs = cells.map(c => c % W), ys = cells.map(c => c / W | 0), min = a => a.reduce((x, y) => Math.min(x, y)), max = a => a.reduce((x, y) => Math.max(x, y));
+  const x0 = min(xs), y0 = min(ys), w = max(xs) - x0 + 1, move = c => ((c / W | 0) - y0) * w + c % W - x0;
+  const shape = {cols:w, rows:max(ys) - y0 + 1, cells:cells.map(move), route:line.map(move)}, used = new Set(shape.route);
+  // Teleporters only go off the route, or it wouldn't be the line that was drawn.
+  return amount ? {...shape, tele:addTeleporters({...shape, cells:shape.cells.filter(c => !used.has(c))}, amount).tele} : shape;
+}
+function boardFor(side, opts) {
+  if (opts.path) return around(opts.path, opts);
+  if (opts.size) { const shape = rectangle(...opts.size); return opts.tele ? addTeleporters(shape, opts.tele) : shape; }
+  if (opts.boards > 1) return pieces(side, opts);
+  const box = opts.squares ? Math.ceil(side * 1.3) : Math.min(MAX, Math.ceil(side * 1.4)), area = Math.round(side * side);
+  let wide = Math.floor(side); // the bonus level uses the squarest rectangle that has exactly the right number
+  while (area % wide) wide--;
+  const shape = opts.rect ? rectangle(wide, area / wide) : opts.squares ? exactShape(box, box, area) : randomShape(box, box, Math.min(100, side * side));
+  return opts.tele ? addTeleporters(shape, opts.tele) : shape;
+}
+// Stepping on a square puts you on land(square): itself, or the other end of a teleporter.
+function lander(m) {
+  const mate = []; for (const [a, b] of m.tele || []) { mate[a] = b; mate[b] = a; }
+  return c => mate[c] ?? c;
+}
+
+// All the places two squares meet, before arrows are chosen.
+function joins(shape, wrap) {
+  const {cols, rows, cells} = shape, has = new Set(cells), list = [], met = new Set();
+  const join = (a, b, da, db, glue) => { met.add(a + ',' + b).add(b + ',' + a); list.push(glue ? [a, b, da, db, glue] : [a, b, da, db]); };
+  for (const c of cells) {
+    if (c % cols < cols - 1 && has.has(c + 1)) join(c, c + 1, 'R', 'L');
+    if (has.has(c + cols)) join(c, c + cols, 'D', 'U');
+  }
+  if (!wrap) return list;
+
+  // Find the separate pieces.
+  const parts = [], placed = new Set(), beside = []; for (const c of cells) beside[c] = [];
+  for (const [a, b] of list) { beside[a].push(b); beside[b].push(a); }
+  for (const c of cells) if (!placed.has(c)) {
+    const part = new Set([c]);
+    for (const q of part) for (const k of beside[q]) part.add(k);
+    part.forEach(q => placed.add(q));
+    parts.push(cells.filter(q => part.has(q)));
+  }
+  // Pair up the outer walls of each piece: in each row the far left wall goes with the far right one,
+  // and in each column the top goes with the bottom. The two walls facing each other across a notch
+  // go together too, so every outer wall has a partner.
+  const groups = [], axes = [];
+  for (const [count, line, step, da, db] of [[rows, c => c / cols | 0, 1, 'L', 'R'], [cols, c => c % cols, cols, 'U', 'D']]) for (const part of parts) {
+    const lanes = [], axis = []; // lanes[0] holds the far pairs, lanes[1] the first notch in each line, and so on
+    for (let i = 0; i < count; i++) {
+      const m = part.filter(c => line(c) === i);
+      if (!m.length) continue;
+      (lanes[0] ||= [])[i] = [m[0], m[m.length - 1]];
+      let lane = 0;
+      m.forEach((c, k) => { if (k && c !== m[k - 1] + step) (lanes[++lane] ||= [])[i] = [c, m[k - 1]]; });
+    }
+    for (const ends of lanes) {
+      const longest = Math.ceil(ends.filter(Boolean).length / 3);
+      // Neighbouring pairs make a group, which shares a color. Some groups are joined back to front.
+      for (let i = 0; i < count;) {
+        const len = longest - rnd(Math.ceil(longest / 2)), pairs = [];
+        while (pairs.length < len && ends[i]) pairs.push([...ends[i++], da, db]);
+        if (!pairs.length) { i++; continue; }
+        if (pairs.length > 1 && random() < .4) {
+          const back = pairs.map(p => p[1]).reverse();
+          pairs.forEach((p, k) => { p[1] = back[k]; });
+        }
+        groups.push(pairs); axis.push(...pairs);
+      }
+    }
+    axes.push(axis);
+  }
+  // A square can't be joined to itself, or twice to the same square: trade partners until none are.
+  // Partners are only traded within a piece, so a wrapped wall never leads to another piece.
+  for (let tries = 0; tries < 300; tries++) {
+    const seen = new Set(met);
+    let bad = false;
+    for (const axis of axes) for (const p of axis) {
+      if (p[0] === p[1] || seen.has(p[0] + ',' + p[1])) {
+        const q = axis[rnd(axis.length)];
+        [p[1], q[1]] = [q[1], p[1]];
+        bad = true;
+      } else seen.add(p[0] + ',' + p[1]).add(p[1] + ',' + p[0]);
+    }
+    if (!bad) break;
+  }
+  // The slider: 1 joins one pair, 9 joins every outer wall.
+  const all = groups.flat().length, palette = shuffle([...COLORS.keys()]), used = COLORS.map(() => 0), made = [];
+  let left = wrap === 1 ? 1 : wrap === 9 ? all : Math.max(2, Math.round(all * (wrap - 1) / 8));
+  for (const pairs of shuffle(groups)) {
+    const color = palette.reduce((x, y) => used[y] < used[x] ? y : x);
+    for (const [a, b, da, db] of pairs) {
+      if (!left || a === b || met.has(a + ',' + b)) continue;
+      const glue = {color, n:++used[color]};
+      join(a, b, da, db, glue); made.push(glue); left--;
+    }
+  }
+  if (wrap === 9 && left || !made.length) return null; // some wall found no partner: try another shape
+  for (const glue of made) if (used[glue.color] === 1) glue.n = 0; // a color used once needs no number
+  return list;
+}
+
+// ---------- the solver: how many ways survive AND collect every star? ----------
+// Stops at 2. Returns 99 if the search gets too long, so that maze is not used.
+function perfectWays(m, stars = m.stars) {
+  const land = lander(m), size = m.cols * m.rows, limit = 3000 + m.cells.length, out = []; for (const c of m.cells) out[c] = [];
+  for (const e of m.edges) out[e[0]].push([e[1], land(e[1])]);
+  const devil = new Uint8Array(size), heart = new Uint8Array(size), star = new Uint8Array(size), on = new Uint8Array(size);
+  for (const c of m.devils) devil[c] = 1;
+  for (const c of m.hearts || []) heart[c] = 1;
+  for (const c of stars) star[c] = 1;
+  const after = (hearts, to) => hearts > devil[to] ? Math.min(HEARTS, hearts - devil[to] + heart[to]) : 0;
+  const trail = []; // the squares visited so far
+  let ways = 0, work = 0, stamp = 0, missing = stars.length;
+  const visit = c => { on[c] = 1; trail.push(c); missing -= star[c]; };
+  const step = ([to, k]) => { visit(to); if (k !== to) visit(k); }; // both ends of a teleporter count as visited
+  const back = length => { while (trail.length > length) { const c = trail.pop(); on[c] = 0; missing += star[c]; } };
+
+  // Which ways on from here could still reach EXIT and every missing star with the hearts left?
+  // They are explored side by side, and once only one is left standing there is no need to finish it.
+  // Tricky maps have four ways on at most, so there are four sets of notes. best[k] is the most hearts
+  // anyone could have at k; a square is looked at again if that goes up.
+  const notes = Array.from({length:4}, () => ({seen:new Uint32Array(size), best:new Uint8Array(size)}));
+  const hopeful = kids => {
+    stamp++;
+    const looks = kids.map((kid, i) => {
+      const {seen, best} = notes[i], k = kid[1];
+      seen[k] = stamp; best[k] = kid[2];
+      return {kid, seen, best, line:[k], i:0, need:missing - star[kid[0]] - (kid[0] !== k ? star[k] : 0) + 1, ok:false, dead:false};
+    });
+    let open = looks;
+    while (open.length && looks.filter(l => !l.dead).length > 1) {
+      for (const l of open) {
+        const {seen, best, line, kid} = l;
+        for (let n = 0; n < 60 && !l.ok; n++) {
+          if (l.i === line.length) { l.dead = true; break; }
+          const c = line[l.i++];
+          for (const [to, k] of out[c]) if (!on[k] && k !== kid[0]) {
+            const left = after(best[c], to);
+            if (!left || seen[k] === stamp && left <= best[k]) continue;
+            if (seen[k] !== stamp) { seen[k] = stamp; if (star[k] || k === m.exit) l.need--; }
+            best[k] = left;
+            if (k !== m.exit) line.push(k);
+          }
+          if (!l.need) l.ok = true;
+        }
+      }
+      open = open.filter(l => !l.ok && !l.dead);
+    }
+    return looks.filter(l => !l.dead).map(l => l.kid);
+  };
+  const go = (c, hearts) => {
+    const length = trail.length;
+    while (ways < 2 && work <= limit) {
+      if (c === m.exit) { if (!missing) ways++; break; }
+      let kids = [];
+      for (const [to, k] of out[c]) if (!on[to] && !on[k]) { const left = after(hearts, to); if (left) kids.push([to, k, left]); }
+      // EXIT ends the walk, so it is only worth stepping on last.
+      kids = kids.filter(kid => kid[1] !== m.exit || !missing);
+      if (kids.length > 1) { work++; const ends = kids.filter(kid => kid[1] === m.exit); kids = [...ends, ...hopeful(kids.filter(kid => kid[1] !== m.exit))]; }
+      if (!kids.length) break;
+      if (kids.length > 1) {
+        for (const kid of kids) { const at = trail.length; step(kid); go(kid[1], kid[2]); back(at); }
+        break;
+      }
+      step(kids[0]); [, c, hearts] = kids[0];
+    }
+    back(length);
+  };
+  visit(m.start);
+  go(m.start, HEARTS);
+  return work > limit ? 99 : ways;
+}
+
+// ---------- the generator ----------
+// Of a few next steps, the ones that lead into the biggest open space. Each space is explored a bit at a time;
+// two that touch are the same space, and the last one still growing is the biggest.
+function roomiest(next, near, land, free) {
+  const owner = new Map(), team = next.map((_, i) => i), lines = next.map((k, i) => { owner.set(land(k), i); return [land(k)]; }), done = next.map(() => 0);
+  const boss = i => { while (team[i] !== i) i = team[i]; return i; };
+  for (;;) {
+    const growing = new Set(next.map((_, i) => i).filter(i => done[i] < lines[i].length).map(boss)), teams = new Set(next.map((_, i) => boss(i)));
+    if (teams.size === 1) return next;
+    if (growing.size < 2) {
+      const last = growing.size ? [...growing][0] : [...teams].reduce((x, y) => lines[y].length > lines[x].length ? y : x);
+      return next.filter((_, i) => boss(i) === last);
+    }
+    lines.forEach((line, i) => {
+      for (let n = 0; n < 12 && done[i] < line.length; n++) for (const z of near(line[done[i]++])) if (free(z)) for (const q of new Set([z, land(z)])) {
+        if (!owner.has(q)) { owner.set(q, i); line.push(q); } else team[boss(owner.get(q))] = boss(i);
+      }
+    });
+  }
+}
+// On a huge map a random walk soon shuts itself in. This one looks at how much room each step leaves.
+function longRoute(cells, near, land, plain, goal) {
+  let best = [];
+  for (let w = 0; w < 3 && best.length < goal; w++) {
+    const path = [plain[rnd(plain.length)]], used = new Set(path), touch = [], tight = .3 + .6 * random();
+    const use = c => { used.add(c); for (const k of near(c)) touch[k] = (touch[k] || 0) + 1; };
+    use(path[0]);
+    while (path.length < goal) {
+      const c = path[path.length - 1], next = near(c).filter(k => !used.has(k) && touch[k] === 1 && (land(k) === k || !touch[land(k)] && !used.has(land(k))));
+      if (!next.length) break;
+      const good = next.length < 2 ? next : roomiest(next, near, land, k => !used.has(k) && !touch[k]);
+      const room = k => near(k).filter(z => !touch[z]).length;
+      const k = random() < tight ? shuffle(good).reduce((x, y) => room(y) < room(x) ? y : x) : good[rnd(good.length)];
+      path.push(k); use(k);
+      if (land(k) !== k) { path.push(land(k)); use(land(k)); }
+    }
+    if (path.length > best.length) best = path;
+  }
+  return stretch(best, near, land, goal);
+}
+// Make a route longer by swapping single squares for little bumps into the empty space beside them,
+// and flip corners now and then so that new bumps fit. It still never runs beside itself.
+function stretch(path, near, land, goal) {
+  const after = [], before = [], used = new Set(path), touch = [], list = [...path], isTele = c => land(c) !== c;
+  path.forEach((c, i) => { after[c] = path[i + 1]; before[c] = path[i - 1]; });
+  const change = (c, by) => { if (by > 0) used.add(c); else used.delete(c); for (const k of near(c)) touch[k] = (touch[k] || 0) + by; };
+  for (const c of path) change(c, 1);
+  const open = (c, n) => !used.has(c) && !isTele(c) && (touch[c] || 0) === n;
+  for (let tries = 0, idle = 0; used.size < goal && idle < 40 * used.size && tries < 400 * goal; tries++, idle++) {
+    const i = rnd(list.length), x = list[i];
+    if (!used.has(x)) { list[i] = list[list.length - 1]; list.pop(); continue; }
+    const a = before[x], b = after[x];
+    if (a === undefined || b === undefined || isTele(x)) continue;
+    change(x, -1);
+    let way = null;
+    for (const u of shuffle([...near(a)])) if (!way && u !== x) {
+      if (open(u, 2) && near(b).includes(u) && random() < .3) way = [u];
+      else if (open(u, 1)) for (const v of shuffle([...near(u)])) if (!way && open(v, 0)) for (const w of near(v))
+        if (!way && w !== u && open(w, 1) && near(b).includes(w) && !near(u).includes(w)) way = [u, v, w];
+    }
+    if (!way) { change(x, 1); continue; }
+    if (way.length > 1) idle = 0;
+    [a, ...way, b].forEach((c, k, all) => { if (k) before[c] = all[k - 1]; if (k < all.length - 1) after[c] = all[k + 1]; });
+    for (const c of way) { change(c, 1); list.push(c); }
+  }
+  const route = [];
+  for (let c = path[0]; c !== undefined; c = after[c]) route.push(c);
+  return route;
+}
+/* - The perfect route is drawn first and never runs beside itself.
+   - Trap zones can be entered from the route, but lead to dead ends or round in circles.
+   - Decoy zones are the reverse: they flow into the route, and above all into EXIT, but
+     nothing leads into them. Working backwards from EXIT, they look like the way.
+   - Stars go on the route. Devils go everywhere, at most two of them on the route.
+   - A drawn route may run beside itself. The arrows between two such parts point back, into a square already used.
+   - Every arrow around ENTR points out and every arrow around EXIT points in. So the squares
+     beside ENTR are always traps, and the ones beside EXIT are always decoys.
+   - addShortcuts then opens other ways to EXIT that miss a star or cost too many hearts. */
+function attempt(shape, {wrap, stars:useStars, enemies, boards, hearts:useHearts}) {
+  const {cols, rows, cells} = shape, n = cells.length, edges = joins(shape, wrap);
+  if (!edges) return null;
+  const nb = []; for (const c of cells) nb[c] = [];
+  for (const [a, b] of edges) { nb[a].push(b); nb[b].push(a); }
+  const near = c => nb[c], land = lander(shape), isTele = c => land(c) !== c;
+
+  // Take the longest of many random walks. Turning into tight corners first makes them wind about.
+  const goalLength = 1 + Math.round(n * (.38 + random() * .17)), plain = cells.filter(c => !isTele(c));
+  let route = shape.route ? [...shape.route] : n > HUGE ? longRoute(cells, near, land, plain, goalLength) : [];
+  const at = [];
+  for (let w = 0; !shape.route && n <= HUGE && w < 30 && route.length < goalLength; w++) {
+    const path = [plain[rnd(plain.length)]], used = new Set(path), tight = random();
+    while (path.length < goalLength) {
+      const c = path[path.length - 1];
+      const next = near(c).filter(k => !used.has(k) && near(k).every(q => q === c || !used.has(q))
+        && (!isTele(k) || near(land(k)).every(q => !used.has(q))));
+      if (!next.length) break;
+      const room = k => near(k).filter(q => near(q).filter(z => used.has(z)).length === 0).length || 9;
+      const k = next.length > 1 && random() < tight ? shuffle(next).reduce((x, y) => room(y) < room(x) ? y : x) : next[rnd(next.length)];
+      path.push(k); used.add(k);
+      if (isTele(k)) { path.push(land(k)); used.add(land(k)); }
+    }
+    if (path.length > route.length) route = path;
+  }
+  while (isTele(route[route.length - 1])) route.length -= 2; // EXIT is never a teleporter
+  if (shape.tele && !shape.route && !route.some(isTele)) return null;
+  if (route.length < 4) return null;
+  route.forEach((c, i) => { at[c] = i; });
+  const start = route[0], exit = route[route.length - 1];
+
+  // Grow the decoy zones outwards from EXIT, plus a few from elsewhere on the route.
+  const kind = []; for (const c of cells) kind[c] = at[c] === undefined ? 'trap' : 'route';
+  const goal = Math.round((n - route.length) * (.35 + random() * .2)), decoys = [];
+  const beside = c => new Set(near(c).filter(k => kind[k] !== 'route').flatMap(k => [k, land(k)]));
+  const byStart = beside(start), byExit = beside(exit);
+  for (const k of byExit) { if (byStart.has(k)) { if (shape.route) continue; return null; } kind[k] = 'decoy'; decoys.push(k); }
+  const free = c => near(c).filter(k => kind[k] === 'trap' && !byStart.has(k));
+  // Squares with no room left beside them never get any again, so they drop out of these lists.
+  const alongRoute = route.slice(1), alongDecoys = [...decoys], first = [exit];
+  const pick = list => {
+    while (list.length) {
+      const i = rnd(list.length), f = free(list[i]);
+      if (f.length) return f[rnd(f.length)];
+      list[i] = list[list.length - 1]; list.pop();
+    }
+  };
+  while (decoys.length < goal) {
+    const c = pick(!decoys.length ? first : random() < .12 ? alongRoute : alongDecoys) ?? pick(alongDecoys) ?? pick(alongRoute);
+    if (c === undefined) break;
+    for (const k of new Set([c, land(c)])) { kind[k] = 'decoy'; decoys.push(k); alongDecoys.push(k); } // both ends of a pair are in the same kind of zone
+  }
+
+  // Number each zone along a wandering walk. Arrows mostly run from low to high, which
+  // makes long corridors, and a quarter run backwards, which makes circles.
+  const rank = []; let count = 0;
+  const walk = c => {
+    const stack = [c];
+    while (stack.length) {
+      const q = stack.pop();
+      if (rank[q] !== undefined) continue;
+      rank[q] = count++;
+      stack.push(...shuffle(near(q).filter(k => kind[k] === kind[q] && rank[k] === undefined)));
+    }
+  };
+  for (const c of shuffle([...cells])) if (kind[c] !== 'route' && rank[c] === undefined) walk(c);
+  const level = {decoy:0, route:1, trap:2};
+  for (const e of edges) {
+    const [a, b] = e;
+    const ok = kind[a] !== kind[b] ? level[kind[a]] < level[kind[b]]
+      : kind[a] === 'route' ? at[a] < at[b] === (!shape.route || Math.abs(at[a] - at[b]) === 1) : rank[a] < rank[b] !== random() < .25;
+    if (!ok) flip(e);
+  }
+  // A decoy with no arrow into it gives itself away, so turn a neighbour's arrow round.
+  const touching = []; for (const c of cells) touching[c] = []; // the edges round each square
+  for (const e of edges) { touching[e[0]].push(e); touching[e[1]].push(e); }
+  const into = c => touching[c].filter(e => e[1] === c).length;
+  for (const c of shuffle([...decoys])) if (!into(c)) {
+    const e = shuffle(touching[c].filter(e => e[0] === c && kind[e[1]] === 'decoy')).find(e => into(e[1]) > 1);
+    if (e) flip(e);
+  }
+  // Turn some route -> trap arrows round to make circles, where that can't open another way to EXIT.
+  for (const e of shuffle([...edges])) {
+    const [a, b] = e;
+    if (a === start || kind[a] !== 'route' || kind[b] !== 'trap' || random() < .5) continue;
+    flip(e);
+    // The earliest route square that still leads to trap b must not come before a.
+    let first = Infinity;
+    const seen = new Set([b]);
+    for (const q of seen) for (const [x, y] of touching[land(q)]) if (y === land(q)) {
+      if (kind[x] === 'trap') seen.add(x); else if (kind[x] === 'route') first = Math.min(first, at[x]);
+    }
+    if (first < at[a]) flip(e);
+  }
+
+  // Stars are spread along the route, one per stretch.
+  const inside = route.slice(1, -1).filter(c => !isTele(c)), stars = [];
+  if (useStars && !inside.length) return null;
+  const hoped = howMany(useStars, n < 16 ? 2 : n < 49 ? 3 : n < 95 ? 4 : n <= HUGE ? 5 : n / 30, 2.4);
+  const want = Math.min(inside.length, hoped);
+  for (let i = 0; i < want; i++) {
+    const lo = Math.floor(i * inside.length / want), hi = Math.floor((i + 1) * inside.length / want);
+    stars.push(inside[lo + rnd(hi - lo)]);
+  }
+  // Devils and hearts. Without hearts at most two devils are on the route, so it can be survived. Each
+  // heart on the route pays for one more devil, so only someone who picks them up on the way gets through.
+  const onRoute = shuffle(inside.filter(c => !stars.includes(c))), elsewhere = shuffle(cells.filter(c => kind[c] !== 'route' && !isTele(c)));
+  const total = howMany(enemies, 1.75 + .17 * elsewhere.length, 2.8), devils = [], hearts = [];
+  const life = enemies ? Math.min(howMany(useHearts, Math.max(1, .35 * total), 2), total + 1) : 0;
+  let bad = total < 3 && !life ? rnd(total + 1) : random() < .75 ? 2 : 1, good = 0;
+  if (life) {
+    good = Math.min(life, total, Math.max(1, Math.round(life * (.45 + .25 * random()))));
+    while (good && 2 * good + bad > Math.max(2, onRoute.length * .7)) good--;
+    bad = Math.min(total, good + bad);
+  }
+  bad = Math.min(bad, onRoute.length - good);
+  if (good > bad) return null;
+  // Put them in an order where you never run out of hearts, and never meet a heart while you have all three.
+  let now = HEARTS, d = bad, l = good;
+  for (const c of onRoute.slice(0, bad + good).sort((a, b) => at[a] - at[b])) {
+    const hurt = d && now > 1 && (now === HEARTS || !l || random() < d / (d + l));
+    if (hurt) { devils.push(c); d--; now--; } else { hearts.push(c); l--; now++; }
+  }
+  devils.push(...elsewhere.splice(0, total - bad));
+  hearts.push(...elsewhere.splice(0, life - good));
+  if (life && !hearts.length) return null;
+  if (enemies && !devils.length) return null;
+  if (enemies === 1 && devils.length !== 1) return null;
+
+  if (!edges.some(e => kind[e[0]] === 'route' && kind[e[1]] === 'trap')) return null;
+  const wraps = route.slice(1).filter((c, i) => touching[c].some(e => e[4] && e[0] === route[i] && e[1] === c)).length;
+  const extra = (wrap ? .15 * Math.min(2, wraps) : 0) + .15 * Math.min(Math.max(3, boards), route.filter(isTele).length / 2)
+    + (hoped ? want / hoped : 0) + .1 * Math.min(3, near(start).length) + .1 * Math.min(4, near(exit).length);
+  const t = {extra, kind, at, touching, length:route.length, maze:{cols, rows, cells, start, exit, stars, devils, hearts, edges, tele:shape.tele || []}};
+  t.score = hardness(t);
+  return t;
+}
+// How hard a maze is: how long the route is, how short the shortest way out is, and how much of the
+// map someone searches at random before they find the way, both from ENTR and backwards from EXIT.
+function hardness({maze:m, length, extra}) {
+  const n = m.cells.length, land = lander(m), out = [], back = [];
+  for (const c of m.cells) { out[c] = []; back[c] = []; }
+  for (const [a, b] of m.edges) { out[a].push(land(b)); back[land(b)].push(a); }
+  const search = (to, from, goal) => {
+    let sum = 0;
+    for (let i = 0; i < 8; i++) {
+      const seen = new Set(), stack = [from];
+      while (stack.length) {
+        const c = stack.pop();
+        if (seen.has(c)) continue;
+        seen.add(c);
+        if (c === goal) break;
+        stack.push(...shuffle([...to[c]]));
+      }
+      sum += seen.size;
+    }
+    return sum / 8 / n;
+  };
+  const ahead = search(out, m.start, m.exit), behind = search(back, m.exit, m.start);
+  return 2 * length / n + shortest(m) / n + ahead + behind + 2 * Math.min(ahead, behind) + extra;
+}
+// Squares on the shortest way from ENTR to EXIT, whether or not it gets the stars.
+function shortest(m) {
+  const land = lander(m), dist = [], line = [m.start], out = [];
+  for (const [a, b] of m.edges) (out[a] ||= []).push(land(b));
+  dist[m.start] = 1;
+  for (const c of line) for (const k of out[c] || []) if (!dist[k]) { dist[k] = dist[c] + 1; line.push(k); }
+  return dist[m.exit] || 0;
+}
+// The same for huge maps, where checking one at a time would take forever. Only ways that clearly skip a star are
+// opened, many at once, and the whole map is checked after each batch. A batch that fails is undone and split.
+function addManyShortcuts({maze, kind, at, touching}, checks) {
+  const land = lander(maze), least = .7 * shortest(maze), starry = new Set(maze.stars), upTo = [0], picks = [];
+  const order = []; maze.cells.forEach(c => { if (at[c] !== undefined) order[at[c]] = c; });
+  order.forEach((c, i) => { upTo[i + 1] = upTo[i] + starry.has(c); });
+  const between = (i, j) => upTo[j] - upTo[i + 1]; // stars after step i and before step j
+  for (const e of shuffle([...maze.edges])) {
+    if (picks.length > maze.cells.length / 10) break;
+    const [a, b] = e, trap = kind[a] === 'route' && kind[b] === 'trap', decoy = kind[a] === 'decoy' && kind[b] === 'route';
+    if (!trap && !decoy || a === maze.start || b === maze.exit) continue;
+    let near;
+    const seen = new Set([trap ? b : land(a)]);
+    for (const q of seen) for (const [x, y] of touching[trap ? land(q) : q]) {
+      if (trap ? y !== land(q) && y !== q : x !== q) continue;
+      const k = trap ? x : land(y);
+      if (kind[k] === kind[q]) seen.add(k);
+      else if (kind[k] === 'route' && (trap ? at[k] < at[a] : at[k] > at[b])) near = near === undefined ? at[k] : trap ? Math.max(near, at[k]) : Math.min(near, at[k]);
+    }
+    if (near !== undefined && (trap ? between(near, at[a]) : between(at[b], near)) > 0) picks.push(e);
+  }
+  let size = 16;
+  while (picks.length && checks-- > 0) {
+    const batch = picks.splice(-size);
+    batch.forEach(flip);
+    if (shortest(maze) >= least && perfectWays(maze) === 1) { size = Math.min(128, size * 2); continue; }
+    batch.forEach(flip);
+    if (batch.length > 1) picks.push(...batch);
+    size = Math.max(1, batch.length >> 1);
+  }
+}
+// Open other ways to EXIT, keeping each one only if the perfect way is still the only perfect way
+// and nobody can get out much faster than by the perfect way.
+function addShortcuts({maze, kind}, checks = Infinity) {
+  const least = .7 * shortest(maze);
+  let left = 2 + (maze.cells.length / 12 | 0);
+  for (const e of shuffle([...maze.edges])) {
+    if (!left || checks <= 0) break;
+    const [a, b] = e, trap = kind[a] === 'route' && kind[b] === 'trap', decoy = kind[a] === 'decoy' && kind[b] === 'route';
+    if (!trap && !decoy || a === maze.start || b === maze.exit) continue;
+    checks--;
+    flip(e);
+    // Skip it if the trap can no longer be entered or the decoy no longer gets out, since that opens nothing.
+    const opens = trap ? canReach(maze, maze.start, a) && canReach(maze, maze.start, b) : canReach(maze, lander(maze)(a), maze.exit);
+    if (opens && shortest(maze) >= least && perfectWays(maze) === 1) left--; else flip(e);
+  }
+}
+function canReach(m, from, to) {
+  const seen = new Set([from]), land = lander(m), out = [];
+  for (const [a, b] of m.edges) (out[a] ||= []).push(land(b));
+  for (const q of seen) if (q !== m.exit) for (const k of out[q] || []) seen.add(k);
+  return seen.has(to);
+}
+// Try a batch, then take the hardest one that can be given shortcuts.
+function makeMaze(side, opts, seed) {
+  random = seed === undefined ? Math.random : seeded(seed);
+  if (opts.size) opts = {...opts, boards:1};
+  if (opts.boards > 1) side = Math.max(4, side); // hardly anything smaller works, so don't waste time on it
+  if (opts.path) side = Math.sqrt(boardFor(side, opts).cells.length);
+  const huge = side * side > HUGE;
+  for (let tries = 0;; tries++) {
+    if (tries && tries % 12 === 0) { // too cramped for these settings
+      if (!opts.size && !opts.path) side++; // so use a slightly bigger board
+      else { opts = {...opts}; for (const k of ['stars', 'enemies', 'hearts', 'tele', 'wrap']) if (opts[k]) opts[k]--; } // or a bit less of everything
+    }
+    const batch = [], squares = side * side;
+    for (let i = 0; i < (huge ? Math.max(8, 32000 / squares) : side > 7 ? 40 : 80); i++) {
+      const t = attempt(boardFor(side, opts), opts);
+      if (t) batch.push(t);
+      if (huge && batch.length >= 4000 / squares) break;
+    }
+    batch.sort((a, b) => b.score - a.score);
+    // It must have one perfect way. With stars, there must also be a way to survive that misses some.
+    const good = [], checks = Math.max(24, Math.min(80, 80000 / squares)); // how much work to put into a huge map
+    for (const t of batch.slice(0, 20)) {
+      if (huge && opts.stars) addManyShortcuts(t, checks);
+      else if (opts.stars || opts.enemies) addShortcuts(t, huge ? checks : Infinity);
+      if (perfectWays(t.maze) !== 1 || opts.stars && tries < 6 && perfectWays(t.maze, []) < 2) continue;
+      t.score = hardness(t);
+      if (good.push(t) === (huge ? 1 : 5)) break;
+    }
+    if (good.length) return good.reduce((x, y) => y.score > x.score ? y : x).maze;
+  }
+}
+
+// ---------- the game ----------
+// How much of everything, from the menu. 0 means none.
+const opts = {stars:5, enemies:5, tele:0, boards:1, wrap:0, rect:false, hearts:5, timer:false, day:false};
+// Saved progress: levels won, the level being played, each level's maze, and which were perfect.
+// The bonus level is number -1. It has any number of squares, and opens up once level 10 is won.
+const BONUS = -1, BONUS_AFTER = 10;
+const SHARED = -2; // playing a maze from a code. save.back is the level to go back to afterwards.
+const blank = () => ({best:0, at:0, mazes:[], perfect:[], bonus:{squares:200, wide:20, high:25, best:0}});
+const MOST = 10000, LEAST = 4; // most squares in a bonus maze, and the shortest side of a rectangle
+let save = blank();
+// Names the settings a maze was made with. Hearts only matter when there are devils, so mazes without devils keep their old name.
+const settings = () => JSON.stringify({...opts, hearts:undefined, timer:undefined, day:undefined}) + (opts.enemies && opts.hearts ? ' hearts ' + opts.hearts : '');
+// The timer and day mode have their own places, because copies of the page from before it crash on a setting they don't know.
+// Browsers do sometimes show an old copy, so a new setting should never be added to maze-settings.
+const keepOpts = () => { try { localStorage.setItem('maze-settings', JSON.stringify({...opts, timer:undefined, day:undefined})); for (const k of ['timer', 'day']) localStorage.setItem('maze-' + k, opts[k] ? '1' : '0'); } catch {} };
+try {
+  const get = k => localStorage.getItem('maze-' + k), old = JSON.parse(get('save'));
+  if (old) save = {...save, ...old};
+  else save.best = save.at = +get('best') || 0; // from before levels were saved
+  if (get('settings')) {
+    const kept = JSON.parse(get('settings'));
+    for (const k in opts) if (k in kept) opts[k] = kept[k]; // and skip any that this copy doesn't know
+    for (const k of ['timer', 'day']) if (get(k)) opts[k] = get(k) === '1';
+    if (typeof opts.wrap === 'boolean') { // wrap used to be a switch
+      const key = settings();
+      opts.wrap = opts.wrap ? 7 : 0;
+      for (const m of save.mazes) if (m?.key === key) m.key = settings();
+    }
+  }
+  else { // settings from when these were switches
+    const was = (k, usual) => (get(k) ?? usual) === '1', amount = +get('amount') || 5;
+    const on = {stars:was('stars', '1'), enemies:was('enemies', '1'), tele:was('tele', '0'), wrap:was('wrap', '0'), rect:was('rect', '0')}, conn = was('conn', '1');
+    const key = JSON.stringify(on) + (on.tele && conn ? ' connected' : '') + (amount === 5 ? '' : ' amount ' + amount);
+    for (const k of ['stars', 'enemies', 'tele']) opts[k] = on[k] ? amount : 0;
+    opts.wrap = on.wrap ? 7 : 0; opts.rect = on.rect; opts.boards = on.tele && !conn ? 2 : 1;
+    for (const m of save.mazes) if (m?.key === key) m.key = settings(); // same settings, so keep those mazes
+  }
+} catch {}
+// Only sensible values, whatever was saved.
+for (const k in opts) opts[k] = typeof opts[k] === 'boolean' || ['rect', 'timer', 'day'].includes(k) ? !!opts[k] : Math.max(k === 'boards' ? 1 : 0, Math.min(k === 'boards' ? 6 : 9, Math.round(opts[k]) || 0));
+if (opts.boards > 1 && !opts.tele) opts.tele = 5;
+keepOpts();
+// Another tab may have got further since this one was opened, so never save over its progress. save.wiped is when
+// progress was last erased, so that a tab from before that doesn't bring it back.
+const store = () => {
+  try {
+    const now = JSON.parse(localStorage.getItem('maze-save')), mine = save.wiped || 0, other = now?.wiped || 0;
+    if (now && other > mine) Object.assign(save, {best:now.best, perfect:now.perfect, wiped:other});
+    else if (now && other === mine) {
+      save.best = Math.max(save.best, now.best || 0);
+      (now.perfect || []).forEach((yes, i) => { if (yes) save.perfect[i] = true; });
+      if (now.bonus?.best > save.bonus.best) save.bonus.best = now.bonus.best;
+    }
+  } catch {}
+  try { localStorage.setItem('maze-save', JSON.stringify(save)); } catch {}
+};
+
+// ---------- codes ----------
+// A code is a number holding every setting that matters plus a seed, so it says exactly how to make a maze and
+// nothing has to be stored online. Levels have 6 characters and the bonus level 8, because it has far more sizes.
+// Changing how mazes are made, or anything here, makes old codes give different mazes.
+const LETTERS = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O, which look like 1 and 0
+const LEVEL_CODE = 6, BONUS_CODE = 8, big = BigInt, space = length => 34n ** big(length);
+const SIZES = [...Array.from({length:19}, (_, i) => 100 + 50 * i), ...Array.from({length:18}, (_, i) => 1500 + 500 * i)]; // on the bonus slider
+const WIDTHS = []; // for each width, how many heights are allowed
+for (let w = LEAST; w * LEAST <= MOST; w++) WIDTHS.push(Math.floor(MOST / w) - LEAST + 1);
+const RECTS = WIDTHS.reduce((x, y) => x + y);
+// Mixed numbers: pack([[value, how many values there are], ...]) and back.
+const pack = list => list.reduce((sum, [v, of]) => sum * big(of) + big(v), 0n);
+const unpack = (v, ofs) => { const out = []; for (const of of [...ofs].reverse()) { out.unshift(Number(v % big(of))); v /= big(of); } return out; };
+const LEVEL_PARTS = [10, 91, 55, 10, 2, 10], FREE_PARTS = [10, 91, 55, 10, SIZES.length], RECT_PARTS = [10, 91, 10, 10, RECTS];
+const all = parts => parts.reduce((x, y) => x * big(y), 1n);
+const LEVEL_SEEDS = space(LEVEL_CODE) / all(LEVEL_PARTS), BONUS_SEEDS = space(BONUS_CODE) / (all(FREE_PARTS) + all(RECT_PARTS));
+// Stir the number so that codes for similar mazes look nothing alike. 34 shares no factor with the multiplier.
+const STIR = 387420489n, stir = (v, N) => (v * STIR + 777777n) % N;
+const unstir = (v, N) => {
+  let [a, b, x, y] = [STIR % N, N, 1n, 0n];
+  while (b) { const q = a / b; [a, b] = [b, a % b]; [x, y] = [y, x - q * y]; }
+  return ((v - 777777n) * x % N + N) % N;
+};
+const spell = (v, length) => { let s = ''; for (v = stir(v, space(length)); s.length < length; v /= 34n) s = LETTERS[Number(v % 34n)] + s; return s; };
+function newCode(level) {
+  const {stars, enemies, hearts, tele, boards, wrap, rect} = opts;
+  const foes = enemies ? 1 + (enemies - 1) * 10 + hearts : 0, links = boards > 1 ? 10 + (boards - 2) * 9 + Math.max(1, tele) - 1 : tele;
+  const seed = seeds => big(Math.floor(Math.random() * Number(seeds)));
+  if (level !== BONUS) return spell(pack([[stars, 10], [foes, 91], [links, 55], [wrap, 10], [+rect, 2], [Math.min(level, 9), 10]]) * LEVEL_SEEDS + seed(LEVEL_SEEDS), LEVEL_CODE);
+  const {squares, wide, high} = save.bonus;
+  const v = rect ? all(FREE_PARTS) + pack([[stars, 10], [foes, 91], [tele, 10], [wrap, 10], [WIDTHS.slice(0, wide - LEAST).reduce((x, y) => x + y, 0) + high - LEAST, RECTS]])
+    : pack([[stars, 10], [foes, 91], [links, 55], [wrap, 10], [SIZES.indexOf(squares), SIZES.length]]);
+  return spell(v * BONUS_SEEDS + seed(BONUS_SEEDS), BONUS_CODE);
+}
+// A maze around a drawn line has a long code, which also holds every turn of the line.
+const AROUND = 'URDL', DRAWN_PARTS = [10, 91, 10, 10, 2, 4], DRAWN_SEEDS = space(3), CHECK = 1151n, DRAWN_CODE = 12, WIDEST = 40;
+const isDrawn = maze => (maze.code || '').length >= DRAWN_CODE;
+function drawnCode(steps) { // steps is a string like 'RRDDL'
+  const {stars, enemies, hearts, tele, wrap, rect} = opts;
+  let v = 1n; // marks where the turns begin
+  for (let i = 1; i < steps.length; i++) v = v * 3n + big((AROUND.indexOf(steps[i]) - AROUND.indexOf(steps[i - 1]) + 5) % 4);
+  v = v * all(DRAWN_PARTS) + pack([[stars, 10], [enemies ? 1 + (enemies - 1) * 10 + hearts : 0, 91], [tele, 10], [wrap, 10], [+rect, 2], [AROUND.indexOf(steps[0]), 4]]);
+  v = v * DRAWN_SEEDS + big(Math.floor(Math.random() * Number(DRAWN_SEEDS)));
+  v = v * CHECK + v % CHECK; // so that a mistyped code isn't taken for a different maze
+  let length = DRAWN_CODE;
+  while (space(length) <= v) length++;
+  return spell(v, length);
+}
+function readDrawn(v) {
+  const check = v % CHECK; v /= CHECK;
+  if (check !== v % CHECK) return null;
+  const seed = Number(v % DRAWN_SEEDS) + 1; v /= DRAWN_SEEDS;
+  const [stars, foes, tele, wrap, rect, first] = unpack(v % all(DRAWN_PARTS), DRAWN_PARTS), turns = [];
+  for (v /= all(DRAWN_PARTS); v > 2n; v /= 3n) turns.push(Number(v % 3n));
+  if (v !== 1n || turns.length < 3) return null;
+  let d = first, x = 0, y = 0;
+  const spots = [[0, 0]], go = () => { const [dx, dy] = DIRS[AROUND[d]]; spots.push([x += dx, y += dy]); };
+  go();
+  for (const t of turns.reverse()) { d = (d + t + 3) % 4; go(); }
+  if (new Set(spots.map(String)).size < spots.length) return null; // the line crosses itself, so this was never a real code
+  const low = i => spots.reduce((m, s) => Math.min(m, s[i]), 0), high = i => spots.reduce((m, s) => Math.max(m, s[i]), 0);
+  const x0 = low(0), y0 = low(1), cols = high(0) - x0 + 1, rows = high(1) - y0 + 1;
+  if (cols > WIDEST || rows > WIDEST) return null;
+  return {seed, stars, foes, tele, wrap, rect:!!rect, path:{cols, rows, route:spots.map(([a, b]) => (b - y0) * cols + a - x0)}};
+}
+// What a code says to make: {code, squares, job}, where job is what makeMaze needs. null if it isn't a code.
+function readCode(text) {
+  const code = text.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/I/g, '1'), length = code.length;
+  if (length !== LEVEL_CODE && length !== BONUS_CODE && !(length >= DRAWN_CODE && length < 900)) return null;
+  const v = unstir([...code].reduce((sum, l) => sum * 34n + big(LETTERS.indexOf(l)), 0n), space(length)), seeds = length === LEVEL_CODE ? LEVEL_SEEDS : BONUS_SEEDS;
+  const seed = Number(v % seeds) + 1, what = v / seeds, free = all(FREE_PARTS);
+  const settle = (stars, foes, links, wrap) => ({stars, enemies:foes && 1 + ((foes - 1) / 10 | 0), hearts:foes && (foes - 1) % 10, wrap,
+    tele:links < 10 ? links : 1 + (links - 10) % 9, boards:links < 10 ? 1 : 2 + ((links - 10) / 9 | 0)});
+  if (length >= DRAWN_CODE) {
+    const drawn = readDrawn(v);
+    if (!drawn) return null;
+    const {path} = drawn, squares = (path.cols + 2) * (path.rows + 2);
+    return {code, squares, job:[Math.sqrt(squares), {...settle(drawn.stars, drawn.foes, drawn.tele, drawn.wrap), rect:drawn.rect, path}, drawn.seed]};
+  }
+  if (length === LEVEL_CODE) {
+    if (what >= all(LEVEL_PARTS)) return null;
+    const [stars, foes, links, wrap, rect, level] = unpack(what, LEVEL_PARTS), side = sideFor(level);
+    return {code, squares:side * side, job:[side, {...settle(stars, foes, links, wrap), rect:!!rect || !level}, seed]}; // level 1 is always a square
+  }
+  if (what < free) {
+    const [stars, foes, links, wrap, i] = unpack(what, FREE_PARTS), squares = SIZES[i];
+    return {code, squares, job:[Math.sqrt(squares), {...settle(stars, foes, links, wrap), rect:false, squares}, seed]};
+  }
+  if (what >= free + all(RECT_PARTS)) return null;
+  let [stars, foes, links, wrap, i] = unpack(what - free, RECT_PARTS), w = 0;
+  while (i >= WIDTHS[w]) i -= WIDTHS[w++];
+  const size = [w + LEAST, i + LEAST], squares = size[0] * size[1];
+  return {code, squares, job:[Math.sqrt(squares), {...settle(stars, foes, links, wrap), rect:true, squares, size}, seed]};
+}
+const mazeOf = ({code, job}) => ({...makeMaze(...job), code});
+const mazeFor = level => mazeOf(readCode(newCode(level)));
+// A level keeps its maze until the menu settings change.
+// The key also names the maze rules, so mazes saved under older rules are replaced.
+const bonusKey = () => settings() + (opts.rect ? ` size ${save.bonus.wide}x${save.bonus.high}` : ' squares ' + save.bonus.squares) + ' rules 1';
+const bonusReady = () => save.bonus.key === bonusKey() && !save.bonus.won;
+function openLevel(level) {
+  if (level === SHARED) return save.shared.maze;
+  if (level === BONUS) {
+    const b = save.bonus;
+    if (!bonusReady()) Object.assign(b, {key:bonusKey(), won:false, maze:mazeFor(BONUS)});
+    save.at = level;
+    store();
+    return b.maze;
+  }
+  // rules 4: notches wrap too. rules 5: wrapped walls stay on their own piece, which only small levels ever broke.
+  const key = settings() + ' rules ' + (!opts.wrap ? 3 : opts.boards > 1 && level < 5 ? 5 : 4);
+  if (save.mazes[level]?.key !== key) save.mazes[level] = {key, maze:mazeFor(level)};
+  save.at = level;
+  store();
+  return save.mazes[level].maze;
+}
+const fresh = (maze, streak) => ({maze, streak, path:[maze.start], via:[], status:'play'});
+
+save.bonus = {...blank().bonus, ...save.bonus}; // saves from before the bonus level, or before it had sizes
+// A bonus maze already there is always kept on a refresh, since a new one can take a while.
+if (save.at === BONUS && save.bonus.maze) save.bonus.won = false;
+if (!SIZES.includes(save.bonus.squares)) save.bonus.squares = SIZES.reduce((x, y) => Math.abs(y - save.bonus.squares) < Math.abs(x - save.bonus.squares) ? y : x);
+if (save.at === SHARED && !save.shared) save.at = save.back ?? 0;
+let g = fresh(save.at === BONUS && save.bonus.maze || openLevel(save.at), save.at);
+let endedAt = 0, endTimer = 0;
+const here = () => g.path[g.path.length - 1];
+// Sets of what is where, worked out once per maze.
+const lookups = new WeakMap();
+const where = maze => {
+  if (!lookups.has(maze)) lookups.set(maze, {devils:new Set(maze.devils), hearts:new Set(maze.hearts)});
+  return lookups.get(maze);
+};
+const heartsLeft = () => {
+  const {devils, hearts} = where(g.maze);
+  let n = HEARTS;
+  for (const c of new Set(g.path)) if (n) n = devils.has(c) ? n - 1 : hearts.has(c) ? Math.min(HEARTS, n + 1) : n;
+  return n;
+};
+const gotStars = () => { const been = new Set(g.path); return g.maze.stars.filter(c => been.has(c)).length; };
+
+const spot = c => [100 + c % g.maze.cols * 200, 100 + (c / g.maze.cols | 0) * 200];
+const side = (c, d, far = 100) => { const [x, y] = spot(c); return [x + DIRS[d][0] * far, y + DIRS[d][1] * far]; };
+const HEART = 'M0 10C-16-1-10-11-4-10Q-1-9 0-5Q1-9 4-10C10-11 16-1 0 10Z';
+const pentagram = r => {
+  const p = [0, 2, 4, 1, 3].map(i => { const a = (i * 72 - 90) * Math.PI / 180; return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); });
+  return `M${p.join('L')}Z`;
+};
+const ring = r => `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const star = r => pentagram(r) + ring(r);
+
+// The outline of a shape with a smaller copy winding into the middle.
+function spiral(pts, size = 50) {
+  const n = pts.length, turns = 1.5 * n, p = (i, k) => pts[i % n].map(v => (v * k * size).toFixed(1)).join(' ');
+  return `M${pts.map((_, i) => p(i, 1)).join('L')}ZM${Array.from({length:turns + 1}, (_, i) => p(i, .62 - .5 * i / turns)).join('L')}`;
+}
+
+// ---------- zoom ----------
+// Zoomed in, about 6 squares show at once. view.x and view.y are the middle of what you see.
+const SHOW = 6.2 * 200;
+const view = {x:0, y:0, pad:12, box:null, timer:0};
+let zoomOut = false;
+try { zoomOut = localStorage.getItem('maze-zoomout') === '1'; } catch {}
+const isBig = () => Math.max(g.maze.cols, g.maze.rows) > 7;
+const reveal = () => isDrawn(g.maze) && g.status === 'won'; // after winning a drawn maze, show the whole drawing
+const zoomedIn = () => isBig() && !zoomOut && !reveal();
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+function look(slide) {
+  const {cols, rows} = g.maze, board = $('board'), {pad} = view, W = cols * 200, H = rows * 200;
+  let box = [-pad, -pad, W + 2 * pad, H + 2 * pad];
+  if (zoomedIn()) {
+    const w = board.clientWidth || 1, h = board.clientHeight || 1, k = SHOW / Math.min(w, h), vw = w * k, vh = h * k;
+    // Stay on the map; if one direction fits completely, centre it.
+    const hold = (v, size, all) => size >= all + 2 * pad ? all / 2 : Math.max(size / 2 - pad, Math.min(all + pad - size / 2, v));
+    view.x = hold(view.x, vw, W); view.y = hold(view.y, vh, H);
+    box = [view.x - vw / 2, view.y - vh / 2, vw, vh];
+    const more = {L:box[0] > -pad + 1, R:box[0] + vw < W + pad - 1, U:box[1] > -pad + 1, D:box[1] + vh < H + pad - 1};
+    for (const b of $('view').querySelectorAll('[data-pan]')) b.classList.toggle('off', !more[b.dataset.pan]);
+  }
+  cancelAnimationFrame(view.timer);
+  const from = view.box, t0 = performance.now(), set = b => { view.box = b; board.setAttribute('viewBox', b.map(v => v.toFixed(1)).join(' ')); };
+  if (!slide || !from || calm.matches) return set(box);
+  const step = t => {
+    const p = Math.max(0, Math.min(1, (t - t0) / 220)), q = p * (2 - p);
+    set(box.map((v, i) => from[i] + (v - from[i]) * q));
+    if (p < 1) view.timer = requestAnimationFrame(step);
+  };
+  view.timer = requestAnimationFrame(step);
+}
+// Keep the dot comfortably on screen.
+function follow(slide) {
+  const [x, y] = spot(here()), room = 340;
+  view.x = Math.max(x - room, Math.min(x + room, view.x));
+  view.y = Math.max(y - room, Math.min(y + room, view.y));
+  look(slide);
+}
+function setZoom() {
+  $('zoom').hidden = !isBig() || reveal();
+  $('board').classList.toggle('reveal', reveal());
+  $('zoom').setAttribute('aria-pressed', zoomOut);
+  $('view').classList.toggle('in', zoomedIn());
+}
+function pan(d) {
+  if (!zoomedIn()) return;
+  const step = g.maze.cells.length > HUGE ? 1000 : 600;
+  view.x += DIRS[d][0] * step; view.y += DIRS[d][1] * step;
+  look(true);
+}
+$('view').addEventListener('click', e => { const b = e.target.closest('[data-pan]'); if (b) pan(b.dataset.pan); });
+function setZoomOut(on) {
+  zoomOut = on;
+  try { localStorage.setItem('maze-zoomout', zoomOut ? '1' : '0'); } catch {}
+  drawMaze();
+}
+$('zoom').addEventListener('click', () => {
+  setZoomOut(!zoomOut); [view.x, view.y] = spot(here()); look();
+});
+const fit = new ResizeObserver(() => look());
+new ResizeObserver(([e]) => $('title').style.setProperty('--side', e.target.offsetWidth + 46 + 'px')).observe($('word').parentNode); // the title gets the room that is left
+fit.observe($('board'));
+
+function showDay() {
+  document.documentElement.classList.toggle('day', opts.day);
+  document.querySelector('meta[name=theme-color]').content = opts.day ? '#fff' : '#000';
+}
+function drawMaze() {
+  showDay();
+  setZoom();
+  const {maze} = g, {cols, rows} = maze, board = $('board');
+  // Bigger boards have slightly bolder lines and arrows, the same zoomed in and out, so arrows never crowd the squares.
+  const f = Math.min(.6, (Math.max(cols, rows) - 2) / 6), glued = maze.edges.some(e => e[4]), pad = glued ? 84 : 12;
+  view.pad = pad;
+  board.style.setProperty('--k', 1 + .6 * f);
+  board.style.setProperty('--t', 1 + .12 * f);
+  $('body').setAttribute('transform', `scale(${1 + .4 * Math.min(1, f)})`);
+  const [title, text, who] = titleOf(maze); // the same ones as on paper
+  $('title').textContent = title;
+  $('title').style.setProperty('--fit', Math.max(17, Math.min(25, 290 / title.length)) + 'px'); // long ones get smaller, then use two lines
+  $('title').style.setProperty('--word', Math.max(...title.split(' ').map(w => w.length))); // and the longest word must fit
+  $('verse').innerHTML = `${text} <cite>— ${who}</cite>`;
+  const art = mazeArt(maze, f, opts.day ? 5 * (1 + .8 * f) : 0); // day mode is drawn like the printed page, but with straight arrows
+  $('walls').innerHTML = art.walls;
+  $('things').innerHTML = art.things;
+  const name = c => `row ${(c / cols | 0) + 1} column ${c % cols + 1}`;
+  board.setAttribute('aria-label', `Maze, ${cols} by ${rows}. Enter ${name(maze.start)}, exit ${name(maze.exit)}. ` + (maze.cells.length > HUGE ? '' : 'Arrows: '
+    + maze.edges.map(e => name(e[0]) + ' to ' + name(e[1]) + (e[4] ? ' by wrapping' : '')).join(', ')
+    + `. Teleporters: ${maze.tele.map(([a, b]) => name(a) + ' with ' + name(b)).join(', ') || 'none'}. Stars: ${maze.stars.map(name).join(', ')}. Devils: ${maze.devils.map(name).join(', ') || 'none'}. Hearts: ${maze.hearts?.map(name).join(', ') || 'none'}.`));
+}
+// The picture of a maze, for the screen or for paper. f is how much bolder to make things.
+// paper is the width of the pen to draw with, so that lines come out equally fine whatever the size of the maze.
+function mazeArt(maze, f, paper, wonky) {
+  const {cols, rows, cells} = maze, has = new Set(cells);
+  const tint = c => paper ? PAPER[c] : c;
+  // Each square's four sides: shared sides are inner lines, the rest are the outline.
+  // Lines and arrows are drawn in tiles of 10 by 10 squares, so a giant map only has to paint the tiles in view.
+  let outer = '';
+  const inner = {}, plain = {}, tile = c => (c / cols / 10 | 0) + ' ' + (c % cols / 10 | 0), add = (to, c, d) => { const k = tile(c); to[k] = (to[k] || '') + d; };
+  const next = (c, d) => { const x = c % cols + DIRS[d][0]; return x >= 0 && x < cols && has.has(c + DIRS[d][0] + DIRS[d][1] * cols); };
+  const wall = (c, d) => { const [x, y] = side(c, d); return DIRS[d][0] ? `M${x} ${y - 100}v200` : `M${x - 100} ${y}h200`; };
+  for (const c of cells) for (const d in DIRS)
+    if (!next(c, d)) outer += wall(c, d); else if (d === 'R' || d === 'D') add(inner, c, wall(c, d));
+  let h = Object.values(inner).map(d => `<path d="${d}" style="stroke-width:${paper ? paper * .45 : 5 - 1.2 * Math.min(1, f) + .5 * f}" opacity="${paper ? .4 : 1 - .5 * Math.min(1, f)}"/>`).join('') + `<path d="${outer}"${paper ? ` style="stroke-width:${paper}"` : ''}/>`;
+  // ENTR and EXIT stand on dull gold. Colored arrows on their walls get a dark edge so they still show up.
+  const ends = [maze.start, maze.exit];
+  h = ends.map(c => { const [x, y] = spot(c); return `<rect class="end" x="${x - 100}" y="${y - 100}" width="200" height="200"/>`; }).join('') + h;
+  const thin = paper || 5 * (1 + .8 * f), big = 1 + .5 * f;
+  const arrow = (c, d, turn, color) => `<path transform="translate(${side(c, d).join(' ')}) rotate(${turn}) scale(${big})" style="stroke-width:${(thin + (color === '#000' ? 9 + 3 * f : 0)) / big}${color ? ';stroke:' + color : ''}" d="M-15 -21 17 0 -15 21"/>`;
+  let door = 0; // on paper every joined pair of walls has its own number, so nobody needs to see the color
+  for (const [a, b, da, db, glue] of maze.edges) {
+    if (!glue) {
+      let [x, y] = side(a, da), [dx, dy] = DIRS[da];
+      if (wonky) { // a little uneven, as if drawn by hand: only on the printed page
+        const wobble = (n, by) => (Math.abs(Math.sin(a * 12.9898 + n * 78.233 + (da === 'R' || da === 'L' ? 0 : 37.7)) * 43758.5453) % 1 - .5) * by, turn = Math.atan2(dy, dx) + wobble(1, .3);
+        x += wobble(2, 12); y += wobble(3, 12); dx = Math.cos(turn); dy = Math.sin(turn);
+      }
+      const at = (u, v) => (x + big * (u * dx - v * dy)).toFixed(1) + ' ' + (y + big * (u * dy + v * dx)).toFixed(1);
+      const d = `M${at(-15, -21)}L${at(17, 0)}L${at(-15, 21)}`;
+      add(plain, a, d);
+      continue;
+    }
+    const color = tint(COLORS[glue.color]), number = paper ? ++door : glue.n;
+    for (const [c, d] of [[a, da], [b, db]]) {
+      h += `<path d="${wall(c, d)}" style="stroke:${color};stroke-width:${thin * 2}"/>` + (ends.includes(c) && !paper ? arrow(c, d, TURN[da], '#000') : '') + arrow(c, d, TURN[da], color);
+      if (number) {
+        const [x, y] = side(c, d, 144), [dx, dy] = {L:[0, 64], U:[-64, 0], R:[0, -64], D:[64, 0]}[d]; // never the same corner
+        h += `<text class="num" x="${x + dx}" y="${y + dy + 18}" style="fill:${paper ? '#000' : color}${number > 99 ? ';font-size:42px' : ''}">${number}</text>`;
+      }
+    }
+  }
+  h += Object.values(plain).map(d => `<path style="stroke-width:${thin}" d="${d}"/>`).join('');
+  for (const [c, t] of [[maze.start,'ENTR'],[maze.exit,'EXIT']]) {
+    const [x, y] = spot(c);
+    // two letters above, two below, one in each corner of the square
+    h += [...t].map((l, i) => `<text x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
+  }
+  const at = c => `translate(${spot(c).join(' ')})`, line = wonky ? Math.min(7.5, paper * 1.1) : paper ? paper * 1.1 : 6 + 3 * f, coil = wonky ? line : 6 + f, grow = 1 + .25 * f, w = `style="stroke-width:${line}"`;
+  // On big maps, thin lines and slightly bigger teleporters keep the spirals from filling in.
+  const things = maze.stars.map(c => paper ? `<g class="star inked" data-c="${c}" transform="${at(c)}"><path class="ring" ${w} d="${ring(46)}"/><path class="five" ${w} d="${pentagram(46)}"/></g>`
+      : `<path class="star" data-c="${c}" transform="${at(c)}" ${w} d="${star(46)}"/>`).join('')
+    + (maze.hearts || []).map(c => `<path class="heart" data-c="${c}" transform="${at(c)} scale(3.9)" d="${HEART}"/>`).join('')
+    + maze.tele.flatMap(([a, b], i) => { const [ink, shape] = lookOf(maze, i); return [a, b].map(c => `<path transform="${at(c)} scale(${grow})" style="stroke:${ink[paper ? 1 : 0]};stroke-width:${coil / grow}" d="${spiral(shape)}"/>`); }).join('')
+    + maze.devils.map(c => `<g class="devil" data-c="${c}" transform="${at(c)}"><circle cy="10" r="30"/><path d="M-22 -6Q-42 -22 -34 -46M22 -6Q42 -22 34 -46"/><path class="eyes" d="M-13 2l8 5M13 2l-8 5M-9 24q9-8 18 0"/></g>`).join('');
+  return {walls:h, things};
+}
+// ---------- draft mode ----------
+// Yellow lines drawn by hand to plan a path. They change nothing in the game. They are kept on the
+// maze as edge numbers, so they stay after dying or a refresh, and go when the maze does.
+let drafting = false, stroke = null, wiped = null;
+const edgeAt = (c, d) => g.maze.edges.findIndex(e => e[0] === c && e[2] === d || e[1] === c && e[3] === d);
+function drawDraft() {
+  const {maze} = g, marks = maze.draft || [];
+  $('draft').setAttribute('d', marks.map(i => {
+    const [a, b, da, db, glue] = maze.edges[i];
+    return 'M' + spot(a).join(' ') + (glue ? 'L' + side(a, da).join(' ') + 'M' + side(b, db).join(' ') : '') + 'L' + spot(b).join(' ');
+  }).join(''));
+  $('pen').setAttribute('aria-pressed', drafting);
+  $('board').classList.toggle('drafting', drafting);
+  $('clear').hidden = !drafting || g.status !== 'play' || !marks.length && !wiped;
+  $('clear').textContent = marks.length ? 'Clear' : 'Undo';
+}
+function mark(i, on) {
+  const marks = new Set(g.maze.draft);
+  if (on) marks.add(i); else marks.delete(i);
+  g.maze.draft = [...marks]; wiped = null;
+  drawDraft();
+}
+const marked = i => !!g.maze.draft?.includes(i);
+// Where a finger is on the map, in map units.
+const mapPoint = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('board').getScreenCTM().inverse()); return [p.x, p.y]; };
+const squareAt = (x, y) => {
+  const {cols, rows, cells} = g.maze, i = Math.floor(x / 200), j = Math.floor(y / 200);
+  return i >= 0 && j >= 0 && i < cols && j < rows && cells.includes(j * cols + i) ? j * cols + i : -1;
+};
+// The side of square c that a point is towards, and how far it is from the middle that way.
+const toward = (c, x, y) => {
+  const [cx, cy] = spot(c), dx = x - cx, dy = y - cy;
+  return Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 'R' : 'L', Math.abs(dx)] : [dy > 0 ? 'D' : 'U', Math.abs(dy)];
+};
+function startStroke(e) {
+  const [x, y] = mapPoint(e);
+  stroke = {id:e.pointerId, x, y, px:[e.clientX, e.clientY], c:squareAt(x, y), added:[], erase:null, moved:false, undo:[...g.maze.draft || []]};
+}
+// A stroke that starts along a line already there rubs out; any other stroke draws.
+function strokeOver(i, back) {
+  const s = stroke;
+  s.erase ??= marked(i);
+  if (!s.erase && s.added.at(-1) === i) { if (back) { s.added.pop(); mark(i, false); } return; } // going back undoes the last bit
+  if (marked(i) !== s.erase) { if (!s.erase) s.added.push(null); return; }
+  mark(i, !s.erase);
+  if (!s.erase) s.added.push(i);
+}
+function strokeTo(x, y) {
+  const s = stroke;
+  if (s.c < 0) { s.c = squareAt(x, y); return; }
+  for (let n = 0; n < 4; n++) {
+    const [d, far] = toward(s.c, x, y);
+    if (far < 130) return; // must be well over the wall, so cutting a corner doesn't count
+    const [cx, cy] = spot(s.c), to = squareAt(cx + DIRS[d][0] * 200, cy + DIRS[d][1] * 200), i = edgeAt(s.c, d);
+    if (to < 0) {
+      if (i >= 0) strokeOver(i, false); // out through a wrapped wall
+      s.c = squareAt(x, y);
+      return;
+    }
+    strokeOver(i, true);
+    s.c = to;
+  }
+}
+function moveStroke(e) {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  const s = stroke;
+  if (!s.moved && Math.hypot(e.clientX - s.px[0], e.clientY - s.px[1]) < 8) return;
+  s.moved = true;
+  // Fill in between two readings, so a quick finger skips nothing.
+  const [x, y] = mapPoint(e), [x0, y0] = [s.x, s.y], steps = Math.ceil(Math.hypot(x - x0, y - y0) / 40);
+  for (let k = 1; k <= steps; k++) strokeTo(x0 + (x - x0) * k / steps, y0 + (y - y0) * k / steps);
+  s.x = x; s.y = y;
+}
+function endStroke(e) {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  if (!stroke.moved) { // a tap on a wall puts a line across it, or takes it away
+    const {x, y} = stroke;
+    let c = stroke.c;
+    for (const d in DIRS) if (c < 0) c = squareAt(x - DIRS[d][0] * 70, y - DIRS[d][1] * 70);
+    if (c >= 0) { const [d, far] = toward(c, x, y), i = edgeAt(c, d); if (far > 40 && i >= 0) mark(i, !marked(i)); }
+  }
+  stroke = null; store();
+}
+function dropStroke() { // two fingers means zooming, not drawing
+  if (stroke) { g.maze.draft = stroke.undo; stroke = null; drawDraft(); }
+}
+function setDraft(on) {
+  dropStroke();
+  drafting = on;
+  $('msg').textContent = on ? 'Drag to draw. Redraw a line to erase it.' : '';
+  drawDraft();
+}
+$('pen').addEventListener('click', () => setDraft(!drafting));
+$('clear').addEventListener('click', () => {
+  if (g.maze.draft?.length) { wiped = g.maze.draft; g.maze.draft = []; } else { g.maze.draft = wiped || []; wiped = null; }
+  store(); drawDraft();
+});
+
+// ---------- titles ----------
+// Every maze gets a title and a line of verse or prose, picked from its code, so the same code always gets
+// the same ones. Everything quoted was published before 1929, so it is free to use; keep it that way.
+// BOOKS: titles from a book, myth or poem, with lines from that same book or author. Never mix them up.
+const BOOKS = [
+  ["The Odyssey|Ithaca|Penelope|Telemachus|Circe|Calypso|Nausicaa|Tiresias|Elysium|Hermes|Cimmeria", [["Tell me, O Muse, of that ingenious hero / who travelled far and wide", "Homer, The Odyssey"], ["Nothing is sweeter to a man / than his own country", "Homer, The Odyssey"]]],
+  ["The Iliad|Ilium|Achilles|Hector|Andromache|Cassandra|Mycenae", [["Sing, O goddess, the anger of Achilles", "Homer, The Iliad"], ["As the generations of leaves, / so are the generations of men", "Homer, The Iliad"]]],
+  ["The Aeneid|Dido|Carthage", [["Arms, and the man I sing", "Virgil, The Aeneid"], ["Fortune favours the bold", "Virgil, The Aeneid"], ["Perhaps one day / it will please us to remember even this", "Virgil, The Aeneid"]]],
+  ["Avernus|Tartarus", [["The gates of hell are open night and day; / Smooth the descent, and easy is the way", "Virgil, The Aeneid"]]],
+  ["Metamorphoses|Persephone|Atalanta", [["Of bodies chang’d to various forms, I sing", "Ovid, Metamorphoses"], ["Everything changes; nothing dies", "Ovid, Metamorphoses"]]],
+  ["Medea|Colchis", [["I see the better way, and approve it; / I follow the worse", "Ovid, Metamorphoses"]]],
+  ["Icarus", [["Keep to the middle way, Icarus, I warn you", "Ovid, Metamorphoses"]]],
+  ["Orpheus|Eurydice", [["The lover looked back, / and at once she slipped away", "Ovid, Metamorphoses"]]],
+  ["Narcissus|Echo", [["What you seek is nowhere; / turn away, and what you love is lost", "Ovid, Metamorphoses"]]],
+  ["Daedalus|Ariadne|Theseus|Knossos|The Minotaur|Labyrinth|Asterion", [["He himself could scarcely find his way / back to the door", "Ovid, Metamorphoses"]]],
+  ["Antigone", [["Wonders are many, / and none is more wonderful than man", "Sophocles, Antigone"]]],
+  ["Nyx|Erebus", [["From Chaos came forth / Erebus and black Night", "Hesiod, Theogony"]]],
+  ["Delphi", [["Know thyself", "Inscription at Delphi"]]],
+  ["Arcadia", [["Et in Arcadia ego", "Painted by Nicolas Poussin"]]],
+  ["Atlantis", [["The island of Atlantis / disappeared in the depths of the sea", "Plato, Timaeus"]]],
+  ["Yggdrasil", [["An ash I know, Yggdrasil its name", "The Poetic Edda"]]],
+  ["Valhalla|Asgard|Bifrost|Jörmungandr", [["Cattle die, kinsmen die", "The Poetic Edda"]]],
+  ["Orion|Pleiades", [["Canst thou bind the sweet influences of Pleiades, / or loose the bands of Orion?", "The Book of Job"]]],
+  ["Persepolis", [["And ride in triumph through Persepolis!", "Christopher Marlowe, Tamburlaine"]]],
+  ["Samarkand", [["For lust of knowing what should not be known / We take the Golden Road to Samarkand", "James Elroy Flecker"]]],
+  ["Thule", [["From an ultimate dim Thule", "Edgar Allan Poe, Dream-Land"]]],
+  ["Pandora", [["Only Hope remained there / in an unbreakable home", "Hesiod, Works and Days"]]],
+  ["Gilgamesh|Enkidu", [["He who saw into the depths", "The Epic of Gilgamesh"]]],
+  ["Beowulf|Grendel", [["Fate goes ever as it must", "Beowulf"]]],
+  ["Kalevala", [["Mastered by desire impulsive, / By a mighty inward urging", "Kalevala"]]],
+  ["Leviathan", [["Canst thou draw out leviathan with an hook?", "The Book of Job"]]],
+  ["Behemoth", [["Behold now behemoth, which I made with thee", "The Book of Job"]]],
+  ["Babel", [["Let us build us a city and a tower, / whose top may reach unto heaven", "The Book of Genesis"]]],
+  ["Babylon", [["By the rivers of Babylon, there we sat down", "Psalm 137"]]],
+  ["Nineveh", [["Now Nineveh was an exceeding great city / of three days’ journey", "The Book of Jonah"]]],
+  ["Inferno|Dante|The Dark Forest", [["Midway upon the journey of our life / I found myself within a forest dark", "Dante, Inferno"], ["Thence we came forth to rebehold the stars", "Dante, Inferno"]]],
+  ["Malebolge|The City of Dis|Cerberus", [["All hope abandon, ye who enter here", "Dante, Inferno"]]],
+  ["Paradise Lost|Pandemonium|Beelzebub", [["Long is the way / And hard, that out of Hell leads up to light", "John Milton, Paradise Lost"], ["The mind is its own place, and in itself / Can make a Heaven of Hell, a Hell of Heaven", "John Milton, Paradise Lost"], ["Better to reign in Hell than serve in Heaven", "John Milton, Paradise Lost"]]],
+  ["Doctor Faustus|Mephistopheles", [["Why, this is hell, nor am I out of it", "Christopher Marlowe, Doctor Faustus"]]],
+  ["Faust|Walpurgisnacht", [["Man errs as long as he strives", "Goethe, Faust"], ["Two souls, alas, dwell in my breast", "Goethe, Faust"]]],
+  ["The Canterbury Tales", [["Whan that Aprill with his shoures soote", "Geoffrey Chaucer, The Canterbury Tales"]]],
+  ["The Pillow Book", [["In spring, it is the dawn", "Sei Shōnagon, The Pillow Book"]]],
+  ["Gargantua|Pantagruel", [["Do what thou wilt", "François Rabelais, Gargantua and Pantagruel"]]],
+  ["Don Quixote|Sancho Panza|Rocinante|Dulcinea", [["In a village of La Mancha, / the name of which I have no desire to call to mind", "Miguel de Cervantes, Don Quixote"]]],
+  ["Astrophel and Stella", [["Fool, said my Muse to me, / look in thy heart and write", "Philip Sidney, Astrophel and Stella"]]],
+  ["The Tempest|Prospero|Ariel|Caliban", [["We are such stuff / As dreams are made on", "William Shakespeare, The Tempest"], ["Hell is empty, / And all the devils are here", "William Shakespeare, The Tempest"]]],
+  ["Hamlet|Horatio|Elsinore|Ophelia", [["There are more things in heaven and earth, Horatio, / Than are dreamt of in your philosophy", "William Shakespeare, Hamlet"], ["Though this be madness, yet there is method in’t", "William Shakespeare, Hamlet"]]],
+  ["Macbeth", [["By the pricking of my thumbs, / Something wicked this way comes", "William Shakespeare, Macbeth"], ["Tomorrow, and tomorrow, and tomorrow, / Creeps in this petty pace from day to day", "William Shakespeare, Macbeth"]]],
+  ["King Lear|Cordelia", [["Nothing will come of nothing", "William Shakespeare, King Lear"]]],
+  ["Othello", [["I am not what I am", "William Shakespeare, Othello"]]],
+  ["Twelfth Night|Viola|Illyria", [["Journeys end in lovers meeting", "William Shakespeare, Twelfth Night"]]],
+  ["Titania|Oberon|Puck|Peaseblossom|Mustardseed", [["The course of true love never did run smooth", "William Shakespeare, A Midsummer Night’s Dream"], ["Lord, what fools these mortals be!", "William Shakespeare, A Midsummer Night’s Dream"]]],
+  ["The Winter’s Tale", [["Exit, pursued by a bear", "William Shakespeare, The Winter’s Tale"]]],
+  ["Arden|Rosalind", [["All the world’s a stage, / And all the men and women merely players", "William Shakespeare, As You Like It"]]],
+  ["Portia", [["All that glisters is not gold", "William Shakespeare, The Merchant of Venice"]]],
+  ["Verona", [["O, I am fortune’s fool!", "William Shakespeare, Romeo and Juliet"]]],
+  ["Cymbeline", [["Fear no more the heat o’ the sun", "William Shakespeare, Cymbeline"]]],
+  ["Colossus", [["He doth bestride the narrow world / Like a Colossus", "William Shakespeare, Julius Caesar"]]],
+  ["The Hollow Crown", [["Let us sit upon the ground / And tell sad stories of the death of kings", "William Shakespeare, Richard II"]]],
+  ["Lilliput|Brobdingnag|Laputa|Balnibarbi|Glubbdubdrib", [["Nothing is great or little / otherwise than by comparison", "Jonathan Swift, Gulliver’s Travels"]]],
+  ["Candide", [["We must cultivate our garden", "Voltaire, Candide"]]],
+  ["The Tyger", [["Tyger Tyger, burning bright, / In the forests of the night", "William Blake"]]],
+  ["Auguries of Innocence", [["To see a World in a Grain of Sand / And a Heaven in a Wild Flower", "William Blake"]]],
+  ["Auld Lang Syne", [["Should auld acquaintance be forgot, / And never brought to mind?", "Robert Burns"]]],
+  ["Marmion", [["Oh, what a tangled web we weave, / When first we practise to deceive!", "Sir Walter Scott, Marmion"]]],
+  ["Kubla Khan|Xanadu", [["In Xanadu did Kubla Khan / A stately pleasure-dome decree", "Samuel Taylor Coleridge, Kubla Khan"], ["Through caverns measureless to man / Down to a sunless sea", "Samuel Taylor Coleridge, Kubla Khan"]]],
+  ["The Ancient Mariner", [["Alone, alone, all, all alone, / Alone on a wide wide sea!", "Samuel Taylor Coleridge"]]],
+  ["Ozymandias", [["Look on my Works, ye Mighty, and despair!", "Percy Bysshe Shelley, Ozymandias"]]],
+  ["Prometheus", [["To hope till Hope creates / From its own wreck the thing it contemplates", "Percy Bysshe Shelley, Prometheus Unbound"]]],
+  ["Endymion", [["A thing of beauty is a joy for ever", "John Keats, Endymion"]]],
+  ["The Nightingale", [["Was it a vision, or a waking dream?", "John Keats, Ode to a Nightingale"]]],
+  ["Bright Star", [["Bright star, would I were stedfast as thou art", "John Keats"]]],
+  ["Childe Harold", [["There is a pleasure in the pathless woods", "Lord Byron, Childe Harold’s Pilgrimage"]]],
+  ["Persuasion", [["You pierce my soul. / I am half agony, half hope", "Jane Austen, Persuasion"]]],
+  ["Pemberley", [["What are men to rocks and mountains?", "Jane Austen, Pride and Prejudice"]]],
+  ["Frankenstein", [["Beware; for I am fearless, and therefore powerful", "Mary Shelley, Frankenstein"]]],
+  ["The Raven", [["Once upon a midnight dreary, / while I pondered, weak and weary", "Edgar Allan Poe, The Raven"]]],
+  ["Annabel Lee", [["It was many and many a year ago, / In a kingdom by the sea", "Edgar Allan Poe, Annabel Lee"]]],
+  ["The Bells", [["Hear the sledges with the bells, / Silver bells!", "Edgar Allan Poe, The Bells"]]],
+  ["El Dorado", [["Ride, boldly ride, / The shade replied, / If you seek for Eldorado!", "Edgar Allan Poe, Eldorado"]]],
+  ["Rapunzel", [["Rapunzel, Rapunzel, / Let down your hair", "The Brothers Grimm"]]],
+  ["Camelot|Lancelot|Guinevere|The Lady of Shalott", [["The curse is come upon me, cried / The Lady of Shalott", "Alfred, Lord Tennyson, The Lady of Shalott"]]],
+  ["Avalon|Lyonesse|Tintagel|Morgana|Round Table", [["The old order changeth, yielding place to new", "Alfred, Lord Tennyson, Idylls of the King"], ["From the great deep to the great deep he goes", "Alfred, Lord Tennyson, Idylls of the King"]]],
+  ["Merlin", [["After it, follow it, / Follow The Gleam", "Alfred, Lord Tennyson, Merlin and the Gleam"]]],
+  ["Galahad", [["My strength is as the strength of ten, / Because my heart is pure", "Alfred, Lord Tennyson, Sir Galahad"]]],
+  ["Ulysses", [["To strive, to seek, to find, and not to yield", "Alfred, Lord Tennyson, Ulysses"]]],
+  ["Kraken", [["Below the thunders of the upper deep", "Alfred, Lord Tennyson, The Kraken"]]],
+  ["Petra", [["A rose-red city half as old as time", "John William Burgon, Petra"]]],
+  ["Wuthering Heights|Heathcliff", [["Whatever our souls are made of, / his and mine are the same", "Emily Brontë, Wuthering Heights"]]],
+  ["Thornfield|Rochester|Lowood", [["I am no bird; and no net ensnares me", "Charlotte Brontë, Jane Eyre"]]],
+  ["Bleak House", [["Fog everywhere", "Charles Dickens, Bleak House"]]],
+  ["Great Expectations|Estella|Miss Havisham", [["Take nothing on its looks; / take everything on evidence", "Charles Dickens, Great Expectations"]]],
+  ["A Tale of Two Cities", [["It was the best of times, it was the worst of times", "Charles Dickens, A Tale of Two Cities"]]],
+  ["Middlemarch", [["The growing good of the world / is partly dependent on unhistoric acts", "George Eliot, Middlemarch"]]],
+  ["Moby-Dick|Ishmael|Ahab|Queequeg|Pequod", [["Call me Ishmael", "Herman Melville, Moby-Dick"], ["It is not down in any map; true places never are", "Herman Melville, Moby-Dick"]]],
+  ["Walden", [["Not till we are lost / do we begin to find ourselves", "Henry David Thoreau, Walden"]]],
+  ["Leaves of Grass|Song of Myself", [["I am large, I contain multitudes", "Walt Whitman, Leaves of Grass"], ["Afoot and light-hearted I take to the open road", "Walt Whitman, Leaves of Grass"]]],
+  ["Jean Valjean|Les Misérables", [["It is nothing to die; / it is dreadful not to live", "Victor Hugo, Les Misérables"]]],
+  ["D’Artagnan", [["All for one, and one for all", "Alexandre Dumas, The Three Musketeers"]]],
+  ["War and Peace", [["There is nothing stronger than those two: / patience and time", "Leo Tolstoy, War and Peace"]]],
+  ["Captain Nemo|Nautilus|Twenty Thousand Leagues", [["The sea is everything", "Jules Verne, Twenty Thousand Leagues Under the Sea"]]],
+  ["Phileas Fogg|Passepartout|Around the World", [["The unforeseen does not exist", "Jules Verne, Around the World in Eighty Days"]]],
+  ["The Rubáiyát", [["The Moving Finger writes; and, having writ, / Moves on", "Omar Khayyám, The Rubáiyát"]]],
+  ["Goblin Market", [["We must not look at goblin men, / We must not buy their fruits", "Christina Rossetti, Goblin Market"]]],
+  ["Wonderland|Alice|The Rabbit Hole", [["Curiouser and curiouser!", "Lewis Carroll, Alice’s Adventures in Wonderland"], ["We’re all mad here", "Lewis Carroll, Alice’s Adventures in Wonderland"], ["Begin at the beginning, / and go on till you come to the end: then stop", "Lewis Carroll, Alice’s Adventures in Wonderland"]]],
+  ["Through the Looking-Glass|Jabberwocky", [["’Twas brillig, and the slithy toves / Did gyre and gimble in the wabe", "Lewis Carroll, Through the Looking-Glass"]]],
+  ["The Red Queen", [["It takes all the running you can do, / to keep in the same place", "Lewis Carroll, Through the Looking-Glass"]]],
+  ["Treasure Island|Long John Silver", [["Fifteen men on the dead man’s chest, / Yo-ho-ho, and a bottle of rum!", "Robert Louis Stevenson, Treasure Island"]]],
+  ["The Old Astronomer", [["I have loved the stars too fondly / to be fearful of the night", "Sarah Williams, The Old Astronomer"]]],
+  ["The Starlight Night", [["Look at the stars! look, look up at the skies!", "Gerard Manley Hopkins, The Starlight Night"]]],
+  ["Invictus", [["I am the master of my fate: / I am the captain of my soul", "W. E. Henley, Invictus"]]],
+  ["Dorian Gray", [["The only way to get rid of a temptation / is to yield to it", "Oscar Wilde, The Picture of Dorian Gray"]]],
+  ["Lady Windermere", [["We are all in the gutter, / but some of us are looking at the stars", "Oscar Wilde, Lady Windermere’s Fan"]]],
+  ["The Time Machine", [["There is no intelligence where there is no change / and no need of change", "H. G. Wells, The Time Machine"]]],
+  ["Dracula", [["Listen to them, the children of the night. / What music they make!", "Bram Stoker, Dracula"]]],
+  ["Heart of Darkness", [["We live, as we dream, alone", "Joseph Conrad, Heart of Darkness"]]],
+  ["The Awakening", [["The voice of the sea speaks to the soul", "Kate Chopin, The Awakening"]]],
+  ["The Jungle Book", [["Now this is the Law of the Jungle, / as old and as true as the sky", "Rudyard Kipling, The Second Jungle Book"]]],
+  ["Sea-Fever", [["And all I ask is a tall ship / and a star to steer her by", "John Masefield, Sea-Fever"]]],
+  ["Baskerville", [["Mr. Holmes, they were the footprints / of a gigantic hound!", "Arthur Conan Doyle, The Hound of the Baskervilles"]]],
+  ["The Highwayman", [["The road was a ribbon of moonlight / over the purple moor", "Alfred Noyes, The Highwayman"]]],
+  ["Peter Pan|Neverland", [["Second to the right, and straight on till morning", "J. M. Barrie, Peter Pan"], ["All children, except one, grow up", "J. M. Barrie, Peter Pan"]]],
+  ["The Secret Garden", [["Where you tend a rose, my lad, / A thistle cannot grow", "Frances Hodgson Burnett, The Secret Garden"]]],
+  ["The Listeners", [["Is there anybody there? said the Traveller, / Knocking on the moonlit door", "Walter de la Mare, The Listeners"]]],
+  ["Dubliners", [["His soul swooned slowly as he heard the snow / falling faintly through the universe", "James Joyce, Dubliners"]]],
+  ["Prufrock", [["Let us go then, you and I, / When the evening is spread out against the sky", "T. S. Eliot, The Love Song of J. Alfred Prufrock"]]],
+  ["The Waste Land", [["I will show you fear in a handful of dust", "T. S. Eliot, The Waste Land"]]],
+  ["The Road Not Taken", [["Two roads diverged in a yellow wood", "Robert Frost, The Road Not Taken"], ["I took the one less traveled by, / And that has made all the difference", "Robert Frost, The Road Not Taken"]]],
+  ["Stopping by Woods", [["The woods are lovely, dark and deep, / But I have promises to keep", "Robert Frost"]]],
+  ["The Second Coming", [["Things fall apart; the centre cannot hold", "W. B. Yeats, The Second Coming"]]],
+  ["Innisfree", [["I will arise and go now, and go to Innisfree", "W. B. Yeats"]]],
+  ["Byzantium", [["That is no country for old men", "W. B. Yeats, Sailing to Byzantium"]]],
+  ["Amazing Grace", [["I once was lost, but now am found, / Was blind, but now I see", "John Newton, Amazing Grace"]]]
+];
+// WORDS: titles that belong to nobody. They get one of LINES, which name no book, so nothing looks mismatched.
+const WORDS = "Stela|Palimpsest|Labyrinthine|Obelisk|Cenotaph|Threnody|Reverie|Penumbra|Umbra|Zenith|Nadir|Solstice|Equinox|Vesper|Halcyon|Ephemera|Aurora|Borealis|Petrichor|Limerence|Lacuna|Chiaroscuro|Sepulchre|Reliquary|Vellum|Marginalia|Codex|Grimoire|Almanac|Astrolabe|Sextant|Orrery|Meridian|Quicksilver|Gossamer|Tenebrae|Evensong|Nocturne|Requiem|Aria|Cadenza|Fugue|Sonata in Black|Quintessence|Alembic|Philosopher’s Stone|Zephyr|Mistral|Sirocco|Maelstrom|Tessellate|Paradox|The Cartographer|The Lamplighter|The Clockmaker|The Astronomer|The Beekeeper|The Ferryman|The Glassblower|The Lighthouse Keeper|The Last Librarian|The Salt Road|The Paper Garden|The Winter Orchard|The Silent Orrery|A Map of Small Hours|The Thirteenth Door".split('|');
+const LINES = [
+  ["I’m nobody! Who are you?", "Emily Dickinson"],
+  ["Hope is the thing with feathers / That perches in the soul", "Emily Dickinson"],
+  ["Because I could not stop for Death, / He kindly stopped for me", "Emily Dickinson"],
+  ["There is no frigate like a book / To take us lands away", "Emily Dickinson"],
+  ["Exultation is the going / Of an inland soul to sea", "Emily Dickinson"],
+  ["Not knowing when the dawn will come / I open every door", "Emily Dickinson"],
+  ["The soul selects her own society, / Then shuts the door", "Emily Dickinson"],
+  ["Tread softly because you tread on my dreams", "W. B. Yeats"],
+  ["All that we see or seem / Is but a dream within a dream", "Edgar Allan Poe"],
+  ["She walks in beauty, like the night / Of cloudless climes and starry skies", "Lord Byron"],
+  ["Much have I travell’d in the realms of gold", "John Keats"],
+  ["Heard melodies are sweet, but those unheard / Are sweeter", "John Keats"],
+  ["Had we but world enough, and time", "Andrew Marvell"],
+  ["No man is an island, entire of itself", "John Donne"],
+  ["Gather ye rosebuds while ye may, / Old Time is still a-flying", "Robert Herrick"],
+  ["Does the road wind up-hill all the way? / Yes, to the very end", "Christina Rossetti"],
+  ["The way up and the way down is one and the same", "Heraclitus"],
+  ["I wandered lonely as a cloud", "William Wordsworth"],
+  ["If you can keep your head when all about you / Are losing theirs and blaming it on you", "Rudyard Kipling"],
+  ["To travel hopefully is a better thing than to arrive", "Robert Louis Stevenson"],
+  ["Ships that pass in the night, / and speak each other in passing", "Henry Wadsworth Longfellow"],
+  ["My candle burns at both ends; / It will not last the night", "Edna St. Vincent Millay"],
+  ["Among twenty snowy mountains, / The only moving thing / Was the eye of the blackbird", "Wallace Stevens"],
+  ["My soul has grown deep like the rivers", "Langston Hughes"],
+  ["I know why the caged bird sings", "Paul Laurence Dunbar"],
+  ["Swing low, sweet chariot, / Coming for to carry me home", "Traditional spiritual"],
+  ["Row, row, row your boat, / Gently down the stream", "Traditional song"],
+  ["Twinkle, twinkle, little star, / How I wonder what you are", "Jane Taylor"],
+  ["Will the circle be unbroken / By and by, by and by?", "Ada R. Habershon"],
+  ["Keep right on to the end of the road", "Harry Lauder"]
+];
+const THEMES = [ // titles that suit some mazes: when it fits (n is how many squares), and the titles
+  [(m, n) => m.devils.length / n > .16, "Inferno|Pandemonium|Paradise Lost|Mephistopheles|Beelzebub|Dante|Malebolge|Doctor Faustus|The City of Dis|Cerberus|Tartarus|Avernus|Walpurgisnacht|Goblin Market".split('|')],
+  [(m, n) => n < 26, "Lilliput|Peaseblossom|Mustardseed|Auguries of Innocence|Haiku|The Thimble|Prologue|A Short Story|Vignette".split('|')],
+  [(m, n) => n > 400, "Leviathan|Brobdingnag|Behemoth|Gargantua|Pantagruel|Colossus|Labyrinth|The Minotaur|Les Misérables|Twenty Thousand Leagues|Around the World|Magnum Opus|Kraken|Babel|War and Peace".split('|')],
+  [(m, n) => m.edges.some(e => e[4]), "Through the Looking-Glass|The Red Queen|Ouroboros|Möbius|Echo|Narcissus|Jörmungandr|Eternal Return|The Mirror Room|Round Table|Samsara".split('|')],
+  [(m, n) => m.tele.length, "Wonderland|The Rabbit Hole|Alice|Bifrost|Hermes|Vanishing Act|Neverland".split('|')],
+  [(m, n) => !m.stars.length, "Starless|The Dark Forest|Nyx|Erebus|Moonless|Midnight|The Unlit Lamp|Eclipse|Heart of Darkness".split('|')],
+  [(m, n) => m.stars.length > 8, "Andromeda|Cassiopeia|Orion|Constellations|Astrophel and Stella|Pleiades|Polaris|The Old Astronomer|The Starlight Night|Bright Star|Sea-Fever".split('|')],
+];
+const bookOf = title => BOOKS.find(([titles]) => titles.split('|').includes(title));
+function titleOf(maze) { // [title, line, who wrote it]
+  const n = maze.cells.length, name = maze.code || [maze.start, maze.exit, n, maze.edges.length, ...maze.stars].join();
+  const pick = seeded([...name].reduce((sum, l) => Math.imul(sum, 31) + l.charCodeAt(0) | 0, 7)), one = list => list[pick() * list.length | 0];
+  const fits = THEMES.filter(([when]) => when(maze, n));
+  const title = one(fits.length && pick() < .4 ? one(fits)[1] : [...WORDS, ...BOOKS.flatMap(([titles]) => titles.split('|'))]);
+  return [title, ...one(bookOf(title)?.[1] || LINES)];
+}
+// ---------- printing ----------
+// A page with a white background and black walls. It is built fresh each time, so it is always the maze on screen.
+function drawSheet() {
+  if (covered()) { $('sheet').innerHTML = '<p>Tap START first.</p>'; return; }
+  const {maze} = g, {cols, rows} = maze, pad = maze.edges.some(e => e[4]) ? 84 : 12, W = cols * 200 + 2 * pad, H = rows * 200 + 2 * pad;
+  // Fit the page, but don't blow small mazes up: squares are at most 2.4 cm. mm is the size of one drawing unit.
+  const wide = cols > rows * 1.25, mm = Math.min(24 / 200, (wide ? 250 : 184) / W, (wide ? 112 : 178) / H), f = Math.max(0, Math.min(1.2, (.06 - mm) * 24));
+  const {walls, things} = mazeArt(maze, f, Math.min(9, .38 / mm), true);
+  const [title, text, who] = titleOf(maze);
+  const rules = ['Cross a wall only the way its arrow points, and never visit a square twice.'];
+  if (maze.devils.length) rules.push(`You have ${HEARTS} hearts. Each devil takes one${maze.hearts?.length ? `, and each heart gives one back, up to ${HEARTS}` : ''}.`);
+  if (maze.tele.length) rules.push('Teleporters with the same shape and shade are linked.');
+  if (maze.edges.some(e => e[4])) rules.push('Outer walls with the same number are joined.');
+  // Hearts and stars to fill in or cross off with a pencil. More than 15 stars get a line to write the number on.
+  const icon = (...paths) => `<svg viewBox="-12 -12 24 24">${paths.map(([d, color]) => `<path d="${d}" stroke="${color}"/>`).join('')}</svg>`;
+  const starIcon = icon([ring(10), '#000'], [pentagram(10), '#d91e18']), many = maze.stars.length;
+  const bar = `<div class="bar" style="width:${Math.max(110, W * mm)}mm"><span>${maze.devils.length ? icon([HEART, '#d91e18']).repeat(HEARTS) : ''}</span>`
+    + `<span>${many > 15 ? starIcon + `<b></b>/ ${many}` : starIcon.repeat(many)}</span></div>`;
+  $('page').textContent = `@page{size:${wide ? 'landscape' : 'portrait'};margin:10mm}`;
+  $('sheet').innerHTML = `<h2>${title}</h2><p class="verse">${text.split(' / ').join('<br>')}<small>${who}</small></p>${maze.devils.length || many ? bar : ''}<svg class="maze" viewBox="${-pad} ${-pad} ${W} ${H}" style="width:${W * mm}mm;height:${H * mm}mm;--t:${1 + .12 * f}">${walls}${things}</svg>`
+    + `<p class="motto">${many ? 'May the stars guide your path' : 'Find the only way out'}</p>`
+    + `<p>${rules.join(' ')}</p><p class="code">${[g.streak === BONUS ? `Bonus level, ${maze.cells.length.toLocaleString('en')} squares` : isDrawn(maze) ? 'Hand-drawn maze' : g.streak === SHARED ? '' : 'Level ' + $('level').textContent, maze.code && !isDrawn(maze) ? 'Code ' + maze.code : '', 'One-way maze', location.host + location.pathname.replace(/\/(index\.html)?$/, '')].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`;
+}
+addEventListener('beforeprint', drawSheet); // also covers printing from the browser's own menu
+$('print').addEventListener('click', () => {
+  drawSheet();
+  if (window.print) window.print(); else $('msg').textContent = 'Open the game in Chrome or Safari to print.';
+});
+
+// ---------- how many people have played ----------
+// A free counting service keeps the number, since the site itself can't store anything. Each browser counts
+// once, on its first move. If the service can't be reached, the counter just stays hidden.
+const COUNTER = 'https://abacus.jasoncameron.dev/', COUNT_KEY = '/rcao-create.github.io/one-way-maze-players';
+let counted = !location.protocol.startsWith('http') || /^(localhost|127\.)/.test(location.hostname);
+try { counted ||= localStorage.getItem('maze-counted') === '1'; } catch {}
+async function count(what) {
+  try {
+    const answer = await fetch(COUNTER + what + COUNT_KEY), {value} = await answer.json();
+    const n = answer.status === 404 ? 0 : value;
+    if (!Number.isInteger(n) || n < 0) return;
+    if (what === 'hit') try { localStorage.setItem('maze-counted', '1'); } catch {}
+    $('ticker').innerHTML = String(n).padStart(4, '0').replace(/./g, '<i>$&</i>');
+    $('count-word').textContent = n === 1 ? 'player' : 'players';
+    $('count').setAttribute('aria-label', `${n} ${n === 1 ? 'person has' : 'people have'} played`);
+    $('count').hidden = false;
+  } catch {}
+}
+function countMe() { if (!counted) { counted = true; count('hit'); } }
+count('get');
+
+function icons(id, total, on, d, label) {
+  $(id).innerHTML = Array.from({length:total}, (_, i) => `<svg viewBox="-12 -12 24 24" class="${i < on ? 'on' : ''}"><path d="${d}"/></svg>`).join('');
+  $(id).setAttribute('aria-label', `${on} of ${total} ${label}`);
+}
+function drawDot() {
+  const [x, y] = spot(here()), dot = $('dot'), last = g.via[g.via.length - 1];
+  dot.classList.remove('pop');
+  if (last?.jump !== undefined) { // came out of a teleporter
+    dot.style.transition = 'none';
+    dot.style.transform = `translate(${x}px,${y}px)`;
+    dot.getBoundingClientRect(); dot.style.transition = '';
+    dot.classList.add('pop');
+  } else if (last?.[4]) { // came through a glued edge: pop out of the matching edge
+    const [ex, ey] = side(here(), last[3]);
+    dot.style.transition = 'none';
+    dot.style.transform = `translate(${ex}px,${ey}px)`;
+    dot.getBoundingClientRect(); dot.style.transition = '';
+  }
+  dot.style.transform = `translate(${x}px,${y}px)`;
+  let d = 'M' + spot(g.path[0]).join(' ');
+  for (const step of g.via) {
+    if (step.jump !== undefined) { d += 'M' + spot(step.jump).join(' '); continue; }
+    const [a, b, da, db, glue] = step;
+    if (glue) d += 'L' + side(a, da).join(' ') + 'M' + side(b, db).join(' ');
+    d += 'L' + spot(b).join(' ');
+  }
+  $('trail').setAttribute('d', d);
+  $('face').setAttribute('d', g.status === 'over'
+    ? 'M-14-9l8 8m0-8l-8 8M6-9l8 8m0-8l-8 8M-8 13q8-8 16 0'
+    : g.status === 'won' ? 'M-14-3q4-7 8 0M6-3q4-7 8 0M-10 6q10 13 20 0'
+    : 'M-9-7v5M9-7v5M-7 9h14');
+  document.body.classList.toggle('over', g.status === 'over');
+  drawDraft();
+  const been = new Set(g.path);
+  for (const el of $('things').querySelectorAll('[data-c]')) {
+    const name = el.classList.contains('star') ? 'got' : 'hit', on = been.has(+el.dataset.c);
+    if (el.classList.contains(name) !== on) el.classList.toggle(name, on);
+  }
+  icons('hearts', HEARTS, heartsLeft(), HEART, 'hearts');
+  $('hearts').style.visibility = g.maze.devils.length ? '' : 'hidden';
+  const total = g.maze.stars.length, got = gotStars();
+  if (total > 5) { // too many to draw one by one
+    icons('stars', 1, +(got === total), star(10), 'stars');
+    $('stars').insertAdjacentHTML('beforeend', `<b>${got}/${total}</b>`);
+    $('stars').setAttribute('aria-label', `${got} of ${total} stars`);
+  } else icons('stars', total, got, star(10), 'stars');
+  // g.streak and save.best count levels won, so the level being played is one more.
+  const won = g.status === 'won';
+  $('word').textContent = isDrawn(g.maze) ? 'Hand-drawn' : g.streak === SHARED ? 'Code' : g.streak === BONUS ? 'Bonus' : 'Level';
+  $('bestbox').hidden = g.streak === SHARED;
+  $('word').parentNode.className = g.streak === BONUS ? 'two' : g.streak === SHARED ? 'coded' : ''; // long numbers and codes use two lines, to leave room for the title
+  if (g.streak === SHARED) { $('level').textContent = isDrawn(g.maze) ? 'maze' : g.maze.code; return; }
+  if (g.streak === BONUS) { // how many squares it has, and the most squares ever beaten
+    $('level').textContent = g.maze.cells.length;
+    $('best').textContent = save.bonus.best || '–';
+    return;
+  }
+  $('level').textContent = won ? g.streak : g.streak + 1;
+  $('best').textContent = won && g.streak === save.best ? save.best : save.best + 1;
+}
+function ending() {
+  const all = g.maze.stars.length, got = gotStars();
+  if (reveal() && got === all) return `${all ? 'Perfect! ' : ''}Your path makes the drawing.`;
+  if (g.status === 'won' && !all) return 'You found the only way out.';
+  if (g.status === 'won') return got === all ? `Perfect! You got ${all > 2 ? `all ${all} stars` : all > 1 ? 'both stars' : 'the star'}.` : `You got ${got} of ${all} stars. One path gets them all.`;
+  if (g.path.indexOf(here()) < g.path.length - 1) return 'You went in a circle.';
+  return heartsLeft() ? 'Dead end. No arrows lead out of here.' : 'The devils took all your hearts.';
+}
+function showPanel() {
+  const done = g.status !== 'play', won = g.status === 'won';
+  $('pad').hidden = done;
+  $('end').hidden = !done;
+  if (!done) return;
+  $('result').textContent = won ? 'You win!' : 'Game over';
+  $('go').textContent = !won ? 'Try again' : g.streak === SHARED ? `Back to ${save.back === BONUS ? 'bonus' : 'level ' + (save.back + 1)}` : g.streak === BONUS ? 'New maze' : 'Next level';
+  $('retry').hidden = !won || gotStars() === g.maze.stars.length;
+  $('msg').textContent = g.unlocked ? 'You unlocked the bonus level! Find it in Levels.' : ending();
+  if (won && opts.timer) $('msg').textContent += ` Time: ${showTime(clock.ms, true)}`;
+  endedAt = Date.now();
+  $('go').focus({preventScroll:true});
+}
+const intro = () => g.streak && g.maze.stars.length ? `Get every star and reach EXIT${g.maze.devils.length ? ' alive' : ''}.` : 'Follow the arrows from ENTR to EXIT.';
+function begin(maze, streak) {
+  clearTimeout(endTimer);
+  g = fresh(maze, streak); stroke = wiped = null;
+  $('msg').textContent = intro();
+  const dot = $('dot');
+  dot.style.transition = 'none'; // jump to the new start instead of sliding there
+  setClock();
+  drawMaze(); drawDot(); showPanel();
+  [view.x, view.y] = spot(here()); look();
+  dot.getBoundingClientRect(); dot.style.transition = '';
+}
+// ---------- the timer ----------
+// It runs from START until you win, through deaths and restarts. A new maze is covered up until START. If the page
+// is closed the time so far is kept on the maze as maze.ms, and it carries on after the next START.
+let clock = {done:true};
+const elapsed = () => clock.ms + (clock.since ? Date.now() - clock.since : 0);
+const showTime = (ms, tenths) => {
+  const s = Math.floor(ms / 1000), two = v => String(v).padStart(2, '0'), h = s / 3600 | 0;
+  return (h ? h + ':' + two(s / 60 % 60 | 0) : String(s / 60 | 0)) + ':' + two(s % 60) + (tenths ? '.' + Math.floor(ms / 100) % 10 : '');
+};
+const covered = () => document.body.classList.contains('covered');
+function cover(on) {
+  document.body.classList.toggle('covered', on);
+  $('cover').hidden = !on; $('print').disabled = on;
+  if (on) {
+    $('cover-text').textContent = clock.ms ? `You’re at ${showTime(clock.ms)}. The timer carries on when you tap START.` : 'The timer starts when you tap START. It keeps going if you die, and stops when you win.';
+    $('uncover').focus({preventScroll:true});
+  }
+}
+const bank = () => { if (clock.since && !clock.done) clock.maze.ms = elapsed(); };
+const tick = () => { $('clock').hidden = !opts.timer || g.status === 'won'; if (opts.timer && !clock.done) $('clock').textContent = showTime(elapsed()); };
+setInterval(tick, 250);
+function setClock() { // for whatever maze is on now
+  if (!opts.timer) { bank(); clock = {done:true}; cover(false); }
+  else if (clock.done || clock.maze !== g.maze) {
+    bank();
+    clock = {maze:g.maze, ms:g.maze.ms || 0, since:0, done:false};
+    cover(true);
+  }
+  tick();
+}
+$('uncover').addEventListener('click', () => { clock.since = Date.now(); cover(false); tick(); });
+const leave = () => { if (clock.since && !clock.done) { bank(); store(); } };
+addEventListener('pagehide', leave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+// Go to a level. A new bonus maze can take a while, so it is made in the background (in a worker, which runs
+// a copy of the maze code above), with a message and a way to stop.
+const script = document.currentScript.textContent;
+const makerCode = script.slice(script.indexOf('/* A maze is a list'), script.indexOf('// ---------- the game ----------')) + ';onmessage = e => postMessage(makeMaze(...e.data));';
+let maker = null;
+function enter(level) {
+  if (level !== BONUS || bonusReady()) return begin(openLevel(level), level);
+  const key = bonusKey();
+  make(readCode(newCode(BONUS)), maze => {
+    Object.assign(save.bonus, {key, won:false, maze});
+    begin(openLevel(BONUS), BONUS);
+  });
+}
+// Play the maze that a code stands for. It doesn't touch your levels or menu settings.
+function playCode(text) {
+  const plan = readCode(text);
+  if (!plan) return false;
+  const show = maze => {
+    if (g.streak !== SHARED) save.back = g.streak;
+    save.shared = {maze}; save.at = SHARED; store();
+    begin(maze, SHARED);
+  };
+  if (plan.code !== g.maze.code || g.status === 'won') plan.squares > HUGE ? make(plan, show) : show(mazeOf(plan));
+  return true;
+}
+function make({code, squares:n, job}, use) {
+  const done = maze => { stopMaking(); use({...maze, code}); };
+  const makeHere = () => { $('stop').hidden = true; setTimeout(() => done(makeMaze(...job)), 80); }; // if workers aren't allowed
+  $('busy-text').textContent = code.length >= DRAWN_CODE ? 'Making a maze around the drawing…' : `Making a maze with ${n.toLocaleString('en')} squares…` + (n > 3000 ? ' This can take a little while.' : '');
+  $('stop').hidden = false;
+  $('busy').showModal();
+  try {
+    const url = URL.createObjectURL(new Blob([makerCode], {type:'text/javascript'}));
+    maker = new Worker(url);
+    maker.onmessage = e => { URL.revokeObjectURL(url); done(e.data); };
+    maker.onerror = e => { e.preventDefault(); maker?.terminate(); maker = null; makeHere(); };
+    maker.postMessage(job);
+  } catch { makeHere(); }
+}
+function stopMaking() { maker?.terminate(); maker = null; $('busy').close(); }
+$('stop').addEventListener('click', stopMaking);
+$('busy').addEventListener('cancel', e => { e.preventDefault(); if (maker) stopMaking(); });
+function bump(text) {
+  $('msg').textContent = text;
+  const b = $('board');
+  b.classList.remove('bump'); b.getBoundingClientRect(); b.classList.add('bump');
+}
+function move(d) {
+  if (g.status !== 'play' || covered()) return;
+  const {maze} = g, c = here(), e = maze.edges.find(e => e[0] === c && e[2] === d);
+  if (!e) return bump(maze.edges.some(e => e[1] === c && e[3] === d) ? 'Wrong way. That arrow points at you.' : 'That’s a wall.');
+  const to = e[1], circle = g.path.includes(to), had = heartsLeft();
+  g.path.push(to); g.via.push(e);
+  countMe();
+  const out = lander(maze)(to);
+  if (out !== to) { g.path.push(out); g.via.push({jump:out}); }
+  $('msg').textContent = '';
+  if (!circle && maze.devils.includes(to)) bump(`Ouch! ${heartsLeft()} ${heartsLeft() === 1 ? 'heart' : 'hearts'} left.`);
+  if (!circle && maze.hearts?.includes(to)) $('msg').textContent = had < HEARTS ? 'You got a heart back!' : 'You already have all your hearts.';
+  if (!circle && maze.stars.includes(to)) $('msg').textContent = `Star ${gotStars()} of ${maze.stars.length}!`;
+  if (circle || !heartsLeft()) g.status = 'over';
+  else if (to === maze.exit) {
+    g.status = 'won';
+    if (opts.timer) { clock.ms = elapsed(); clock.since = 0; clock.done = true; delete maze.ms; }
+    if (g.streak === BONUS) { save.bonus.won = true; save.bonus.best = Math.max(save.bonus.best, maze.cells.length); }
+    else if (g.streak === SHARED) save.at = save.back;
+    else {
+      g.streak++;
+      g.unlocked = g.streak === BONUS_AFTER && save.best < BONUS_AFTER;
+      save.best = Math.max(save.best, g.streak);
+      save.at = g.streak; // a refresh now carries on from the next level
+    }
+    if (g.streak > 0 && maze.stars.length && gotStars() === maze.stars.length) save.perfect[g.streak - 1] = true;
+    store();
+  } else if (!maze.edges.some(e => e[0] === out)) g.status = 'over';
+  drawDot();
+  if (reveal()) setZoom();
+  follow(true);
+  if (g.status !== 'play') endTimer = setTimeout(showPanel, 220);
+}
+const home = () => g.streak === SHARED ? save.back : g.streak; // the level to carry on with
+const tooSoon = () => $('end').hidden || Date.now() - endedAt < 250; // ignore a leftover tap
+function again() {
+  if (!tooSoon()) g.status === 'won' ? enter(home()) : begin(g.maze, g.streak); // a loss repeats the same maze
+}
+$('retry').addEventListener('click', () => {
+  if (tooSoon()) return;
+  const level = g.streak < 0 ? g.streak : g.streak - 1;
+  if (level === BONUS) save.bonus.won = false;
+  save.at = level; store();
+  begin(g.maze, level);
+});
+
+$('pad').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) move(b.dataset.d); });
+$('go').addEventListener('click', again);
+const redo = () => { if (g.status === 'play') begin(g.maze, g.streak); };
+$('redo').addEventListener('click', redo);
+
+// The menu. Changes take effect together when it closes, with a new maze at the same level.
+const options = $('options');
+let before = '';
+const SLIDERS = ['stars', 'enemies', 'hearts', 'tele', 'boards', 'wrap'];
+const showOpts = () => {
+  for (const k in opts) if (!SLIDERS.includes(k)) $('opt-' + k).setAttribute('aria-checked', opts[k]);
+  for (const k of SLIDERS) {
+    const v = opts[k], say = k === 'boards' ? (v === 1 ? '1, all connected' : String(v)) : k === 'wrap' && v === 9 ? 'Every outer wall' : ['None', 'Just 1', 'A few', 'A few', 'Some', 'Some', 'Many', 'Many', 'Lots', 'Most'][v];
+    $('opt-' + k).value = v;
+    $('opt-' + k).setAttribute('aria-valuetext', say);
+    $('out-' + k).textContent = say;
+  }
+  $('opt-hearts').disabled = !opts.enemies;
+  if (!opts.enemies) $('out-hearts').textContent = 'Needs enemies';
+};
+let timed = false;
+$('menu').addEventListener('click', () => { before = settings(); timed = opts.timer; showOpts(); options.showModal(); });
+for (const k in opts) {
+  const slider = SLIDERS.includes(k);
+  $('opt-' + k).addEventListener(slider ? 'input' : 'click', () => {
+    opts[k] = slider ? +$('opt-' + k).value : !opts[k];
+    // Separate pieces can only be joined by teleporters, so the two go together.
+    if (k === 'boards' && opts.boards > 1 && !opts.tele) opts.tele = 5;
+    if (k === 'tele' && !opts.tele) opts.boards = 1;
+    keepOpts();
+    showOpts();
+    if (k === 'day') { drawMaze(); drawDot(); look(); } // right away, and the maze stays the same
+  });
+}
+$('done').addEventListener('click', () => options.close());
+for (const box of [options, $('picker'), $('codes')]) box.addEventListener('click', e => { // a tap outside the box
+  if (e.target !== box) return;
+  const b = box.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) box.close();
+});
+options.addEventListener('close', () => {
+  if (drawer.open) return; // on the way to the drawing pad, which looks at the settings when it closes
+  settled();
+});
+function settled() {
+  if (settings() !== before) enter(home());
+  else if (opts.timer !== timed) { // switched on halfway: start this maze again, with the timer
+    if (opts.timer && g.status !== 'won') begin(g.maze, g.streak); else if (!opts.timer) setClock();
+  }
+}
+// ---------- make your own ----------
+// You draw a line on a pad 300 units wide. It is laid over a grid, and the squares it goes through become the one
+// perfect path. The rest of the maze follows the menu settings, except separate pieces.
+const drawer = $('drawer');
+let line = [], drawing = false, stopped = false, squaresOn = null; // squaresOn is {n, size, x, y, cells} for the line now
+const apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const lengthOf = pts => pts.reduce((sum, p, i) => i ? sum + apart(p, pts[i - 1]) : 0, 0);
+const crosses = (a, b, c, d) => {
+  const turn = (p, q, s) => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
+  return turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b);
+};
+function addPoint(p) {
+  const last = line[line.length - 1];
+  if (stopped || last && apart(last, p) < 2) return;
+  for (let i = line.length - 3; i >= 0; i--) if (crosses(last, p, line[i], line[i + 1])) {
+    if (lengthOf(line.slice(i)) > 25) { stopped = true; return; }
+    line.length = i + 1; break; // only a wobble: cut the tiny loop out
+  }
+  line.push(p);
+}
+// The squares under the line when the drawing is n squares across, or null if two far parts of it share a square.
+function trace(n) {
+  const xs = line.map(p => p[0]), ys = line.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  const size = Math.max(w, h) / (n - .3), x = x0 - (Math.max(1, Math.ceil(w / size)) * size - w) / 2, y = y0 - (Math.max(1, Math.ceil(h / size)) * size - h) / 2;
+  const cells = [], at = new Map(), entered = [], total = lengthOf(line);
+  let far = 0, now = 0, c = null;
+  const add = (i, j) => { // false if the line has been here before
+    const key = i + ',' + j, k = at.get(key);
+    if (k === undefined) { at.set(key, cells.length); entered[cells.length] = now; cells.push([i, j]); return true; }
+    if (cells.length - k > 4 || now - entered[k] > 5 * size) return false; // more than a wobble
+    for (const [a, b] of cells.splice(k + 1)) at.delete(a + ',' + b);
+    return true;
+  };
+  for (let s = 0; s < line.length; s++) {
+    const a = line[Math.max(0, s - 1)], b = line[s], d = apart(a, b), steps = Math.max(1, Math.ceil(d / size * 8));
+    for (let t = 1; t <= steps; t++) {
+      now = far + d * t / steps;
+      const px = (a[0] + (b[0] - a[0]) * t / steps - x) / size, py = (a[1] + (b[1] - a[1]) * t / steps - y) / size;
+      // It has to go a little way into the next square before that counts, so a shaky line stays smooth.
+      const slack = .15;
+      if (c && px > c[0] - slack && px < c[0] + 1 + slack && py > c[1] - slack && py < c[1] + 1 + slack) continue;
+      const to = [Math.floor(px), Math.floor(py)];
+      let fine = true;
+      if (c && to[0] !== c[0] && to[1] !== c[1]) { // cut a corner: go by whichever square is closer to the line
+        const side = Math.abs(px - to[0] - (to[0] < c[0] ? 1 : 0)) > Math.abs(py - to[1] - (to[1] < c[1] ? 1 : 0)), ways = [[to[0], c[1]], [c[0], to[1]]];
+        if (!side) ways.reverse();
+        fine = add(...(ways.find(q => !at.has(q.join())) || ways[0]));
+      }
+      if (!fine || !add(...to)) return total - now < 2.5 * size && cells.length > 4 ? {n, size, x, y, cells} : null; // the very end may be trimmed
+      c = to;
+    }
+    far += d;
+  }
+  return {n, size, x, y, cells};
+}
+function showSketch(text) {
+  const long = line.length > 1 && lengthOf(line) > 40, want = +$('detail').value;
+  squaresOn = null;
+  if (long && !drawing) for (let n = want; n <= WIDEST && !squaresOn; n++) { squaresOn = trace(n); if (squaresOn?.cells.length < 5) squaresOn = null; }
+  const [from, to] = [line[0], line[line.length - 1]], near = long && !drawing && apart(from, to) < 40, tag = ([x, y], word, under) => `<circle cx="${x}" cy="${y}" r="6"/><text x="${Math.max(20, Math.min(280, x))}" y="${y < 24 || under && y < 280 ? y + 21 : y - 10}">${word}</text>`;
+  $('sketch').innerHTML = (squaresOn ? `<path class="fill" d="${squaresOn.cells.map(([i, j]) => `M${(squaresOn.x + i * squaresOn.size).toFixed(1)} ${(squaresOn.y + j * squaresOn.size).toFixed(1)}h${squaresOn.size.toFixed(1)}v${squaresOn.size.toFixed(1)}h${(-squaresOn.size).toFixed(1)}z`).join('')}"/>` : '')
+    + (from ? `<path class="line" d="M${line.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}"/>` + tag(from, 'ENTR', near && from[1] > to[1]) + (long && !drawing ? tag(to, 'EXIT', near && from[1] <= to[1]) : '') : '');
+  $('out-detail').textContent = squaresOn ? `${squaresOn.cells.length} squares long` : '';
+  $('rub').disabled = !line.length; $('create').disabled = !squaresOn;
+  const bad = !drawing && long && !squaresOn;
+  $('hint').classList.toggle('bad', bad);
+  $('hint').textContent = bad ? 'Parts of your line are too close together. Clear it and leave more space between them.'
+    : text || (!line.length ? 'Draw one line that doesn’t cross itself. It becomes the only perfect path.'
+    : drawing ? '' : !long ? 'Keep going from the dot to make it longer.'
+    : stopped ? 'It stopped there, because the line can’t cross itself.'
+    : squaresOn.n > want ? 'Some parts are close together, so it needs smaller squares.' : 'Drag from EXIT to add more, or make the maze.');
+}
+const sketchPoint = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('sketch').getScreenCTM().inverse()); return [p.x, p.y].map(v => Math.max(4, Math.min(296, v))); };
+$('sketch').addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button) return;
+  const p = sketchPoint(e);
+  if (line.length && apart(p, line[line.length - 1]) > 30) return showSketch('Carry on from the end of your line, or tap Clear to start again.');
+  e.preventDefault();
+  try { $('sketch').setPointerCapture(e.pointerId); } catch {}
+  drawing = true; stopped = false;
+  if (line.length) addPoint(p); else line = [p];
+  showSketch();
+});
+$('sketch').addEventListener('pointermove', e => {
+  if (!drawing || !e.isPrimary) return;
+  const all = e.getCoalescedEvents?.() || [];
+  for (const q of all.length ? all : [e]) addPoint(sketchPoint(q));
+  showSketch();
+});
+for (const what of ['pointerup', 'pointercancel']) $('sketch').addEventListener(what, e => { if (drawing && e.isPrimary) { drawing = false; showSketch(); } });
+$('detail').addEventListener('input', () => showSketch());
+$('rub').addEventListener('click', () => { line = []; stopped = false; showSketch(); });
+$('own').addEventListener('click', () => { drawing = false; showSketch(); drawer.showModal(); options.close(); });
+$('nope').addEventListener('click', () => drawer.close());
+let made = false;
+drawer.addEventListener('close', () => { if (made) made = false; else settled(); });
+$('create').addEventListener('click', () => {
+  if (!squaresOn) return;
+  const steps = squaresOn.cells.slice(1).map(([i, j], k) => { const [a, b] = squaresOn.cells[k]; return i > a ? 'R' : i < a ? 'L' : j > b ? 'D' : 'U'; }).join('');
+  made = true; drawer.close();
+  playCode(drawnCode(steps));
+});
+// ---------- the codes box ----------
+const codes = $('codes');
+function showCodes() {
+  const {code} = g.maze;
+  $('about').textContent = isDrawn(g.maze) ? 'This code holds your whole drawing. Copy it and send it to a friend, who can paste it under Enter code.' : code ? 'Anyone who enters this code gets the same maze you have now.' : 'This maze was made before codes existed, so it doesn’t have one.';
+  $('mine').textContent = code || '';
+  $('mine').classList.toggle('long', isDrawn(g.maze));
+  $('mine').hidden = $('give').hidden = !code;
+  $('fresh').hidden = !!code;
+  $('copy').textContent = 'Copy code';
+  $('theirs').value = $('wrong').textContent = '';
+}
+$('code').addEventListener('click', () => {
+  if (g.status !== 'play' && $('end').hidden) return; // the last move is still landing
+  showCodes(); codes.showModal();
+});
+async function copy(text, button) {
+  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied!'; }
+  catch { getSelection().selectAllChildren($('mine')); button.textContent = 'Can’t copy here'; }
+}
+$('copy').addEventListener('click', () => copy(g.maze.code, $('copy')));
+$('fresh').addEventListener('click', () => { // swap a maze from before codes for one that has one
+  if (g.streak === BONUS) save.bonus.key = ''; else if (g.streak >= 0) save.mazes[g.streak] = null;
+  codes.close(); enter(home());
+});
+codes.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('theirs').value.split('#').pop(); // a whole link works too
+  if (!readCode(text)) { $('wrong').textContent = 'That code doesn’t work. Check it and try again.'; return; }
+  codes.close(); playCode(text);
+});
+$('theirs').addEventListener('input', () => { $('wrong').textContent = ''; });
+$('shut').addEventListener('click', () => codes.close());
+// Links from when there was a Share link button have the code after a #. They still work.
+function openLink() {
+  const text = location.hash.slice(1);
+  if (!text) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  playCode(text);
+}
+addEventListener('hashchange', openLink);
+// The level picker.
+const picker = $('picker');
+const askWipe = on => { $('bonus').hidden = on; $('sure').hidden = !on; $('normal').hidden = on; };
+$('levels').addEventListener('click', () => {
+  if (g.status !== 'play' && $('end').hidden) return; // the last move is still landing
+  const now = g.status === 'won' ? null : g.streak;
+  $('grid').innerHTML = Array.from({length:save.best + 1}, (_, i) => `<button data-level="${i}" class="${i === now ? 'now' : ''}" aria-label="Level ${i + 1}${save.perfect[i] ? ', perfect' : ''}">${i + 1}${save.perfect[i] ? `<svg viewBox="-12 -12 24 24"><path d="${star(10)}"/></svg>` : ''}</button>`).join('');
+  askWipe(false);
+  const near = SIZES.reduce((x, y) => Math.abs(y - save.bonus.squares) < Math.abs(x - save.bonus.squares) ? y : x);
+  $('squares').value = SIZES.indexOf(near); $('wide').value = save.bonus.wide; $('high').value = save.bonus.high;
+  showBonus();
+  picker.showModal();
+  ($('grid').querySelector('.now') || $('grid').lastElementChild).scrollIntoView({block:'nearest'});
+});
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  picker.close();
+  begin(openLevel(+b.dataset.level), +b.dataset.level);
+});
+// The slider goes up in small steps at first and big ones later.
+$('squares').max = SIZES.length - 1;
+function showBonus() {
+  const open = save.best >= BONUS_AFTER, rect = opts.rect, say = n => n.toLocaleString('en');
+  const w = +$('wide').value, h = +$('high').value, n = w * h;
+  let bad = '', note = '';
+  if (rect) {
+    if (!Number.isInteger(w) || !Number.isInteger(h) || w < LEAST || h < LEAST) bad = `Each side needs to be a whole number, ${LEAST} or more.`;
+    else if (n > MOST) bad = `Too big! That’s ${say(n)} squares, and the most is ${say(MOST)}.`;
+    else note = `${say(n)} squares` + (opts.boards > 1 ? ', in one piece' : '');
+  }
+  $('out-squares').textContent = say(SIZES[$('squares').value]) + ' squares';
+  $('by-squares').hidden = open && rect;
+  $('squares').hidden = !open || rect;
+  $('out-squares').hidden = !open;
+  $('size').hidden = $('fits').hidden = !open || !rect;
+  $('fits').textContent = bad || note;
+  $('fits').classList.toggle('bad', !!bad);
+  $('play').disabled = !open || !!bad;
+  $('play').textContent = open ? 'Play bonus level' : `Beat level ${BONUS_AFTER} to unlock`;
+}
+for (const id of ['squares', 'wide', 'high']) $(id).addEventListener('input', showBonus);
+for (const id of ['wide', 'high']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('play').click(); });
+$('play').addEventListener('click', () => {
+  if (opts.rect) { save.bonus.wide = +$('wide').value; save.bonus.high = +$('high').value; }
+  else save.bonus.squares = SIZES[$('squares').value];
+  picker.close(); enter(BONUS);
+});
+$('close').addEventListener('click', () => picker.close());
+$('wipe').addEventListener('click', () => { askWipe(true); $('no').focus(); });
+$('no').addEventListener('click', () => askWipe(false));
+$('yes').addEventListener('click', () => {
+  save = {...blank(), wiped:Date.now()};
+  try { localStorage.removeItem('maze-best'); } catch {}
+  picker.close();
+  begin(openLevel(0), 0);
+});
+
+const KEYS = {ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'U',s:'D',a:'L',d:'R'};
+addEventListener('keydown', e => {
+  if (options.open || drawer.open || picker.open || codes.open || $('busy').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = KEYS[e.key] || KEYS[e.key.toLowerCase()];
+  if (e.key.toLowerCase() === 'r') { if (!e.repeat) redo(); }
+  else if (e.key.toLowerCase() === 'e') { if (!e.repeat && g.status === 'play') setDraft(!drafting); }
+  else if (d && e.shiftKey) { e.preventDefault(); pan(d); }
+  else if (d) { e.preventDefault(); if (!e.repeat) move(d); }
+  else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest?.('button')) { e.preventDefault(); again(); }
+});
+let from = null;
+$('board').addEventListener('pointerdown', e => {
+  if (!drafting) { from = [e.clientX, e.clientY]; return; }
+  if (stroke || !e.isPrimary) dropStroke(); else if (!e.button) startStroke(e);
+});
+addEventListener('pointermove', moveStroke);
+addEventListener('pointerup', e => {
+  endStroke(e);
+  if (!from) return;
+  const dx = e.clientX - from[0], dy = e.clientY - from[1];
+  from = null;
+  if (Math.hypot(dx, dy) < 10 && e.isPrimary && isBig() && zoomOut && g.maze.cells.length > HUGE) { // a tap on a zoomed-out huge map zooms in there
+    const [x, y] = mapPoint(e);
+    setZoomOut(false); view.x = x; view.y = y; look();
+    return;
+  }
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+});
+addEventListener('pointercancel', () => { from = null; dropStroke(); });
+
+const hot = window.claude?.hot;
+hot?.snapshot(() => g);
+const start = data => { if (data?.maze?.tele && data.via) g = data; setClock(); drawMaze(); drawDot(); showPanel(); [view.x, view.y] = spot(here()); look(); openLink(); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
