@@ -7,7 +7,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Cinzel&family=Klee+One:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--end:#8a701c;--dead:#ff6b5e}
+:root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--gold:#ffe04a;--end:#8a701c;--dead:#ff6b5e;--btn:#1d1d1c;--press:#4a4a46;--card:#141413;--rule:#444;--well:#000}
+/* Day mode looks like the printed page. --dot is yellow to fill things with, --gold is for yellow text and lines. */
+:root.day{color-scheme:light;--bg:#fff;--ink:#1c1c1c;--dim:#6a6a66;--dot:#ffd62e;--gold:#a67400;--end:#ffefa0;--dead:#d91e18;--btn:#f7f6f2;--press:#dddad0;--card:#fffefb;--rule:#d8d5cc;--well:#fff}
+.day #dot #body circle{fill:#ffb700}.day .over #dot #body circle{fill:var(--dead)}.day #board #draft{stroke:#ffc800;opacity:.6}.day #board #trail{stroke:#d08c00}.day.day .over #board #trail{stroke:var(--dead)}.day dialog::backdrop{background:#0006}
 *{box-sizing:border-box;min-width:0}
 /* Old lettering for the title and its line only; everything else is neat pen handwriting. */
 h1,#sheet h2{font-family:Cinzel,"Palatino Linotype",Palatino,Georgia,serif}
@@ -17,6 +20,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 "Klee One","S
 main{min-height:100%;max-width:640px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta name="theme-color" content="#000">
+<script data-early>try{if(localStorage.getItem('maze-day')==='1')document.documentElement.classList.add('day')}catch{}</script>
 </head>
 <body>
 <main>
@@ -24,20 +29,20 @@ main{min-height:100%;max-width:640px;margin:auto;padding:12px 16px;display:flex;
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:4px 12px}
 header div{flex:1}
 header small{display:block;font-size:13px;line-height:1.1;color:var(--dim)}
-h1{margin:0;font-size:min(var(--fit,25px),(min(100vw,412px) - 174px)/(var(--word,8)*.86));line-height:1.12;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+h1{margin:0;font-size:min(var(--fit,25px),(min(100vw,412px) - var(--side,174px))/(var(--word,8)*.86));line-height:1.12;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
 #verse{flex:none;width:100%;margin:0;min-height:34px;font-size:13px;line-height:17px;text-wrap:balance}
 #verse cite{font-style:normal;color:var(--dim)}
 @media (max-height:700px) and (max-width:859px){header small{display:none}}
-header p{margin:0;color:var(--dim);white-space:nowrap}
+header p{text-align:right}p.two #bestbox:not([hidden]),p.coded #word{display:block}header p{margin:0;color:var(--dim);white-space:nowrap}
 header b{color:var(--ink);font-weight:400;font-size:21px}
 #view{height:min(100vw - 32px,608px,max(236px,100vh - 446px));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
-#view>[data-pan]{display:none;padding:0;color:var(--dot);background:none;border:0;place-items:center}
+#view>[data-pan]{display:none;padding:0;color:var(--gold);background:none;border:0;place-items:center}
 #view>[data-pan] svg{width:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #view.in{height:min(100vw + 40px,660px,max(236px,100vh - 446px));grid-template:32px minmax(0,1fr) 32px/32px minmax(0,1fr) 32px;margin-inline:-8px}
 #view.in>[data-pan]{display:grid}#view.in>[data-pan].off{visibility:hidden}
 #view.in #board{grid-area:2/2;overflow:hidden}
 [data-pan=U]{grid-area:1/2}[data-pan=D]{grid-area:3/2}[data-pan=L]{grid-area:2/1}[data-pan=R]{grid-area:2/3}
-#cover{grid-area:1/1/-1/-1;z-index:1;place-self:center;width:min(100%,300px);padding:20px;text-align:center;background:#141413;border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
+#cover{grid-area:1/1/-1/-1;z-index:1;place-self:center;width:min(100%,300px);padding:20px;text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
 #view #uncover{display:block;width:100%;min-height:56px;margin-top:14px;font-size:28px;color:#000;background:var(--dot);border:3px solid var(--dot);border-radius:14px 18px 13px 20px}
 #cover p{margin:0}
 .covered #board,.covered #view [data-pan]{visibility:hidden}
@@ -45,8 +50,9 @@ header b{color:var(--ink);font-weight:400;font-size:21px}
 #board{display:block;width:100%;height:100%;touch-action:pinch-zoom;overflow:visible;user-select:none;-webkit-user-select:none}
 .maze path{fill:none;stroke:var(--ink);stroke-width:calc(5*var(--k,1));stroke-linecap:round;stroke-linejoin:round}
 .maze text{font-weight:600;fill:var(--ink);font-size:calc(58px*var(--t,1));text-anchor:middle}
-#board #trail{stroke:var(--dot);stroke-width:calc(6*var(--k,1))}
-#board #draft{stroke:var(--dot);stroke-width:calc(26*var(--k,1));opacity:.65}
+#board #trail{stroke:var(--gold);stroke-width:calc(6*var(--k,1))}
+#board #draft{stroke:var(--gold);stroke-width:calc(26*var(--k,1));opacity:.65}
+#board.reveal #trail{stroke-width:60}
 #board.drafting{cursor:crosshair}
 #dot{transform:translate(100px,100px);transition:transform .15s ease-out}
 #dot circle{fill:var(--dot)}
@@ -70,9 +76,10 @@ header b{color:var(--ink);font-weight:400;font-size:21px}
 #hud>span{display:flex;gap:3px;flex:1}#hud>span:last-child{justify-content:flex-end}
 #hud svg{width:25px;height:25px;overflow:visible;fill:none;stroke:var(--dead);stroke-width:2;stroke-linejoin:round;opacity:.55}
 #hud b{font-weight:400;font-size:22px;line-height:25px}
-#hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--dot)}
+#hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--gold)}
 .maze rect.end{fill:var(--end)}
-.maze .star{stroke:var(--dead);stroke-width:7}.maze .star.got{stroke:var(--dot)}
+.maze .star{stroke:var(--dead);stroke-width:7}.maze .star.got{stroke:var(--gold)}
+.maze .inked .ring{stroke:var(--ink)}.maze .inked .five{stroke:var(--dead)}.maze .inked.got path{stroke:var(--gold)}
 .maze .devil{fill:var(--dead);stroke:var(--dead);stroke-width:9}.maze .devil.hit,.maze .heart.hit{opacity:.35}
 .maze .heart{fill:var(--dead);stroke:none}
 .maze .devil path{stroke:var(--dead);stroke-width:9}.maze .devil .eyes{stroke:var(--bg);stroke-width:9}
@@ -91,18 +98,18 @@ header b{color:var(--ink);font-weight:400;font-size:21px}
 <button data-pan="D" aria-label="Look down"><svg viewBox="0 0 36 36"><path d="M4 11 18 26 32 11"/></svg></button>
 </div>
 <style>
-#clock{flex:none;font-weight:400;font-size:24px;line-height:1;color:var(--dot)}
+#clock{flex:none;font-weight:400;font-size:24px;line-height:1;color:var(--gold)}
 #note{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px}
 #msg{margin:0;text-align:center;color:var(--dim)}
-#clear{flex:none;height:36px;padding:0 12px;font-size:17px;line-height:1;color:var(--dot);background:none;border:2px solid var(--dot);border-radius:18px}
+#clear{flex:none;height:36px;padding:0 12px;font-size:17px;line-height:1;color:var(--gold);background:none;border:2px solid var(--gold);border-radius:18px}
 #panel{height:176px;display:grid;place-items:center}
 #pad{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:80px 80px;gap:8px}
 #pad [data-d=U]{grid-area:1/2}#pad [data-d=L]{grid-area:2/1}#pad [data-d=D]{grid-area:2/2}#pad [data-d=R]{grid-area:2/3}
-button{font:inherit;color:var(--ink);background:#1d1d1c;border:3px solid var(--ink);border-radius:14px 18px 13px 20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:active{background:#4a4a46}
-button:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
+button{font:inherit;color:var(--ink);background:var(--btn);border:3px solid var(--ink);border-radius:14px 18px 13px 20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{background:var(--press)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #more,#tools{grid-area:1/1;display:grid;grid-template-rows:1fr 1fr}#tools{grid-area:1/3}
-#pen{height:36px;align-self:center;padding:0;font-size:18px;line-height:1;color:var(--dot);background:none;border:2px solid var(--dot);border-radius:18px}
+#pen{height:36px;align-self:center;padding:0;font-size:18px;line-height:1;color:var(--gold);background:none;border:2px solid var(--gold);border-radius:18px}
 #pen[aria-pressed=true]{color:#000;background:var(--dot)}
 #menu,#redo,#levels{padding:0;font-size:18px;line-height:1.1;border-color:transparent;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
 #pad svg{width:36px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -139,7 +146,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:6px;whi
 #count{margin:0;display:flex;align-items:center;gap:6px;font-size:min(15px,3.9vw)}
 #count span{display:flex;gap:2px}
 @media (max-width:350px){#count b{display:none}}
-#count i{font-style:normal;width:19px;height:27px;line-height:27px;text-align:center;font-size:20px;color:var(--dot);background:#1d1d1c;border-radius:4px;box-shadow:inset 0 0 0 1px #4a4a46}
+#count i{font-style:normal;width:19px;height:27px;line-height:27px;text-align:center;font-size:20px;color:var(--gold);background:var(--btn);border-radius:4px;box-shadow:inset 0 0 0 1px var(--press)}
 </style>
 <footer><button id="print">Print</button><button id="code">Get / enter code</button><p id="count" hidden><span id="ticker" aria-hidden="true"></span><b id="count-word" style="font-weight:400"></b></p></footer>
 </main>
@@ -165,14 +172,14 @@ body>*:not(#sheet){display:none!important}
 <style id="page"></style>
 <section id="sheet" aria-hidden="true"></section>
 <style>
-dialog{width:min(100% - 32px,380px);padding:20px;color:var(--ink);background:#141413;border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
+dialog{width:min(100% - 32px,380px);padding:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
 dialog::backdrop{background:#000b}
 dialog h2{margin:0 0 8px;font-size:28px;line-height:1.05;font-weight:400}
 dialog [role=switch]{display:grid;grid-template-columns:1fr 52px;align-items:center;gap:0 12px;width:100%;padding:7px 0;text-align:left;font-size:22px;line-height:1.2;background:none;border:0;border-radius:0}
 dialog label{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;line-height:1.2;margin-top:4px}
 dialog output{font-size:17px;color:var(--dim)}
-dialog input{display:block;width:100%;height:36px;margin:0;accent-color:var(--dot);cursor:pointer}
-dialog input:focus-visible{outline:3px solid var(--dot);outline-offset:-2px;border-radius:8px}
+dialog input{display:block;width:100%;height:32px;margin:0;accent-color:var(--gold);cursor:pointer}
+dialog input:focus-visible{outline:3px solid var(--gold);outline-offset:-2px;border-radius:8px}
 dialog input:disabled{opacity:.35;cursor:default}
 dialog>small{display:block;margin-bottom:6px}
 dialog small{grid-column:1;font-size:16px;color:var(--dim)}
@@ -196,22 +203,43 @@ dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#00
 <input type="range" id="opt-boards" min="1" max="6">
 <label for="opt-wrap">Wrap <output id="out-wrap"></output></label>
 <input type="range" id="opt-wrap" min="0" max="9">
-<small>Outer walls with the same color and number are joined</small>
+<small>Outer walls that match are joined</small>
 <button role="switch" id="opt-rect">Rectangular<small>Off makes random shapes</small><i></i></button>
-<button role="switch" id="opt-timer">Timer<small>Hides each new maze until you tap START</small><i></i></button>
-<button id="done" class="main">Done</button>
+<button role="switch" id="opt-day">Day mode<small>White, like the printed page</small><i></i></button>
+<button role="switch" id="opt-timer">Timer<small>Hides each maze until START</small><i></i></button>
+<div class="pair"><button id="own">Make maze</button><button id="done" class="main">Done</button></div>
+</dialog>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pair button{min-height:52px;font-size:min(20px,5.2vw);padding:0 2px}.pair .main{margin:0}
+#own{border-color:var(--gold)}
+#drawer p{margin:0 0 8px;font-size:17px;line-height:1.2;color:var(--dim);min-height:41px}#drawer p.bad{color:var(--dead)}
+#sketch{display:block;width:min(100%,100vh - 372px);min-width:200px;margin:0 auto 8px;aspect-ratio:1;touch-action:none;background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#sketch path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sketch .fill{fill:var(--end);stroke:var(--bg);stroke-width:1}#sketch .line{stroke:var(--gold);stroke-width:4}
+#sketch circle{fill:var(--gold)}#sketch text{font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--well);stroke-width:4px;stroke-linejoin:round}
+#create:disabled,#rub:disabled{opacity:.4;cursor:default}
+#nope{display:block;width:100%;min-height:44px;margin-top:4px;color:var(--dim);background:none;border-color:transparent}
+</style>
+<dialog id="drawer" aria-labelledby="drawer-title">
+<h2 id="drawer-title">Make a maze</h2>
+<p id="hint" role="status"></p>
+<svg id="sketch" viewBox="0 0 300 300" role="img" aria-label="Drawing pad"></svg>
+<label for="detail">Detail <output id="out-detail"></output></label>
+<input type="range" id="detail" min="6" max="40" value="14">
+<div class="pair"><button id="rub">Clear</button><button id="create" class="main">Make maze</button></div>
+<button id="nope">Cancel</button>
 </dialog>
 <style>
 #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:34vh;overflow-y:auto;padding:4px;margin:12px -4px}
 #grid button{position:relative;height:56px;font-size:24px;padding:0}
-#grid .now{border-color:var(--dot)}
-#grid svg{position:absolute;right:3px;top:3px;width:16px;fill:none;stroke:var(--dot);stroke-width:2.5}
+#grid .now{border-color:var(--gold)}
+#grid svg{position:absolute;right:3px;top:3px;width:16px;fill:none;stroke:var(--gold);stroke-width:2.5}
 #picker p{margin:0;color:var(--dim)}
-#bonus{border-top:2px solid #444;padding-top:8px}#size{display:grid;grid-template-columns:1fr 84px 20px 84px;align-items:center;text-align:center;font-size:22px}#size span{text-align:left}#size b{font-weight:400;color:var(--dim)}
-#size input{height:46px;padding:0 4px;font:inherit;text-align:center;color:var(--ink);background:#000;border:2px solid var(--dim);border-radius:10px;cursor:text;appearance:textfield;-moz-appearance:textfield}#size input::-webkit-inner-spin-button{display:none}
+#bonus{border-top:2px solid var(--rule);padding-top:8px}#size{display:grid;grid-template-columns:1fr 84px 20px 84px;align-items:center;text-align:center;font-size:22px}#size span{text-align:left}#size b{font-weight:400;color:var(--dim)}
+#size input{height:46px;padding:0 4px;font:inherit;text-align:center;color:var(--ink);background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:text;appearance:textfield;-moz-appearance:textfield}#size input::-webkit-inner-spin-button{display:none}
 #size em{font-style:normal;font-size:15px;color:var(--dim)}#size em:first-of-type{grid-column:2}#size em:last-of-type{grid-column:4}
 #fits{margin:2px 0 4px!important;font-size:17px;line-height:1.2}#fits.bad{color:var(--dead)!important}
-#play{width:100%;min-height:48px;margin-top:4px;font-size:22px;border-color:var(--dot)}
+#play{width:100%;min-height:48px;margin-top:4px;font-size:22px;border-color:var(--gold)}
 #play:disabled{color:var(--dim);border-color:var(--dim);cursor:default}
 #busy{text-align:center;font-size:24px}#busy p{margin:0}
 #wipe{display:block;width:100%;min-height:48px;margin-top:8px;color:var(--dead);background:none;border-color:transparent}
@@ -233,11 +261,12 @@ dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#00
 <style>
 #codes h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:400}
 #codes p{margin:0;color:var(--dim);line-height:1.25}
-#mine{display:block;margin:6px 0 10px;text-align:center;font-size:40px;line-height:1.1;letter-spacing:.12em;color:var(--dot);user-select:all;-webkit-user-select:all}
-#codes .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#codes .two button,#fresh{min-height:48px;font-size:20px}#fresh{width:100%;margin-top:10px}
-#codes form{margin:18px 0 0;padding-top:14px;border-top:2px solid #444}
+#mine{display:block;margin:6px 0 10px;text-align:center;font-size:40px;line-height:1.1;letter-spacing:.12em;color:var(--gold);user-select:all;-webkit-user-select:all}
+#mine.long{max-height:66px;overflow:auto;font-size:15px;letter-spacing:.04em;overflow-wrap:anywhere}
+#copy,#fresh{width:100%;min-height:48px;font-size:20px}#fresh{margin-top:10px}
+#codes form{margin:18px 0 0;padding-top:14px;border-top:2px solid var(--rule)}
 #codes form div{display:grid;grid-template-columns:1fr 84px;gap:10px}
-#theirs{height:52px;padding:0 10px;font:inherit;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:#000;border:2px solid var(--dim);border-radius:10px;cursor:text}
+#theirs{height:52px;padding:0 10px;font:inherit;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--well);border:2px solid var(--dim);border-radius:10px;cursor:text}
 #codes form button{font-size:22px;color:#000;background:var(--dot);border-color:var(--dot)}
 #codes #wrong{min-height:24px;margin-top:4px;color:var(--dead)}
 #shut{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--dim);background:none;border-color:transparent}
@@ -246,10 +275,10 @@ dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#00
 <h3 id="codes-title">Get code</h3>
 <p id="about"></p>
 <output id="mine"></output>
-<div class="two" id="give"><button id="copy">Copy code</button><button id="link">Share link</button></div>
+<div id="give"><button id="copy">Copy code</button></div>
 <button id="fresh">Make a new maze</button>
 <form novalidate><h3><label for="theirs" style="display:inline;margin:0">Enter code</label></h3>
-<div><input id="theirs" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Go</button></div>
+<div><input id="theirs" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Go</button></div>
 <p id="wrong" role="alert"></p></form>
 <button id="shut">Close</button>
 </dialog>
@@ -413,7 +442,33 @@ function pieces(side, {rect, tele:amount, boards, wrap, squares}) {
   }
   return {cols, rows:y - 1, cells, tele:list};
 }
+// A board around a route somebody drew, with room beside it for wrong turns. path is {cols, rows, route}.
+function around({cols, rows, route}, {rect, tele:amount}) {
+  const m = rect ? 1 : 3, W = cols + 2 * m, H = rows + 2 * m, line = route.map(c => ((c / cols | 0) + m) * W + c % cols + m);
+  let cells = [...Array(W * H).keys()];
+  if (!rect) {
+    const beside = c => { const x = c % W, out = []; if (x) out.push(c - 1); if (x < W - 1) out.push(c + 1); if (c >= W) out.push(c - W); if (c + W < W * H) out.push(c + W); return out; };
+    const on = new Set(line), rim = [], add = c => { for (const k of beside(c)) if (!on.has(k)) rim.push(k); };
+    line.forEach(add);
+    const area = Math.min(W * H * .9, line.length * (2.1 + .4 * random()) + 4);
+    while (on.size < area && rim.length) { // grow outwards from the route, filling corners in more often than sticking out
+      const i = rnd(rim.length), c = rim[i];
+      if (!on.has(c) && beside(c).filter(k => on.has(k)).length < 2 && random() > .3) continue;
+      rim[i] = rim[rim.length - 1]; rim.pop();
+      if (!on.has(c)) { on.add(c); add(c); }
+    }
+    const outside = new Set(cells.filter(c => !on.has(c) && beside(c).length < 4)); // and no holes
+    for (const c of outside) for (const k of beside(c)) if (!on.has(k)) outside.add(k);
+    cells = cells.filter(c => !outside.has(c));
+  }
+  const xs = cells.map(c => c % W), ys = cells.map(c => c / W | 0), min = a => a.reduce((x, y) => Math.min(x, y)), max = a => a.reduce((x, y) => Math.max(x, y));
+  const x0 = min(xs), y0 = min(ys), w = max(xs) - x0 + 1, move = c => ((c / W | 0) - y0) * w + c % W - x0;
+  const shape = {cols:w, rows:max(ys) - y0 + 1, cells:cells.map(move), route:line.map(move)}, used = new Set(shape.route);
+  // Teleporters only go off the route, or it wouldn't be the line that was drawn.
+  return amount ? {...shape, tele:addTeleporters({...shape, cells:shape.cells.filter(c => !used.has(c))}, amount).tele} : shape;
+}
 function boardFor(side, opts) {
+  if (opts.path) return around(opts.path, opts);
   if (opts.size) { const shape = rectangle(...opts.size); return opts.tele ? addTeleporters(shape, opts.tele) : shape; }
   if (opts.boards > 1) return pieces(side, opts);
   const box = opts.squares ? Math.ceil(side * 1.3) : Math.min(MAX, Math.ceil(side * 1.4)), area = Math.round(side * side);
@@ -652,6 +707,7 @@ function stretch(path, near, land, goal) {
    - Decoy zones are the reverse: they flow into the route, and above all into EXIT, but
      nothing leads into them. Working backwards from EXIT, they look like the way.
    - Stars go on the route. Devils go everywhere, at most two of them on the route.
+   - A drawn route may run beside itself. The arrows between two such parts point back, into a square already used.
    - Every arrow around ENTR points out and every arrow around EXIT points in. So the squares
      beside ENTR are always traps, and the ones beside EXIT are always decoys.
    - addShortcuts then opens other ways to EXIT that miss a star or cost too many hearts. */
@@ -664,9 +720,9 @@ function attempt(shape, {wrap, stars:useStars, enemies, boards, hearts:useHearts
 
   // Take the longest of many random walks. Turning into tight corners first makes them wind about.
   const goalLength = 1 + Math.round(n * (.38 + random() * .17)), plain = cells.filter(c => !isTele(c));
-  let route = n > HUGE ? longRoute(cells, near, land, plain, goalLength) : [];
+  let route = shape.route ? [...shape.route] : n > HUGE ? longRoute(cells, near, land, plain, goalLength) : [];
   const at = [];
-  for (let w = 0; n <= HUGE && w < 30 && route.length < goalLength; w++) {
+  for (let w = 0; !shape.route && n <= HUGE && w < 30 && route.length < goalLength; w++) {
     const path = [plain[rnd(plain.length)]], used = new Set(path), tight = random();
     while (path.length < goalLength) {
       const c = path[path.length - 1];
@@ -681,7 +737,7 @@ function attempt(shape, {wrap, stars:useStars, enemies, boards, hearts:useHearts
     if (path.length > route.length) route = path;
   }
   while (isTele(route[route.length - 1])) route.length -= 2; // EXIT is never a teleporter
-  if (shape.tele && !route.some(isTele)) return null;
+  if (shape.tele && !shape.route && !route.some(isTele)) return null;
   if (route.length < 4) return null;
   route.forEach((c, i) => { at[c] = i; });
   const start = route[0], exit = route[route.length - 1];
@@ -691,7 +747,7 @@ function attempt(shape, {wrap, stars:useStars, enemies, boards, hearts:useHearts
   const goal = Math.round((n - route.length) * (.35 + random() * .2)), decoys = [];
   const beside = c => new Set(near(c).filter(k => kind[k] !== 'route').flatMap(k => [k, land(k)]));
   const byStart = beside(start), byExit = beside(exit);
-  for (const k of byExit) { if (byStart.has(k)) return null; kind[k] = 'decoy'; decoys.push(k); }
+  for (const k of byExit) { if (byStart.has(k)) { if (shape.route) continue; return null; } kind[k] = 'decoy'; decoys.push(k); }
   const free = c => near(c).filter(k => kind[k] === 'trap' && !byStart.has(k));
   // Squares with no room left beside them never get any again, so they drop out of these lists.
   const alongRoute = route.slice(1), alongDecoys = [...decoys], first = [exit];
@@ -725,7 +781,7 @@ function attempt(shape, {wrap, stars:useStars, enemies, boards, hearts:useHearts
   for (const e of edges) {
     const [a, b] = e;
     const ok = kind[a] !== kind[b] ? level[kind[a]] < level[kind[b]]
-      : kind[a] === 'route' ? at[a] < at[b] : rank[a] < rank[b] !== random() < .25;
+      : kind[a] === 'route' ? at[a] < at[b] === (!shape.route || Math.abs(at[a] - at[b]) === 1) : rank[a] < rank[b] !== random() < .25;
     if (!ok) flip(e);
   }
   // A decoy with no arrow into it gives itself away, so turn a neighbour's arrow round.
@@ -882,10 +938,11 @@ function makeMaze(side, opts, seed) {
   random = seed === undefined ? Math.random : seeded(seed);
   if (opts.size) opts = {...opts, boards:1};
   if (opts.boards > 1) side = Math.max(4, side); // hardly anything smaller works, so don't waste time on it
+  if (opts.path) side = Math.sqrt(boardFor(side, opts).cells.length);
   const huge = side * side > HUGE;
   for (let tries = 0;; tries++) {
     if (tries && tries % 12 === 0) { // too cramped for these settings
-      if (!opts.size) side++; // so use a slightly bigger board
+      if (!opts.size && !opts.path) side++; // so use a slightly bigger board
       else { opts = {...opts}; for (const k of ['stars', 'enemies', 'hearts', 'tele', 'wrap']) if (opts[k]) opts[k]--; } // or a bit less of everything
     }
     const batch = [], squares = side * side;
@@ -910,7 +967,7 @@ function makeMaze(side, opts, seed) {
 
 // ---------- the game ----------
 // How much of everything, from the menu. 0 means none.
-const opts = {stars:5, enemies:5, tele:0, boards:1, wrap:0, rect:false, hearts:5, timer:false};
+const opts = {stars:5, enemies:5, tele:0, boards:1, wrap:0, rect:false, hearts:5, timer:false, day:false};
 // Saved progress: levels won, the level being played, each level's maze, and which were perfect.
 // The bonus level is number -1. It has any number of squares, and opens up once level 10 is won.
 const BONUS = -1, BONUS_AFTER = 10;
@@ -919,10 +976,10 @@ const blank = () => ({best:0, at:0, mazes:[], perfect:[], bonus:{squares:200, wi
 const MOST = 10000, LEAST = 4; // most squares in a bonus maze, and the shortest side of a rectangle
 let save = blank();
 // Names the settings a maze was made with. Hearts only matter when there are devils, so mazes without devils keep their old name.
-const settings = () => JSON.stringify({...opts, hearts:undefined, timer:undefined}) + (opts.enemies && opts.hearts ? ' hearts ' + opts.hearts : '');
-// The timer has its own place, because copies of the page from before it crash on a setting they don't know.
+const settings = () => JSON.stringify({...opts, hearts:undefined, timer:undefined, day:undefined}) + (opts.enemies && opts.hearts ? ' hearts ' + opts.hearts : '');
+// The timer and day mode have their own places, because copies of the page from before it crash on a setting they don't know.
 // Browsers do sometimes show an old copy, so a new setting should never be added to maze-settings.
-const keepOpts = () => { try { localStorage.setItem('maze-settings', JSON.stringify({...opts, timer:undefined})); localStorage.setItem('maze-timer', opts.timer ? '1' : '0'); } catch {} };
+const keepOpts = () => { try { localStorage.setItem('maze-settings', JSON.stringify({...opts, timer:undefined, day:undefined})); for (const k of ['timer', 'day']) localStorage.setItem('maze-' + k, opts[k] ? '1' : '0'); } catch {} };
 try {
   const get = k => localStorage.getItem('maze-' + k), old = JSON.parse(get('save'));
   if (old) save = {...save, ...old};
@@ -930,7 +987,7 @@ try {
   if (get('settings')) {
     const kept = JSON.parse(get('settings'));
     for (const k in opts) if (k in kept) opts[k] = kept[k]; // and skip any that this copy doesn't know
-    if (get('timer')) opts.timer = get('timer') === '1';
+    for (const k of ['timer', 'day']) if (get(k)) opts[k] = get(k) === '1';
     if (typeof opts.wrap === 'boolean') { // wrap used to be a switch
       const key = settings();
       opts.wrap = opts.wrap ? 7 : 0;
@@ -947,7 +1004,7 @@ try {
   }
 } catch {}
 // Only sensible values, whatever was saved.
-for (const k in opts) opts[k] = typeof opts[k] === 'boolean' || k === 'rect' || k === 'timer' ? !!opts[k] : Math.max(k === 'boards' ? 1 : 0, Math.min(k === 'boards' ? 6 : 9, Math.round(opts[k]) || 0));
+for (const k in opts) opts[k] = typeof opts[k] === 'boolean' || ['rect', 'timer', 'day'].includes(k) ? !!opts[k] : Math.max(k === 'boards' ? 1 : 0, Math.min(k === 'boards' ? 6 : 9, Math.round(opts[k]) || 0));
 if (opts.boards > 1 && !opts.tele) opts.tele = 5;
 keepOpts();
 // Another tab may have got further since this one was opened, so never save over its progress. save.wiped is when
@@ -999,14 +1056,51 @@ function newCode(level) {
     : pack([[stars, 10], [foes, 91], [links, 55], [wrap, 10], [SIZES.indexOf(squares), SIZES.length]]);
   return spell(v * BONUS_SEEDS + seed(BONUS_SEEDS), BONUS_CODE);
 }
+// A maze around a drawn line has a long code, which also holds every turn of the line.
+const AROUND = 'URDL', DRAWN_PARTS = [10, 91, 10, 10, 2, 4], DRAWN_SEEDS = space(3), CHECK = 1151n, DRAWN_CODE = 12, WIDEST = 40;
+const isDrawn = maze => (maze.code || '').length >= DRAWN_CODE;
+function drawnCode(steps) { // steps is a string like 'RRDDL'
+  const {stars, enemies, hearts, tele, wrap, rect} = opts;
+  let v = 1n; // marks where the turns begin
+  for (let i = 1; i < steps.length; i++) v = v * 3n + big((AROUND.indexOf(steps[i]) - AROUND.indexOf(steps[i - 1]) + 5) % 4);
+  v = v * all(DRAWN_PARTS) + pack([[stars, 10], [enemies ? 1 + (enemies - 1) * 10 + hearts : 0, 91], [tele, 10], [wrap, 10], [+rect, 2], [AROUND.indexOf(steps[0]), 4]]);
+  v = v * DRAWN_SEEDS + big(Math.floor(Math.random() * Number(DRAWN_SEEDS)));
+  v = v * CHECK + v % CHECK; // so that a mistyped code isn't taken for a different maze
+  let length = DRAWN_CODE;
+  while (space(length) <= v) length++;
+  return spell(v, length);
+}
+function readDrawn(v) {
+  const check = v % CHECK; v /= CHECK;
+  if (check !== v % CHECK) return null;
+  const seed = Number(v % DRAWN_SEEDS) + 1; v /= DRAWN_SEEDS;
+  const [stars, foes, tele, wrap, rect, first] = unpack(v % all(DRAWN_PARTS), DRAWN_PARTS), turns = [];
+  for (v /= all(DRAWN_PARTS); v > 2n; v /= 3n) turns.push(Number(v % 3n));
+  if (v !== 1n || turns.length < 3) return null;
+  let d = first, x = 0, y = 0;
+  const spots = [[0, 0]], go = () => { const [dx, dy] = DIRS[AROUND[d]]; spots.push([x += dx, y += dy]); };
+  go();
+  for (const t of turns.reverse()) { d = (d + t + 3) % 4; go(); }
+  if (new Set(spots.map(String)).size < spots.length) return null; // the line crosses itself, so this was never a real code
+  const low = i => spots.reduce((m, s) => Math.min(m, s[i]), 0), high = i => spots.reduce((m, s) => Math.max(m, s[i]), 0);
+  const x0 = low(0), y0 = low(1), cols = high(0) - x0 + 1, rows = high(1) - y0 + 1;
+  if (cols > WIDEST || rows > WIDEST) return null;
+  return {seed, stars, foes, tele, wrap, rect:!!rect, path:{cols, rows, route:spots.map(([a, b]) => (b - y0) * cols + a - x0)}};
+}
 // What a code says to make: {code, squares, job}, where job is what makeMaze needs. null if it isn't a code.
 function readCode(text) {
   const code = text.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/I/g, '1'), length = code.length;
-  if (length !== LEVEL_CODE && length !== BONUS_CODE) return null;
+  if (length !== LEVEL_CODE && length !== BONUS_CODE && !(length >= DRAWN_CODE && length < 900)) return null;
   const v = unstir([...code].reduce((sum, l) => sum * 34n + big(LETTERS.indexOf(l)), 0n), space(length)), seeds = length === LEVEL_CODE ? LEVEL_SEEDS : BONUS_SEEDS;
   const seed = Number(v % seeds) + 1, what = v / seeds, free = all(FREE_PARTS);
   const settle = (stars, foes, links, wrap) => ({stars, enemies:foes && 1 + ((foes - 1) / 10 | 0), hearts:foes && (foes - 1) % 10, wrap,
     tele:links < 10 ? links : 1 + (links - 10) % 9, boards:links < 10 ? 1 : 2 + ((links - 10) / 9 | 0)});
+  if (length >= DRAWN_CODE) {
+    const drawn = readDrawn(v);
+    if (!drawn) return null;
+    const {path} = drawn, squares = (path.cols + 2) * (path.rows + 2);
+    return {code, squares, job:[Math.sqrt(squares), {...settle(drawn.stars, drawn.foes, drawn.tele, drawn.wrap), rect:drawn.rect, path}, drawn.seed]};
+  }
   if (length === LEVEL_CODE) {
     if (what >= all(LEVEL_PARTS)) return null;
     const [stars, foes, links, wrap, rect, level] = unpack(what, LEVEL_PARTS), side = sideFor(level);
@@ -1091,7 +1185,8 @@ const view = {x:0, y:0, pad:12, box:null, timer:0};
 let zoomOut = false;
 try { zoomOut = localStorage.getItem('maze-zoomout') === '1'; } catch {}
 const isBig = () => Math.max(g.maze.cols, g.maze.rows) > 7;
-const zoomedIn = () => isBig() && !zoomOut;
+const reveal = () => isDrawn(g.maze) && g.status === 'won'; // after winning a drawn maze, show the whole drawing
+const zoomedIn = () => isBig() && !zoomOut && !reveal();
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
 function look(slide) {
@@ -1124,7 +1219,8 @@ function follow(slide) {
   look(slide);
 }
 function setZoom() {
-  $('zoom').hidden = !isBig();
+  $('zoom').hidden = !isBig() || reveal();
+  $('board').classList.toggle('reveal', reveal());
   $('zoom').setAttribute('aria-pressed', zoomOut);
   $('view').classList.toggle('in', zoomedIn());
 }
@@ -1144,9 +1240,15 @@ $('zoom').addEventListener('click', () => {
   setZoomOut(!zoomOut); [view.x, view.y] = spot(here()); look();
 });
 const fit = new ResizeObserver(() => look());
+new ResizeObserver(([e]) => $('title').style.setProperty('--side', e.target.offsetWidth + 46 + 'px')).observe($('word').parentNode); // the title gets the room that is left
 fit.observe($('board'));
 
+function showDay() {
+  document.documentElement.classList.toggle('day', opts.day);
+  document.querySelector('meta[name=theme-color]').content = opts.day ? '#fff' : '#000';
+}
 function drawMaze() {
+  showDay();
   setZoom();
   const {maze} = g, {cols, rows} = maze, board = $('board');
   // Bigger boards have slightly bolder lines and arrows, the same zoomed in and out, so arrows never crowd the squares.
@@ -1160,7 +1262,7 @@ function drawMaze() {
   $('title').style.setProperty('--fit', Math.max(17, Math.min(25, 290 / title.length)) + 'px'); // long ones get smaller, then use two lines
   $('title').style.setProperty('--word', Math.max(...title.split(' ').map(w => w.length))); // and the longest word must fit
   $('verse').innerHTML = `${text} <cite>— ${who}</cite>`;
-  const art = mazeArt(maze, f);
+  const art = mazeArt(maze, f, opts.day ? 5 * (1 + .8 * f) : 0); // day mode is drawn like the printed page, but with straight arrows
   $('walls').innerHTML = art.walls;
   $('things').innerHTML = art.things;
   const name = c => `row ${(c / cols | 0) + 1} column ${c % cols + 1}`;
@@ -1170,7 +1272,7 @@ function drawMaze() {
 }
 // The picture of a maze, for the screen or for paper. f is how much bolder to make things.
 // paper is the width of the pen to draw with, so that lines come out equally fine whatever the size of the maze.
-function mazeArt(maze, f, paper) {
+function mazeArt(maze, f, paper, wonky) {
   const {cols, rows, cells} = maze, has = new Set(cells);
   const tint = c => paper ? PAPER[c] : c;
   // Each square's four sides: shared sides are inner lines, the rest are the outline.
@@ -1191,7 +1293,7 @@ function mazeArt(maze, f, paper) {
   for (const [a, b, da, db, glue] of maze.edges) {
     if (!glue) {
       let [x, y] = side(a, da), [dx, dy] = DIRS[da];
-      if (paper) { // a little uneven, as if drawn by hand
+      if (wonky) { // a little uneven, as if drawn by hand: only on the printed page
         const wobble = (n, by) => (Math.abs(Math.sin(a * 12.9898 + n * 78.233 + (da === 'R' || da === 'L' ? 0 : 37.7)) * 43758.5453) % 1 - .5) * by, turn = Math.atan2(dy, dx) + wobble(1, .3);
         x += wobble(2, 12); y += wobble(3, 12); dx = Math.cos(turn); dy = Math.sin(turn);
       }
@@ -1215,11 +1317,12 @@ function mazeArt(maze, f, paper) {
     // two letters above, two below, one in each corner of the square
     h += [...t].map((l, i) => `<text x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
   }
-  const at = c => `translate(${spot(c).join(' ')})`, line = paper ? paper * 1.1 : 6 + 3 * f, w = `style="stroke-width:${line}"`;
-  const things = maze.stars.map(c => paper ? `<path transform="${at(c)}" ${w} d="${ring(46)}"/><path class="star" transform="${at(c)}" ${w} d="${pentagram(46)}"/>`
+  const at = c => `translate(${spot(c).join(' ')})`, line = wonky ? Math.min(7.5, paper * 1.1) : paper ? paper * 1.1 : 6 + 3 * f, coil = wonky ? line : 6 + f, grow = 1 + .25 * f, w = `style="stroke-width:${line}"`;
+  // On big maps, thin lines and slightly bigger teleporters keep the spirals from filling in.
+  const things = maze.stars.map(c => paper ? `<g class="star inked" data-c="${c}" transform="${at(c)}"><path class="ring" ${w} d="${ring(46)}"/><path class="five" ${w} d="${pentagram(46)}"/></g>`
       : `<path class="star" data-c="${c}" transform="${at(c)}" ${w} d="${star(46)}"/>`).join('')
     + (maze.hearts || []).map(c => `<path class="heart" data-c="${c}" transform="${at(c)} scale(3.9)" d="${HEART}"/>`).join('')
-    + maze.tele.flatMap(([a, b], i) => { const [ink, shape] = lookOf(maze, i); return [a, b].map(c => `<path transform="${at(c)}" style="stroke:${ink[paper ? 1 : 0]};stroke-width:${line}" d="${spiral(shape)}"/>`); }).join('')
+    + maze.tele.flatMap(([a, b], i) => { const [ink, shape] = lookOf(maze, i); return [a, b].map(c => `<path transform="${at(c)} scale(${grow})" style="stroke:${ink[paper ? 1 : 0]};stroke-width:${coil / grow}" d="${spiral(shape)}"/>`); }).join('')
     + maze.devils.map(c => `<g class="devil" data-c="${c}" transform="${at(c)}"><circle cy="10" r="30"/><path d="M-22 -6Q-42 -22 -34 -46M22 -6Q42 -22 34 -46"/><path class="eyes" d="M-13 2l8 5M13 2l-8 5M-9 24q9-8 18 0"/></g>`).join('');
   return {walls:h, things};
 }
@@ -1513,7 +1616,7 @@ function drawSheet() {
   const {maze} = g, {cols, rows} = maze, pad = maze.edges.some(e => e[4]) ? 84 : 12, W = cols * 200 + 2 * pad, H = rows * 200 + 2 * pad;
   // Fit the page, but don't blow small mazes up: squares are at most 2.4 cm. mm is the size of one drawing unit.
   const wide = cols > rows * 1.25, mm = Math.min(24 / 200, (wide ? 250 : 184) / W, (wide ? 112 : 178) / H), f = Math.max(0, Math.min(1.2, (.06 - mm) * 24));
-  const {walls, things} = mazeArt(maze, f, Math.min(12, .38 / mm));
+  const {walls, things} = mazeArt(maze, f, Math.min(9, .38 / mm), true);
   const [title, text, who] = titleOf(maze);
   const rules = ['Cross a wall only the way its arrow points, and never visit a square twice.'];
   if (maze.devils.length) rules.push(`You have ${HEARTS} hearts. Each devil takes one${maze.hearts?.length ? `, and each heart gives one back, up to ${HEARTS}` : ''}.`);
@@ -1527,7 +1630,7 @@ function drawSheet() {
   $('page').textContent = `@page{size:${wide ? 'landscape' : 'portrait'};margin:10mm}`;
   $('sheet').innerHTML = `<h2>${title}</h2><p class="verse">${text.split(' / ').join('<br>')}<small>${who}</small></p>${maze.devils.length || many ? bar : ''}<svg class="maze" viewBox="${-pad} ${-pad} ${W} ${H}" style="width:${W * mm}mm;height:${H * mm}mm;--t:${1 + .12 * f}">${walls}${things}</svg>`
     + `<p class="motto">${many ? 'May the stars guide your path' : 'Find the only way out'}</p>`
-    + `<p>${rules.join(' ')}</p><p class="code">${[g.streak === BONUS ? `Bonus level, ${maze.cells.length.toLocaleString('en')} squares` : g.streak === SHARED ? '' : 'Level ' + $('level').textContent, maze.code ? 'Code ' + maze.code : '', 'One-way maze', location.host + location.pathname.replace(/\/(index\.html)?$/, '')].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`;
+    + `<p>${rules.join(' ')}</p><p class="code">${[g.streak === BONUS ? `Bonus level, ${maze.cells.length.toLocaleString('en')} squares` : isDrawn(maze) ? 'Hand-drawn maze' : g.streak === SHARED ? '' : 'Level ' + $('level').textContent, maze.code && !isDrawn(maze) ? 'Code ' + maze.code : '', 'One-way maze', location.host + location.pathname.replace(/\/(index\.html)?$/, '')].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`;
 }
 addEventListener('beforeprint', drawSheet); // also covers printing from the browser's own menu
 $('print').addEventListener('click', () => {
@@ -1604,9 +1707,10 @@ function drawDot() {
   } else icons('stars', total, got, star(10), 'stars');
   // g.streak and save.best count levels won, so the level being played is one more.
   const won = g.status === 'won';
-  $('word').textContent = g.streak === SHARED ? 'Code' : g.streak === BONUS ? 'Bonus' : 'Level';
+  $('word').textContent = isDrawn(g.maze) ? 'Hand-drawn' : g.streak === SHARED ? 'Code' : g.streak === BONUS ? 'Bonus' : 'Level';
   $('bestbox').hidden = g.streak === SHARED;
-  if (g.streak === SHARED) { $('level').textContent = g.maze.code; return; }
+  $('word').parentNode.className = g.streak === BONUS ? 'two' : g.streak === SHARED ? 'coded' : ''; // long numbers and codes use two lines, to leave room for the title
+  if (g.streak === SHARED) { $('level').textContent = isDrawn(g.maze) ? 'maze' : g.maze.code; return; }
   if (g.streak === BONUS) { // how many squares it has, and the most squares ever beaten
     $('level').textContent = g.maze.cells.length;
     $('best').textContent = save.bonus.best || '–';
@@ -1617,6 +1721,7 @@ function drawDot() {
 }
 function ending() {
   const all = g.maze.stars.length, got = gotStars();
+  if (reveal() && got === all) return `${all ? 'Perfect! ' : ''}Your path makes the drawing.`;
   if (g.status === 'won' && !all) return 'You found the only way out.';
   if (g.status === 'won') return got === all ? `Perfect! You got ${all > 2 ? `all ${all} stars` : all > 1 ? 'both stars' : 'the star'}.` : `You got ${got} of ${all} stars. One path gets them all.`;
   if (g.path.indexOf(here()) < g.path.length - 1) return 'You went in a circle.';
@@ -1709,7 +1814,7 @@ function playCode(text) {
 function make({code, squares:n, job}, use) {
   const done = maze => { stopMaking(); use({...maze, code}); };
   const makeHere = () => { $('stop').hidden = true; setTimeout(() => done(makeMaze(...job)), 80); }; // if workers aren't allowed
-  $('busy-text').textContent = `Making a maze with ${n.toLocaleString('en')} squares…` + (n > 3000 ? ' This can take a little while.' : '');
+  $('busy-text').textContent = code.length >= DRAWN_CODE ? 'Making a maze around the drawing…' : `Making a maze with ${n.toLocaleString('en')} squares…` + (n > 3000 ? ' This can take a little while.' : '');
   $('stop').hidden = false;
   $('busy').showModal();
   try {
@@ -1757,6 +1862,7 @@ function move(d) {
     store();
   } else if (!maze.edges.some(e => e[0] === out)) g.status = 'over';
   drawDot();
+  if (reveal()) setZoom();
   follow(true);
   if (g.status !== 'play') endTimer = setTimeout(showPanel, 220);
 }
@@ -1804,6 +1910,7 @@ for (const k in opts) {
     if (k === 'tele' && !opts.tele) opts.boards = 1;
     keepOpts();
     showOpts();
+    if (k === 'day') { drawMaze(); drawDot(); look(); } // right away, and the maze stays the same
   });
 }
 $('done').addEventListener('click', () => options.close());
@@ -1813,21 +1920,127 @@ for (const box of [options, $('picker'), $('codes')]) box.addEventListener('clic
   if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) box.close();
 });
 options.addEventListener('close', () => {
+  if (drawer.open) return; // on the way to the drawing pad, which looks at the settings when it closes
+  settled();
+});
+function settled() {
   if (settings() !== before) enter(home());
   else if (opts.timer !== timed) { // switched on halfway: start this maze again, with the timer
     if (opts.timer && g.status !== 'won') begin(g.maze, g.streak); else if (!opts.timer) setClock();
   }
+}
+// ---------- make your own ----------
+// You draw a line on a pad 300 units wide. It is laid over a grid, and the squares it goes through become the one
+// perfect path. The rest of the maze follows the menu settings, except separate pieces.
+const drawer = $('drawer');
+let line = [], drawing = false, stopped = false, squaresOn = null; // squaresOn is {n, size, x, y, cells} for the line now
+const apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const lengthOf = pts => pts.reduce((sum, p, i) => i ? sum + apart(p, pts[i - 1]) : 0, 0);
+const crosses = (a, b, c, d) => {
+  const turn = (p, q, s) => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
+  return turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b);
+};
+function addPoint(p) {
+  const last = line[line.length - 1];
+  if (stopped || last && apart(last, p) < 2) return;
+  for (let i = line.length - 3; i >= 0; i--) if (crosses(last, p, line[i], line[i + 1])) {
+    if (lengthOf(line.slice(i)) > 25) { stopped = true; return; }
+    line.length = i + 1; break; // only a wobble: cut the tiny loop out
+  }
+  line.push(p);
+}
+// The squares under the line when the drawing is n squares across, or null if two far parts of it share a square.
+function trace(n) {
+  const xs = line.map(p => p[0]), ys = line.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  const size = Math.max(w, h) / (n - .3), x = x0 - (Math.max(1, Math.ceil(w / size)) * size - w) / 2, y = y0 - (Math.max(1, Math.ceil(h / size)) * size - h) / 2;
+  const cells = [], at = new Map(), entered = [], total = lengthOf(line);
+  let far = 0, now = 0, c = null;
+  const add = (i, j) => { // false if the line has been here before
+    const key = i + ',' + j, k = at.get(key);
+    if (k === undefined) { at.set(key, cells.length); entered[cells.length] = now; cells.push([i, j]); return true; }
+    if (cells.length - k > 4 || now - entered[k] > 5 * size) return false; // more than a wobble
+    for (const [a, b] of cells.splice(k + 1)) at.delete(a + ',' + b);
+    return true;
+  };
+  for (let s = 0; s < line.length; s++) {
+    const a = line[Math.max(0, s - 1)], b = line[s], d = apart(a, b), steps = Math.max(1, Math.ceil(d / size * 8));
+    for (let t = 1; t <= steps; t++) {
+      now = far + d * t / steps;
+      const px = (a[0] + (b[0] - a[0]) * t / steps - x) / size, py = (a[1] + (b[1] - a[1]) * t / steps - y) / size;
+      // It has to go a little way into the next square before that counts, so a shaky line stays smooth.
+      const slack = .15;
+      if (c && px > c[0] - slack && px < c[0] + 1 + slack && py > c[1] - slack && py < c[1] + 1 + slack) continue;
+      const to = [Math.floor(px), Math.floor(py)];
+      let fine = true;
+      if (c && to[0] !== c[0] && to[1] !== c[1]) { // cut a corner: go by whichever square is closer to the line
+        const side = Math.abs(px - to[0] - (to[0] < c[0] ? 1 : 0)) > Math.abs(py - to[1] - (to[1] < c[1] ? 1 : 0)), ways = [[to[0], c[1]], [c[0], to[1]]];
+        if (!side) ways.reverse();
+        fine = add(...(ways.find(q => !at.has(q.join())) || ways[0]));
+      }
+      if (!fine || !add(...to)) return total - now < 2.5 * size && cells.length > 4 ? {n, size, x, y, cells} : null; // the very end may be trimmed
+      c = to;
+    }
+    far += d;
+  }
+  return {n, size, x, y, cells};
+}
+function showSketch(text) {
+  const long = line.length > 1 && lengthOf(line) > 40, want = +$('detail').value;
+  squaresOn = null;
+  if (long && !drawing) for (let n = want; n <= WIDEST && !squaresOn; n++) { squaresOn = trace(n); if (squaresOn?.cells.length < 5) squaresOn = null; }
+  const [from, to] = [line[0], line[line.length - 1]], near = long && !drawing && apart(from, to) < 40, tag = ([x, y], word, under) => `<circle cx="${x}" cy="${y}" r="6"/><text x="${Math.max(20, Math.min(280, x))}" y="${y < 24 || under && y < 280 ? y + 21 : y - 10}">${word}</text>`;
+  $('sketch').innerHTML = (squaresOn ? `<path class="fill" d="${squaresOn.cells.map(([i, j]) => `M${(squaresOn.x + i * squaresOn.size).toFixed(1)} ${(squaresOn.y + j * squaresOn.size).toFixed(1)}h${squaresOn.size.toFixed(1)}v${squaresOn.size.toFixed(1)}h${(-squaresOn.size).toFixed(1)}z`).join('')}"/>` : '')
+    + (from ? `<path class="line" d="M${line.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}"/>` + tag(from, 'ENTR', near && from[1] > to[1]) + (long && !drawing ? tag(to, 'EXIT', near && from[1] <= to[1]) : '') : '');
+  $('out-detail').textContent = squaresOn ? `${squaresOn.cells.length} squares long` : '';
+  $('rub').disabled = !line.length; $('create').disabled = !squaresOn;
+  const bad = !drawing && long && !squaresOn;
+  $('hint').classList.toggle('bad', bad);
+  $('hint').textContent = bad ? 'Parts of your line are too close together. Clear it and leave more space between them.'
+    : text || (!line.length ? 'Draw one line that doesn’t cross itself. It becomes the only perfect path.'
+    : drawing ? '' : !long ? 'Keep going from the dot to make it longer.'
+    : stopped ? 'It stopped there, because the line can’t cross itself.'
+    : squaresOn.n > want ? 'Some parts are close together, so it needs smaller squares.' : 'Drag from EXIT to add more, or make the maze.');
+}
+const sketchPoint = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('sketch').getScreenCTM().inverse()); return [p.x, p.y].map(v => Math.max(4, Math.min(296, v))); };
+$('sketch').addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button) return;
+  const p = sketchPoint(e);
+  if (line.length && apart(p, line[line.length - 1]) > 30) return showSketch('Carry on from the end of your line, or tap Clear to start again.');
+  e.preventDefault();
+  try { $('sketch').setPointerCapture(e.pointerId); } catch {}
+  drawing = true; stopped = false;
+  if (line.length) addPoint(p); else line = [p];
+  showSketch();
+});
+$('sketch').addEventListener('pointermove', e => {
+  if (!drawing || !e.isPrimary) return;
+  const all = e.getCoalescedEvents?.() || [];
+  for (const q of all.length ? all : [e]) addPoint(sketchPoint(q));
+  showSketch();
+});
+for (const what of ['pointerup', 'pointercancel']) $('sketch').addEventListener(what, e => { if (drawing && e.isPrimary) { drawing = false; showSketch(); } });
+$('detail').addEventListener('input', () => showSketch());
+$('rub').addEventListener('click', () => { line = []; stopped = false; showSketch(); });
+$('own').addEventListener('click', () => { drawing = false; showSketch(); drawer.showModal(); options.close(); });
+$('nope').addEventListener('click', () => drawer.close());
+let made = false;
+drawer.addEventListener('close', () => { if (made) made = false; else settled(); });
+$('create').addEventListener('click', () => {
+  if (!squaresOn) return;
+  const steps = squaresOn.cells.slice(1).map(([i, j], k) => { const [a, b] = squaresOn.cells[k]; return i > a ? 'R' : i < a ? 'L' : j > b ? 'D' : 'U'; }).join('');
+  made = true; drawer.close();
+  playCode(drawnCode(steps));
 });
 // ---------- the codes box ----------
 const codes = $('codes');
-const linkTo = code => location.origin + location.pathname + '#' + code;
 function showCodes() {
   const {code} = g.maze;
-  $('about').textContent = code ? 'Anyone who enters this code gets the same maze you have now.' : 'This maze was made before codes existed, so it doesn’t have one.';
+  $('about').textContent = isDrawn(g.maze) ? 'This code holds your whole drawing. Copy it and send it to a friend, who can paste it under Enter code.' : code ? 'Anyone who enters this code gets the same maze you have now.' : 'This maze was made before codes existed, so it doesn’t have one.';
   $('mine').textContent = code || '';
+  $('mine').classList.toggle('long', isDrawn(g.maze));
   $('mine').hidden = $('give').hidden = !code;
   $('fresh').hidden = !!code;
-  $('copy').textContent = 'Copy code'; $('link').textContent = 'Share link';
+  $('copy').textContent = 'Copy code';
   $('theirs').value = $('wrong').textContent = '';
 }
 $('code').addEventListener('click', () => {
@@ -1839,25 +2052,19 @@ async function copy(text, button) {
   catch { getSelection().selectAllChildren($('mine')); button.textContent = 'Can’t copy here'; }
 }
 $('copy').addEventListener('click', () => copy(g.maze.code, $('copy')));
-$('link').addEventListener('click', async () => {
-  const url = linkTo(g.maze.code);
-  if (!navigator.share) return copy(url, $('link'));
-  try { await navigator.share({title:'One-way maze', text:`Try my maze! The code is ${g.maze.code}`, url}); }
-  catch (e) { if (e.name !== 'AbortError') copy(url, $('link')); }
-});
 $('fresh').addEventListener('click', () => { // swap a maze from before codes for one that has one
   if (g.streak === BONUS) save.bonus.key = ''; else if (g.streak >= 0) save.mazes[g.streak] = null;
   codes.close(); enter(home());
 });
 codes.querySelector('form').addEventListener('submit', e => {
   e.preventDefault();
-  const text = $('theirs').value;
+  const text = $('theirs').value.split('#').pop(); // a whole link works too
   if (!readCode(text)) { $('wrong').textContent = 'That code doesn’t work. Check it and try again.'; return; }
   codes.close(); playCode(text);
 });
 $('theirs').addEventListener('input', () => { $('wrong').textContent = ''; });
 $('shut').addEventListener('click', () => codes.close());
-// A shared link has the code after a #.
+// Links from when there was a Share link button have the code after a #. They still work.
 function openLink() {
   const text = location.hash.slice(1);
   if (!text) return;
@@ -1925,7 +2132,7 @@ $('yes').addEventListener('click', () => {
 
 const KEYS = {ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'U',s:'D',a:'L',d:'R'};
 addEventListener('keydown', e => {
-  if (options.open || picker.open || codes.open || $('busy').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (options.open || drawer.open || picker.open || codes.open || $('busy').open || e.ctrlKey || e.metaKey || e.altKey) return;
   const d = KEYS[e.key] || KEYS[e.key.toLowerCase()];
   if (e.key.toLowerCase() === 'r') { if (!e.repeat) redo(); }
   else if (e.key.toLowerCase() === 'e') { if (!e.repeat && g.status === 'play') setDraft(!drafting); }
