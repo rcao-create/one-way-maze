@@ -5,12 +5,13 @@
 <title>One-way maze</title>
 <meta name="claude:search" content="A small browser puzzle game on a maze of one-way arrows that grows every level. You move a yellow dot from ENTR to EXIT with three hearts, avoid little red devils and collect pentagram stars. Only one path survives with every star. Progress is saved, with a level picker. A menu has sliders for stars, enemies, teleporters and separate map pieces, and switches for rectangles and wrap, where edges of the same color are joined like portals. White lines on black.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Cinzel:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--dead:#ff6b5e}
+:root{color-scheme:dark;--bg:#000;--ink:#e9e9e6;--dim:#a3a39e;--dot:#ffe04a;--end:#8a701c;--dead:#ff6b5e}
 *{box-sizing:border-box;min-width:0}
+h1,h2,h3,.maze text,#mine,#uncover{font-family:Cinzel,"Palatino Linotype",Palatino,Georgia,serif}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.35 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 Caudex,"Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
 main{min-height:100%;max-width:640px;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -19,9 +20,9 @@ main{min-height:100%;max-width:640px;margin:auto;padding:16px;display:flex;flex-
 <main>
 <style>
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h1{margin:0;font-size:32px;line-height:1.05;font-weight:400}
+h1{margin:0;font-size:min(25px,5.7vw);line-height:1.2;font-weight:400;white-space:nowrap}
 header p{margin:0;color:var(--dim);white-space:nowrap}
-header b{color:var(--ink);font-weight:400;font-size:24px}
+header b{color:var(--ink);font-weight:400;font-size:21px}
 #view{height:min(100vw - 32px,608px,max(240px,100vh - 412px));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #view>[data-pan]{display:none;padding:0;color:var(--dot);background:none;border:0;place-items:center}
 #view>[data-pan] svg{width:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -36,12 +37,12 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 #print:disabled{opacity:.4;cursor:default}
 #board{display:block;width:100%;height:100%;touch-action:pinch-zoom;overflow:visible;user-select:none;-webkit-user-select:none}
 .maze path{fill:none;stroke:var(--ink);stroke-width:calc(5*var(--k,1));stroke-linecap:round;stroke-linejoin:round}
-.maze text{fill:var(--ink);font-size:calc(58px*var(--t,1));text-anchor:middle}
+.maze text{font-weight:600;fill:var(--ink);font-size:calc(58px*var(--t,1));text-anchor:middle}
 #board #trail{stroke:var(--dot);stroke-width:calc(6*var(--k,1))}
 #board #draft{stroke:var(--dot);stroke-width:calc(26*var(--k,1));opacity:.65}
 #board.drafting{cursor:crosshair}
 #dot{transform:translate(100px,100px);transition:transform .15s ease-out}
-#dot circle{fill:var(--dot);stroke:#000;stroke-width:5}
+#dot circle{fill:var(--dot)}
 #dot #ring{fill:none;stroke:var(--ink);stroke-width:10;opacity:0}#dot.pop #ring{animation:pop .5s ease-out}
 @keyframes pop{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
 #dot path{stroke:#000;stroke-width:4}
@@ -62,7 +63,7 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 #hud svg{width:25px;height:25px;overflow:visible;fill:none;stroke:var(--dead);stroke-width:2;stroke-linejoin:round;opacity:.55}
 #hud b{font-weight:400;font-size:22px;line-height:25px}
 #hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--dot)}
-.maze rect.end{fill:var(--dot)}.maze text.end{fill:#000}
+.maze rect.end{fill:var(--end)}
 .maze .star{stroke:var(--dead);stroke-width:7}.maze .star.got{stroke:var(--dot)}
 .maze .devil{fill:var(--dead);stroke:var(--dead);stroke-width:9}.maze .devil.hit,.maze .heart.hit{opacity:.35}
 .maze .heart{fill:var(--dead);stroke:none}
@@ -98,7 +99,7 @@ button:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
 #menu,#redo,#levels{padding:0;font-size:18px;line-height:1.1;border-color:transparent;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
 #pad svg{width:36px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #end{text-align:center}
-#end h2{margin:0 0 14px;font-size:52px;line-height:1;font-weight:400}
+#end h2{margin:0 0 14px;font-size:44px;line-height:1;font-weight:400}
 #go{background:var(--dot);border-color:var(--dot);color:#000;}
 #go,#retry{margin:0 6px;font-size:24px;padding:8px 20px;min-height:56px}
 #go:active{background:#fff}
@@ -126,10 +127,10 @@ footer{grid-area:6/2}header{grid-area:2/2}#hud{grid-area:3/2}#note{grid-area:4/2
 </div>
 <style>
 footer{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;min-height:32px;color:var(--dim)}
-#print,#code{height:32px;padding:0 4px;font-size:18px;line-height:1;color:var(--dim);background:none;border:0;text-decoration:underline;text-underline-offset:4px}
-#count{margin:0;display:flex;align-items:center;gap:8px;font-size:17px}
+#print,#code{height:32px;padding:0 2px;font-size:min(16px,4.2vw);line-height:1;color:var(--dim);background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+#count{margin:0;display:flex;align-items:center;gap:6px;font-size:min(15px,4vw)}
 #count span{display:flex;gap:2px}
-@media (max-width:350px){#count b{display:none}}
+@media (max-width:370px){#count b{display:none}}
 #count i{font-style:normal;width:19px;height:27px;line-height:27px;text-align:center;font-size:20px;color:var(--dot);background:#1d1d1c;border-radius:4px;box-shadow:inset 0 0 0 1px #4a4a46}
 </style>
 <footer><button id="print">Print</button><button id="code">Get / enter code</button><p id="count" hidden><span id="ticker" aria-hidden="true"></span><b id="count-word" style="font-weight:400"></b></p></footer>
@@ -139,16 +140,19 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:6px;whi
 @media print{
 html,body{height:auto;background:#fff;color-scheme:light}
 body>*:not(#sheet){display:none!important}
-#sheet{display:block;--ink:#000;--bg:#fff;--dead:#d91e18;color:#000;text-align:center;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-#sheet h2{margin:1mm 0 3mm;font-size:24pt;line-height:1.1;font-weight:400;text-transform:uppercase;letter-spacing:.18em}
+#sheet{display:block;--end:#ffefa0;--ink:#000;--bg:#fff;--dead:#d91e18;color:#000;text-align:center;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#sheet h2{margin:0 0 1.5mm;font-size:24pt;line-height:1.1;font-weight:400;text-transform:uppercase;letter-spacing:.18em}
 #sheet .maze{display:block;margin:auto}
 #sheet .bar{display:flex;justify-content:space-between;align-items:center;margin:0 auto 3mm;font-size:15pt;line-height:1}
 #sheet .bar span{display:flex;align-items:center;gap:1.2mm}
 #sheet .bar svg{width:6.5mm;height:6.5mm;overflow:visible;fill:none;stroke-width:1.3;stroke-linejoin:round}
 #sheet .bar b{width:16mm;height:6mm;border-bottom:.3mm solid #000}
-#sheet p{margin:0 auto;max-width:170mm;text-wrap:balance;font-size:8.5pt;line-height:1.3;color:#666}
+#sheet p{margin:0 auto;max-width:175mm;text-wrap:balance;font-size:7.5pt;line-height:1.3;color:#666}
+#sheet .verse{margin-bottom:3mm;font-size:11pt;line-height:1.25;color:#000}
+#sheet .verse small{display:block;font-size:8.5pt;color:#666}
 #sheet .code{margin-top:2mm;color:#000}
-#sheet .motto{margin:4mm auto 3mm;font-size:19pt;line-height:1.1;color:#000}
+#sheet .motto{margin:4mm auto 3mm;font-size:14pt;line-height:1.2;color:#000}
+#sheet .motto{font-family:Cinzel,Palatino,Georgia,serif}
 }
 </style>
 <style id="page"></style>
@@ -156,7 +160,7 @@ body>*:not(#sheet){display:none!important}
 <style>
 dialog{width:min(100% - 32px,380px);padding:20px;color:var(--ink);background:#141413;border:3px solid var(--ink);border-radius:18px 14px 20px 15px}
 dialog::backdrop{background:#000b}
-dialog h2{margin:0 0 8px;font-size:32px;line-height:1.05;font-weight:400}
+dialog h2{margin:0 0 8px;font-size:28px;line-height:1.05;font-weight:400}
 dialog [role=switch]{display:grid;grid-template-columns:1fr 52px;align-items:center;gap:0 12px;width:100%;padding:7px 0;text-align:left;font-size:22px;line-height:1.2;background:none;border:0;border-radius:0}
 dialog label{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;line-height:1.2;margin-top:4px}
 dialog output{font-size:17px;color:var(--dim)}
@@ -222,7 +226,7 @@ dialog .main{width:100%;min-height:52px;margin-top:12px;font-size:24px;color:#00
 <style>
 #codes h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:400}
 #codes p{margin:0;color:var(--dim);line-height:1.25}
-#mine{display:block;margin:6px 0 10px;text-align:center;font-size:40px;line-height:1.1;letter-spacing:.12em;color:var(--dot);user-select:all;-webkit-user-select:all}
+#mine{display:block;margin:6px 0 10px;text-align:center;font-size:36px;font-weight:600;line-height:1.1;letter-spacing:.1em;color:var(--dot);user-select:all;-webkit-user-select:all}
 #codes .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#codes .two button,#fresh{min-height:48px;font-size:20px}#fresh{width:100%;margin-top:10px}
 #codes form{margin:18px 0 0;padding-top:14px;border-top:2px solid #444}
 #codes form div{display:grid;grid-template-columns:1fr 84px;gap:10px}
@@ -1138,8 +1142,8 @@ fit.observe($('board'));
 function drawMaze() {
   setZoom();
   const {maze} = g, {cols, rows} = maze, board = $('board');
-  // Bigger boards have smaller squares, so lines, arrows and labels get bolder.
-  const f = Math.min(zoomedIn() ? .6 : 2.7, (Math.max(cols, rows) - 2) / 6), glued = maze.edges.some(e => e[4]), pad = glued ? 84 : 12;
+  // Bigger boards have slightly bolder lines and arrows, the same zoomed in and out, so arrows never crowd the squares.
+  const f = Math.min(.6, (Math.max(cols, rows) - 2) / 6), glued = maze.edges.some(e => e[4]), pad = glued ? 84 : 12;
   view.pad = pad;
   board.style.setProperty('--k', 1 + .6 * f);
   board.style.setProperty('--t', 1 + .12 * f);
@@ -1166,8 +1170,8 @@ function mazeArt(maze, f, paper) {
   for (const c of cells) for (const d in DIRS)
     if (!next(c, d)) outer += wall(c, d); else if (d === 'R' || d === 'D') add(inner, c, wall(c, d));
   let h = Object.values(inner).map(d => `<path d="${d}" style="stroke-width:${paper ? paper * .45 : 5 - 1.2 * Math.min(1, f) + .5 * f}" opacity="${paper ? .4 : 1 - .5 * Math.min(1, f)}"/>`).join('') + `<path d="${outer}"${paper ? ` style="stroke-width:${paper}"` : ''}/>`;
-  // ENTR and EXIT stand on yellow. Arrows on their walls get a dark edge so they still show up.
-  const ends = [maze.start, maze.exit], lit = (a, b) => ends.includes(a) || ends.includes(b);
+  // ENTR and EXIT stand on dull gold. Colored arrows on their walls get a dark edge so they still show up.
+  const ends = [maze.start, maze.exit];
   h = ends.map(c => { const [x, y] = spot(c); return `<rect class="end" x="${x - 100}" y="${y - 100}" width="200" height="200"/>`; }).join('') + h;
   const thin = paper || 5 * (1 + .8 * f), big = 1 + .5 * f;
   const arrow = (c, d, turn, color) => `<path transform="translate(${side(c, d).join(' ')}) rotate(${turn}) scale(${big})" style="stroke-width:${(thin + (color === '#000' ? 9 + 3 * f : 0)) / big}${color ? ';stroke:' + color : ''}" d="M-15 -21 17 0 -15 21"/>`;
@@ -1181,7 +1185,6 @@ function mazeArt(maze, f, paper) {
       }
       const at = (u, v) => (x + big * (u * dx - v * dy)).toFixed(1) + ' ' + (y + big * (u * dy + v * dx)).toFixed(1);
       const d = `M${at(-15, -21)}L${at(17, 0)}L${at(-15, 21)}`;
-      if (lit(a, b) && !paper) h += `<path d="${d}" style="stroke:#000;stroke-width:${thin + 9 + 3 * f}"/>`;
       add(plain, a, d);
       continue;
     }
@@ -1198,7 +1201,7 @@ function mazeArt(maze, f, paper) {
   for (const [c, t] of [[maze.start,'ENTR'],[maze.exit,'EXIT']]) {
     const [x, y] = spot(c);
     // two letters above, two below, one in each corner of the square
-    h += [...t].map((l, i) => `<text class="end" x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
+    h += [...t].map((l, i) => `<text x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
   }
   const at = c => `translate(${spot(c).join(' ')})`, line = paper ? paper * 1.1 : 6 + 3 * f, w = `style="stroke-width:${line}"`;
   const things = maze.stars.map(c => paper ? `<path transform="${at(c)}" ${w} d="${ring(46)}"/><path class="star" transform="${at(c)}" ${w} d="${pentagram(46)}"/>`
@@ -1306,14 +1309,200 @@ $('clear').addEventListener('click', () => {
   store(); drawDraft();
 });
 
+// ---------- titles ----------
+// Every printed maze gets a title and a line of verse or prose, picked from its code, so the same code always gets
+// the same ones. Everything quoted was published before 1929, so it is free to use; keep it that way.
+// BOOKS: titles from a book, myth or poem, with lines from that same book or author. Never mix them up.
+const BOOKS = [
+  ["The Odyssey|Ithaca|Penelope|Telemachus|Circe|Calypso|Nausicaa|Tiresias|Elysium|Hermes|Cimmeria", [["Tell me, O Muse, of that ingenious hero / who travelled far and wide", "Homer, The Odyssey"], ["Nothing is sweeter to a man / than his own country", "Homer, The Odyssey"]]],
+  ["The Iliad|Ilium|Achilles|Hector|Andromache|Cassandra|Mycenae", [["Sing, O goddess, the anger of Achilles", "Homer, The Iliad"], ["As the generations of leaves, / so are the generations of men", "Homer, The Iliad"]]],
+  ["The Aeneid|Dido|Carthage", [["Arms, and the man I sing", "Virgil, The Aeneid"], ["Fortune favours the bold", "Virgil, The Aeneid"], ["Perhaps one day / it will please us to remember even this", "Virgil, The Aeneid"]]],
+  ["Avernus|Tartarus", [["The gates of hell are open night and day; / Smooth the descent, and easy is the way", "Virgil, The Aeneid"]]],
+  ["Metamorphoses|Persephone|Atalanta", [["Of bodies chang’d to various forms, I sing", "Ovid, Metamorphoses"], ["Everything changes; nothing dies", "Ovid, Metamorphoses"]]],
+  ["Medea|Colchis", [["I see the better way, and approve it; / I follow the worse", "Ovid, Metamorphoses"]]],
+  ["Icarus", [["Keep to the middle way, Icarus, I warn you", "Ovid, Metamorphoses"]]],
+  ["Orpheus|Eurydice", [["The lover looked back, / and at once she slipped away", "Ovid, Metamorphoses"]]],
+  ["Narcissus|Echo", [["What you seek is nowhere; / turn away, and what you love is lost", "Ovid, Metamorphoses"]]],
+  ["Daedalus|Ariadne|Theseus|Knossos|The Minotaur|Labyrinth|Asterion", [["He himself could scarcely find his way / back to the door", "Ovid, Metamorphoses"]]],
+  ["Antigone", [["Wonders are many, / and none is more wonderful than man", "Sophocles, Antigone"]]],
+  ["Nyx|Erebus", [["From Chaos came forth / Erebus and black Night", "Hesiod, Theogony"]]],
+  ["Delphi", [["Know thyself", "Inscription at Delphi"]]],
+  ["Arcadia", [["Et in Arcadia ego", "Painted by Nicolas Poussin"]]],
+  ["Atlantis", [["The island of Atlantis / disappeared in the depths of the sea", "Plato, Timaeus"]]],
+  ["Yggdrasil", [["An ash I know, Yggdrasil its name", "The Poetic Edda"]]],
+  ["Valhalla|Asgard|Bifrost|Jörmungandr", [["Cattle die, kinsmen die", "The Poetic Edda"]]],
+  ["Orion|Pleiades", [["Canst thou bind the sweet influences of Pleiades, / or loose the bands of Orion?", "The Book of Job"]]],
+  ["Persepolis", [["And ride in triumph through Persepolis!", "Christopher Marlowe, Tamburlaine"]]],
+  ["Samarkand", [["For lust of knowing what should not be known / We take the Golden Road to Samarkand", "James Elroy Flecker"]]],
+  ["Thule", [["From an ultimate dim Thule", "Edgar Allan Poe, Dream-Land"]]],
+  ["Pandora", [["Only Hope remained there / in an unbreakable home", "Hesiod, Works and Days"]]],
+  ["Gilgamesh|Enkidu", [["He who saw into the depths", "The Epic of Gilgamesh"]]],
+  ["Beowulf|Grendel", [["Fate goes ever as it must", "Beowulf"]]],
+  ["Kalevala", [["Mastered by desire impulsive, / By a mighty inward urging", "Kalevala"]]],
+  ["Leviathan", [["Canst thou draw out leviathan with an hook?", "The Book of Job"]]],
+  ["Behemoth", [["Behold now behemoth, which I made with thee", "The Book of Job"]]],
+  ["Babel", [["Let us build us a city and a tower, / whose top may reach unto heaven", "The Book of Genesis"]]],
+  ["Babylon", [["By the rivers of Babylon, there we sat down", "Psalm 137"]]],
+  ["Nineveh", [["Now Nineveh was an exceeding great city / of three days’ journey", "The Book of Jonah"]]],
+  ["Inferno|Dante|The Dark Forest", [["Midway upon the journey of our life / I found myself within a forest dark", "Dante, Inferno"], ["Thence we came forth to rebehold the stars", "Dante, Inferno"]]],
+  ["Malebolge|The City of Dis|Cerberus", [["All hope abandon, ye who enter here", "Dante, Inferno"]]],
+  ["Paradise Lost|Pandemonium|Beelzebub", [["Long is the way / And hard, that out of Hell leads up to light", "John Milton, Paradise Lost"], ["The mind is its own place, and in itself / Can make a Heaven of Hell, a Hell of Heaven", "John Milton, Paradise Lost"], ["Better to reign in Hell than serve in Heaven", "John Milton, Paradise Lost"]]],
+  ["Doctor Faustus|Mephistopheles", [["Why, this is hell, nor am I out of it", "Christopher Marlowe, Doctor Faustus"]]],
+  ["Faust|Walpurgisnacht", [["Man errs as long as he strives", "Goethe, Faust"], ["Two souls, alas, dwell in my breast", "Goethe, Faust"]]],
+  ["The Canterbury Tales", [["Whan that Aprill with his shoures soote", "Geoffrey Chaucer, The Canterbury Tales"]]],
+  ["The Pillow Book", [["In spring, it is the dawn", "Sei Shōnagon, The Pillow Book"]]],
+  ["Gargantua|Pantagruel", [["Do what thou wilt", "François Rabelais, Gargantua and Pantagruel"]]],
+  ["Don Quixote|Sancho Panza|Rocinante|Dulcinea", [["In a village of La Mancha, / the name of which I have no desire to call to mind", "Miguel de Cervantes, Don Quixote"]]],
+  ["Astrophel and Stella", [["Fool, said my Muse to me, / look in thy heart and write", "Philip Sidney, Astrophel and Stella"]]],
+  ["The Tempest|Prospero|Ariel|Caliban", [["We are such stuff / As dreams are made on", "William Shakespeare, The Tempest"], ["Hell is empty, / And all the devils are here", "William Shakespeare, The Tempest"]]],
+  ["Hamlet|Horatio|Elsinore|Ophelia", [["There are more things in heaven and earth, Horatio, / Than are dreamt of in your philosophy", "William Shakespeare, Hamlet"], ["Though this be madness, yet there is method in’t", "William Shakespeare, Hamlet"]]],
+  ["Macbeth", [["By the pricking of my thumbs, / Something wicked this way comes", "William Shakespeare, Macbeth"], ["Tomorrow, and tomorrow, and tomorrow, / Creeps in this petty pace from day to day", "William Shakespeare, Macbeth"]]],
+  ["King Lear|Cordelia", [["Nothing will come of nothing", "William Shakespeare, King Lear"]]],
+  ["Othello", [["I am not what I am", "William Shakespeare, Othello"]]],
+  ["Twelfth Night|Viola|Illyria", [["Journeys end in lovers meeting", "William Shakespeare, Twelfth Night"]]],
+  ["Titania|Oberon|Puck|Peaseblossom|Mustardseed", [["The course of true love never did run smooth", "William Shakespeare, A Midsummer Night’s Dream"], ["Lord, what fools these mortals be!", "William Shakespeare, A Midsummer Night’s Dream"]]],
+  ["The Winter’s Tale", [["Exit, pursued by a bear", "William Shakespeare, The Winter’s Tale"]]],
+  ["Arden|Rosalind", [["All the world’s a stage, / And all the men and women merely players", "William Shakespeare, As You Like It"]]],
+  ["Portia", [["All that glisters is not gold", "William Shakespeare, The Merchant of Venice"]]],
+  ["Verona", [["O, I am fortune’s fool!", "William Shakespeare, Romeo and Juliet"]]],
+  ["Cymbeline", [["Fear no more the heat o’ the sun", "William Shakespeare, Cymbeline"]]],
+  ["Colossus", [["He doth bestride the narrow world / Like a Colossus", "William Shakespeare, Julius Caesar"]]],
+  ["The Hollow Crown", [["Let us sit upon the ground / And tell sad stories of the death of kings", "William Shakespeare, Richard II"]]],
+  ["Lilliput|Brobdingnag|Laputa|Balnibarbi|Glubbdubdrib", [["Nothing is great or little / otherwise than by comparison", "Jonathan Swift, Gulliver’s Travels"]]],
+  ["Candide", [["We must cultivate our garden", "Voltaire, Candide"]]],
+  ["The Tyger", [["Tyger Tyger, burning bright, / In the forests of the night", "William Blake"]]],
+  ["Auguries of Innocence", [["To see a World in a Grain of Sand / And a Heaven in a Wild Flower", "William Blake"]]],
+  ["Auld Lang Syne", [["Should auld acquaintance be forgot, / And never brought to mind?", "Robert Burns"]]],
+  ["Marmion", [["Oh, what a tangled web we weave, / When first we practise to deceive!", "Sir Walter Scott, Marmion"]]],
+  ["Kubla Khan|Xanadu", [["In Xanadu did Kubla Khan / A stately pleasure-dome decree", "Samuel Taylor Coleridge, Kubla Khan"], ["Through caverns measureless to man / Down to a sunless sea", "Samuel Taylor Coleridge, Kubla Khan"]]],
+  ["The Ancient Mariner", [["Alone, alone, all, all alone, / Alone on a wide wide sea!", "Samuel Taylor Coleridge"]]],
+  ["Ozymandias", [["Look on my Works, ye Mighty, and despair!", "Percy Bysshe Shelley, Ozymandias"]]],
+  ["Prometheus", [["To hope till Hope creates / From its own wreck the thing it contemplates", "Percy Bysshe Shelley, Prometheus Unbound"]]],
+  ["Endymion", [["A thing of beauty is a joy for ever", "John Keats, Endymion"]]],
+  ["The Nightingale", [["Was it a vision, or a waking dream?", "John Keats, Ode to a Nightingale"]]],
+  ["Bright Star", [["Bright star, would I were stedfast as thou art", "John Keats"]]],
+  ["Childe Harold", [["There is a pleasure in the pathless woods", "Lord Byron, Childe Harold’s Pilgrimage"]]],
+  ["Persuasion", [["You pierce my soul. / I am half agony, half hope", "Jane Austen, Persuasion"]]],
+  ["Pemberley", [["What are men to rocks and mountains?", "Jane Austen, Pride and Prejudice"]]],
+  ["Frankenstein", [["Beware; for I am fearless, and therefore powerful", "Mary Shelley, Frankenstein"]]],
+  ["The Raven", [["Once upon a midnight dreary, / while I pondered, weak and weary", "Edgar Allan Poe, The Raven"]]],
+  ["Annabel Lee", [["It was many and many a year ago, / In a kingdom by the sea", "Edgar Allan Poe, Annabel Lee"]]],
+  ["The Bells", [["Hear the sledges with the bells, / Silver bells!", "Edgar Allan Poe, The Bells"]]],
+  ["El Dorado", [["Ride, boldly ride, / The shade replied, / If you seek for Eldorado!", "Edgar Allan Poe, Eldorado"]]],
+  ["Rapunzel", [["Rapunzel, Rapunzel, / Let down your hair", "The Brothers Grimm"]]],
+  ["Camelot|Lancelot|Guinevere|The Lady of Shalott", [["The curse is come upon me, cried / The Lady of Shalott", "Alfred, Lord Tennyson, The Lady of Shalott"]]],
+  ["Avalon|Lyonesse|Tintagel|Morgana|Round Table", [["The old order changeth, yielding place to new", "Alfred, Lord Tennyson, Idylls of the King"], ["From the great deep to the great deep he goes", "Alfred, Lord Tennyson, Idylls of the King"]]],
+  ["Merlin", [["After it, follow it, / Follow The Gleam", "Alfred, Lord Tennyson, Merlin and the Gleam"]]],
+  ["Galahad", [["My strength is as the strength of ten, / Because my heart is pure", "Alfred, Lord Tennyson, Sir Galahad"]]],
+  ["Ulysses", [["To strive, to seek, to find, and not to yield", "Alfred, Lord Tennyson, Ulysses"]]],
+  ["Kraken", [["Below the thunders of the upper deep", "Alfred, Lord Tennyson, The Kraken"]]],
+  ["Petra", [["A rose-red city half as old as time", "John William Burgon, Petra"]]],
+  ["Wuthering Heights|Heathcliff", [["Whatever our souls are made of, / his and mine are the same", "Emily Brontë, Wuthering Heights"]]],
+  ["Thornfield|Rochester|Lowood", [["I am no bird; and no net ensnares me", "Charlotte Brontë, Jane Eyre"]]],
+  ["Bleak House", [["Fog everywhere", "Charles Dickens, Bleak House"]]],
+  ["Great Expectations|Estella|Miss Havisham", [["Take nothing on its looks; / take everything on evidence", "Charles Dickens, Great Expectations"]]],
+  ["A Tale of Two Cities", [["It was the best of times, it was the worst of times", "Charles Dickens, A Tale of Two Cities"]]],
+  ["Middlemarch", [["The growing good of the world / is partly dependent on unhistoric acts", "George Eliot, Middlemarch"]]],
+  ["Moby-Dick|Ishmael|Ahab|Queequeg|Pequod", [["Call me Ishmael", "Herman Melville, Moby-Dick"], ["It is not down in any map; true places never are", "Herman Melville, Moby-Dick"]]],
+  ["Walden", [["Not till we are lost / do we begin to find ourselves", "Henry David Thoreau, Walden"]]],
+  ["Leaves of Grass|Song of Myself", [["I am large, I contain multitudes", "Walt Whitman, Leaves of Grass"], ["Afoot and light-hearted I take to the open road", "Walt Whitman, Leaves of Grass"]]],
+  ["Jean Valjean|Les Misérables", [["It is nothing to die; / it is dreadful not to live", "Victor Hugo, Les Misérables"]]],
+  ["D’Artagnan", [["All for one, and one for all", "Alexandre Dumas, The Three Musketeers"]]],
+  ["War and Peace", [["There is nothing stronger than those two: / patience and time", "Leo Tolstoy, War and Peace"]]],
+  ["Captain Nemo|Nautilus|Twenty Thousand Leagues", [["The sea is everything", "Jules Verne, Twenty Thousand Leagues Under the Sea"]]],
+  ["Phileas Fogg|Passepartout|Around the World", [["The unforeseen does not exist", "Jules Verne, Around the World in Eighty Days"]]],
+  ["The Rubáiyát", [["The Moving Finger writes; and, having writ, / Moves on", "Omar Khayyám, The Rubáiyát"]]],
+  ["Goblin Market", [["We must not look at goblin men, / We must not buy their fruits", "Christina Rossetti, Goblin Market"]]],
+  ["Wonderland|Alice|The Rabbit Hole", [["Curiouser and curiouser!", "Lewis Carroll, Alice’s Adventures in Wonderland"], ["We’re all mad here", "Lewis Carroll, Alice’s Adventures in Wonderland"], ["Begin at the beginning, / and go on till you come to the end: then stop", "Lewis Carroll, Alice’s Adventures in Wonderland"]]],
+  ["Through the Looking-Glass|Jabberwocky", [["’Twas brillig, and the slithy toves / Did gyre and gimble in the wabe", "Lewis Carroll, Through the Looking-Glass"]]],
+  ["The Red Queen", [["It takes all the running you can do, / to keep in the same place", "Lewis Carroll, Through the Looking-Glass"]]],
+  ["Treasure Island|Long John Silver", [["Fifteen men on the dead man’s chest, / Yo-ho-ho, and a bottle of rum!", "Robert Louis Stevenson, Treasure Island"]]],
+  ["The Old Astronomer", [["I have loved the stars too fondly / to be fearful of the night", "Sarah Williams, The Old Astronomer"]]],
+  ["The Starlight Night", [["Look at the stars! look, look up at the skies!", "Gerard Manley Hopkins, The Starlight Night"]]],
+  ["Invictus", [["I am the master of my fate: / I am the captain of my soul", "W. E. Henley, Invictus"]]],
+  ["Dorian Gray", [["The only way to get rid of a temptation / is to yield to it", "Oscar Wilde, The Picture of Dorian Gray"]]],
+  ["Lady Windermere", [["We are all in the gutter, / but some of us are looking at the stars", "Oscar Wilde, Lady Windermere’s Fan"]]],
+  ["The Time Machine", [["There is no intelligence where there is no change / and no need of change", "H. G. Wells, The Time Machine"]]],
+  ["Dracula", [["Listen to them, the children of the night. / What music they make!", "Bram Stoker, Dracula"]]],
+  ["Heart of Darkness", [["We live, as we dream, alone", "Joseph Conrad, Heart of Darkness"]]],
+  ["The Awakening", [["The voice of the sea speaks to the soul", "Kate Chopin, The Awakening"]]],
+  ["The Jungle Book", [["Now this is the Law of the Jungle, / as old and as true as the sky", "Rudyard Kipling, The Second Jungle Book"]]],
+  ["Sea-Fever", [["And all I ask is a tall ship / and a star to steer her by", "John Masefield, Sea-Fever"]]],
+  ["Baskerville", [["Mr. Holmes, they were the footprints / of a gigantic hound!", "Arthur Conan Doyle, The Hound of the Baskervilles"]]],
+  ["The Highwayman", [["The road was a ribbon of moonlight / over the purple moor", "Alfred Noyes, The Highwayman"]]],
+  ["Peter Pan|Neverland", [["Second to the right, and straight on till morning", "J. M. Barrie, Peter Pan"], ["All children, except one, grow up", "J. M. Barrie, Peter Pan"]]],
+  ["The Secret Garden", [["Where you tend a rose, my lad, / A thistle cannot grow", "Frances Hodgson Burnett, The Secret Garden"]]],
+  ["The Listeners", [["Is there anybody there? said the Traveller, / Knocking on the moonlit door", "Walter de la Mare, The Listeners"]]],
+  ["Dubliners", [["His soul swooned slowly as he heard the snow / falling faintly through the universe", "James Joyce, Dubliners"]]],
+  ["Prufrock", [["Let us go then, you and I, / When the evening is spread out against the sky", "T. S. Eliot, The Love Song of J. Alfred Prufrock"]]],
+  ["The Waste Land", [["I will show you fear in a handful of dust", "T. S. Eliot, The Waste Land"]]],
+  ["The Road Not Taken", [["Two roads diverged in a yellow wood", "Robert Frost, The Road Not Taken"], ["I took the one less traveled by, / And that has made all the difference", "Robert Frost, The Road Not Taken"]]],
+  ["Stopping by Woods", [["The woods are lovely, dark and deep, / But I have promises to keep", "Robert Frost"]]],
+  ["The Second Coming", [["Things fall apart; the centre cannot hold", "W. B. Yeats, The Second Coming"]]],
+  ["Innisfree", [["I will arise and go now, and go to Innisfree", "W. B. Yeats"]]],
+  ["Byzantium", [["That is no country for old men", "W. B. Yeats, Sailing to Byzantium"]]],
+  ["Amazing Grace", [["I once was lost, but now am found, / Was blind, but now I see", "John Newton, Amazing Grace"]]]
+];
+// WORDS: titles that belong to nobody. They get one of LINES, which name no book, so nothing looks mismatched.
+const WORDS = "Stela|Palimpsest|Labyrinthine|Obelisk|Cenotaph|Threnody|Reverie|Penumbra|Umbra|Zenith|Nadir|Solstice|Equinox|Vesper|Halcyon|Ephemera|Aurora|Borealis|Petrichor|Limerence|Lacuna|Chiaroscuro|Sepulchre|Reliquary|Vellum|Marginalia|Codex|Grimoire|Almanac|Astrolabe|Sextant|Orrery|Meridian|Quicksilver|Gossamer|Tenebrae|Evensong|Nocturne|Requiem|Aria|Cadenza|Fugue|Sonata in Black|Quintessence|Alembic|Philosopher’s Stone|Zephyr|Mistral|Sirocco|Maelstrom|Tessellate|Paradox|The Cartographer|The Lamplighter|The Clockmaker|The Astronomer|The Beekeeper|The Ferryman|The Glassblower|The Lighthouse Keeper|The Last Librarian|The Salt Road|The Paper Garden|The Winter Orchard|The Silent Orrery|A Map of Small Hours|The Thirteenth Door".split('|');
+const LINES = [
+  ["I’m nobody! Who are you?", "Emily Dickinson"],
+  ["Hope is the thing with feathers / That perches in the soul", "Emily Dickinson"],
+  ["Because I could not stop for Death, / He kindly stopped for me", "Emily Dickinson"],
+  ["There is no frigate like a book / To take us lands away", "Emily Dickinson"],
+  ["Exultation is the going / Of an inland soul to sea", "Emily Dickinson"],
+  ["Not knowing when the dawn will come / I open every door", "Emily Dickinson"],
+  ["The soul selects her own society, / Then shuts the door", "Emily Dickinson"],
+  ["Tread softly because you tread on my dreams", "W. B. Yeats"],
+  ["All that we see or seem / Is but a dream within a dream", "Edgar Allan Poe"],
+  ["She walks in beauty, like the night / Of cloudless climes and starry skies", "Lord Byron"],
+  ["Much have I travell’d in the realms of gold", "John Keats"],
+  ["Heard melodies are sweet, but those unheard / Are sweeter", "John Keats"],
+  ["Had we but world enough, and time", "Andrew Marvell"],
+  ["No man is an island, entire of itself", "John Donne"],
+  ["Gather ye rosebuds while ye may, / Old Time is still a-flying", "Robert Herrick"],
+  ["Does the road wind up-hill all the way? / Yes, to the very end", "Christina Rossetti"],
+  ["The way up and the way down is one and the same", "Heraclitus"],
+  ["I wandered lonely as a cloud", "William Wordsworth"],
+  ["If you can keep your head when all about you / Are losing theirs and blaming it on you", "Rudyard Kipling"],
+  ["To travel hopefully is a better thing than to arrive", "Robert Louis Stevenson"],
+  ["Ships that pass in the night, / and speak each other in passing", "Henry Wadsworth Longfellow"],
+  ["My candle burns at both ends; / It will not last the night", "Edna St. Vincent Millay"],
+  ["Among twenty snowy mountains, / The only moving thing / Was the eye of the blackbird", "Wallace Stevens"],
+  ["My soul has grown deep like the rivers", "Langston Hughes"],
+  ["I know why the caged bird sings", "Paul Laurence Dunbar"],
+  ["Swing low, sweet chariot, / Coming for to carry me home", "Traditional spiritual"],
+  ["Row, row, row your boat, / Gently down the stream", "Traditional song"],
+  ["Twinkle, twinkle, little star, / How I wonder what you are", "Jane Taylor"],
+  ["Will the circle be unbroken / By and by, by and by?", "Ada R. Habershon"],
+  ["Keep right on to the end of the road", "Harry Lauder"]
+];
+const THEMES = [ // titles that suit some mazes: when it fits (n is how many squares), and the titles
+  [(m, n) => m.devils.length / n > .16, "Inferno|Pandemonium|Paradise Lost|Mephistopheles|Beelzebub|Dante|Malebolge|Doctor Faustus|The City of Dis|Cerberus|Tartarus|Avernus|Walpurgisnacht|Goblin Market".split('|')],
+  [(m, n) => n < 26, "Lilliput|Peaseblossom|Mustardseed|Auguries of Innocence|Haiku|The Thimble|Prologue|A Short Story|Vignette".split('|')],
+  [(m, n) => n > 400, "Leviathan|Brobdingnag|Behemoth|Gargantua|Pantagruel|Colossus|Labyrinth|The Minotaur|Les Misérables|Twenty Thousand Leagues|Around the World|Magnum Opus|Kraken|Babel|War and Peace".split('|')],
+  [(m, n) => m.edges.some(e => e[4]), "Through the Looking-Glass|The Red Queen|Ouroboros|Möbius|Echo|Narcissus|Jörmungandr|Eternal Return|The Mirror Room|Round Table|Samsara".split('|')],
+  [(m, n) => m.tele.length, "Wonderland|The Rabbit Hole|Alice|Bifrost|Hermes|Vanishing Act|Neverland".split('|')],
+  [(m, n) => !m.stars.length, "Starless|The Dark Forest|Nyx|Erebus|Moonless|Midnight|The Unlit Lamp|Eclipse|Heart of Darkness".split('|')],
+  [(m, n) => m.stars.length > 8, "Andromeda|Cassiopeia|Orion|Constellations|Astrophel and Stella|Pleiades|Polaris|The Old Astronomer|The Starlight Night|Bright Star|Sea-Fever".split('|')],
+];
+const bookOf = title => BOOKS.find(([titles]) => titles.split('|').includes(title));
+function titleOf(maze) { // [title, line, who wrote it]
+  const n = maze.cells.length, name = maze.code || [maze.start, maze.exit, n, maze.edges.length, ...maze.stars].join();
+  const pick = seeded([...name].reduce((sum, l) => Math.imul(sum, 31) + l.charCodeAt(0) | 0, 7)), one = list => list[pick() * list.length | 0];
+  const fits = THEMES.filter(([when]) => when(maze, n));
+  const title = one(fits.length && pick() < .4 ? one(fits)[1] : [...WORDS, ...BOOKS.flatMap(([titles]) => titles.split('|'))]);
+  return [title, ...one(bookOf(title)?.[1] || LINES)];
+}
 // ---------- printing ----------
 // A page with a white background and black walls. It is built fresh each time, so it is always the maze on screen.
 function drawSheet() {
   if (covered()) { $('sheet').innerHTML = '<p>Tap START first.</p>'; return; }
   const {maze} = g, {cols, rows} = maze, pad = maze.edges.some(e => e[4]) ? 84 : 12, W = cols * 200 + 2 * pad, H = rows * 200 + 2 * pad;
   // Fit the page, but don't blow small mazes up: squares are at most 2.4 cm. mm is the size of one drawing unit.
-  const wide = cols > rows * 1.25, mm = Math.min(24 / 200, (wide ? 250 : 184) / W, (wide ? 129 : 195) / H), f = Math.max(0, Math.min(1.2, (.06 - mm) * 24));
+  const wide = cols > rows * 1.25, mm = Math.min(24 / 200, (wide ? 250 : 184) / W, (wide ? 112 : 178) / H), f = Math.max(0, Math.min(1.2, (.06 - mm) * 24));
   const {walls, things} = mazeArt(maze, f, Math.min(12, .38 / mm));
+  const [title, text, who] = titleOf(maze);
   const rules = ['Cross a wall only the way its arrow points, and never visit a square twice.'];
   if (maze.devils.length) rules.push(`You have ${HEARTS} hearts. Each devil takes one${maze.hearts?.length ? `, and each heart gives one back, up to ${HEARTS}` : ''}.`);
   if (maze.tele.length) rules.push('Teleporters with the same shape and shade are linked.');
@@ -1324,9 +1513,9 @@ function drawSheet() {
   const bar = `<div class="bar" style="width:${Math.max(110, W * mm)}mm"><span>${maze.devils.length ? icon([HEART, '#d91e18']).repeat(HEARTS) : ''}</span>`
     + `<span>${many > 15 ? starIcon + `<b></b>/ ${many}` : starIcon.repeat(many)}</span></div>`;
   $('page').textContent = `@page{size:${wide ? 'landscape' : 'portrait'};margin:10mm}`;
-  $('sheet').innerHTML = `<h2>One-way maze</h2>${maze.devils.length || many ? bar : ''}<svg class="maze" viewBox="${-pad} ${-pad} ${W} ${H}" style="width:${W * mm}mm;height:${H * mm}mm;--t:${1 + .12 * f}">${walls}${things}</svg>`
+  $('sheet').innerHTML = `<h2>${title}</h2><p class="verse">${text.split(' / ').join('<br>')}<small>${who}</small></p>${maze.devils.length || many ? bar : ''}<svg class="maze" viewBox="${-pad} ${-pad} ${W} ${H}" style="width:${W * mm}mm;height:${H * mm}mm;--t:${1 + .12 * f}">${walls}${things}</svg>`
     + `<p class="motto">${many ? 'May the stars guide your path' : 'Find the only way out'}</p>`
-    + `<p>${rules.join(' ')}</p><p class="code">${[g.streak === BONUS ? `Bonus level, ${maze.cells.length.toLocaleString('en')} squares` : g.streak === SHARED ? '' : 'Level ' + $('level').textContent, maze.code ? 'Code ' + maze.code : '', location.host + location.pathname.replace(/\/(index\.html)?$/, '')].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`;
+    + `<p>${rules.join(' ')}</p><p class="code">${[g.streak === BONUS ? `Bonus level, ${maze.cells.length.toLocaleString('en')} squares` : g.streak === SHARED ? '' : 'Level ' + $('level').textContent, maze.code ? 'Code ' + maze.code : '', 'One-way maze', location.host + location.pathname.replace(/\/(index\.html)?$/, '')].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`;
 }
 addEventListener('beforeprint', drawSheet); // also covers printing from the browser's own menu
 $('print').addEventListener('click', () => {
