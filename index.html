@@ -41,7 +41,7 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 #board #draft{stroke:var(--dot);stroke-width:calc(26*var(--k,1));opacity:.65}
 #board.drafting{cursor:crosshair}
 #dot{transform:translate(100px,100px);transition:transform .15s ease-out}
-#dot circle{fill:var(--dot)}
+#dot circle{fill:var(--dot);stroke:#000;stroke-width:5}
 #dot #ring{fill:none;stroke:var(--ink);stroke-width:10;opacity:0}#dot.pop #ring{animation:pop .5s ease-out}
 @keyframes pop{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
 #dot path{stroke:#000;stroke-width:4}
@@ -62,6 +62,7 @@ header b{color:var(--ink);font-weight:400;font-size:24px}
 #hud svg{width:25px;height:25px;overflow:visible;fill:none;stroke:var(--dead);stroke-width:2;stroke-linejoin:round;opacity:.55}
 #hud b{font-weight:400;font-size:22px;line-height:25px}
 #hud svg.on{opacity:1}#hearts .on{fill:var(--dead)}#stars .on{stroke:var(--dot)}
+.maze rect.end{fill:var(--dot)}.maze text.end{fill:#000}
 .maze .star{stroke:var(--dead);stroke-width:7}.maze .star.got{stroke:var(--dot)}
 .maze .devil{fill:var(--dead);stroke:var(--dead);stroke-width:9}.maze .devil.hit,.maze .heart.hit{opacity:.35}
 .maze .heart{fill:var(--dead);stroke:none}
@@ -869,7 +870,7 @@ function canReach(m, from, to) {
 function makeMaze(side, opts, seed) {
   random = seed === undefined ? Math.random : seeded(seed);
   if (opts.size) opts = {...opts, boards:1};
-  if (opts.boards > 1 && opts.wrap === 9) side = Math.max(4, side); // nothing smaller works, so don't waste time on it
+  if (opts.boards > 1) side = Math.max(4, side); // hardly anything smaller works, so don't waste time on it
   const huge = side * side > HUGE;
   for (let tries = 0;; tries++) {
     if (tries && tries % 12 === 0) { // too cramped for these settings
@@ -908,13 +909,17 @@ const MOST = 10000, LEAST = 4; // most squares in a bonus maze, and the shortest
 let save = blank();
 // Names the settings a maze was made with. Hearts only matter when there are devils, so mazes without devils keep their old name.
 const settings = () => JSON.stringify({...opts, hearts:undefined, timer:undefined}) + (opts.enemies && opts.hearts ? ' hearts ' + opts.hearts : '');
-const keepOpts = () => { try { localStorage.setItem('maze-settings', JSON.stringify(opts)); } catch {} };
+// The timer has its own place, because copies of the page from before it crash on a setting they don't know.
+// Browsers do sometimes show an old copy, so a new setting should never be added to maze-settings.
+const keepOpts = () => { try { localStorage.setItem('maze-settings', JSON.stringify({...opts, timer:undefined})); localStorage.setItem('maze-timer', opts.timer ? '1' : '0'); } catch {} };
 try {
   const get = k => localStorage.getItem('maze-' + k), old = JSON.parse(get('save'));
   if (old) save = {...save, ...old};
   else save.best = save.at = +get('best') || 0; // from before levels were saved
   if (get('settings')) {
-    Object.assign(opts, JSON.parse(get('settings')));
+    const kept = JSON.parse(get('settings'));
+    for (const k in opts) if (k in kept) opts[k] = kept[k]; // and skip any that this copy doesn't know
+    if (get('timer')) opts.timer = get('timer') === '1';
     if (typeof opts.wrap === 'boolean') { // wrap used to be a switch
       const key = settings();
       opts.wrap = opts.wrap ? 7 : 0;
@@ -930,8 +935,24 @@ try {
     for (const m of save.mazes) if (m?.key === key) m.key = settings(); // same settings, so keep those mazes
   }
 } catch {}
+// Only sensible values, whatever was saved.
+for (const k in opts) opts[k] = typeof opts[k] === 'boolean' || k === 'rect' || k === 'timer' ? !!opts[k] : Math.max(k === 'boards' ? 1 : 0, Math.min(k === 'boards' ? 6 : 9, Math.round(opts[k]) || 0));
+if (opts.boards > 1 && !opts.tele) opts.tele = 5;
 keepOpts();
-const store = () => { try { localStorage.setItem('maze-save', JSON.stringify(save)); } catch {} };
+// Another tab may have got further since this one was opened, so never save over its progress. save.wiped is when
+// progress was last erased, so that a tab from before that doesn't bring it back.
+const store = () => {
+  try {
+    const now = JSON.parse(localStorage.getItem('maze-save')), mine = save.wiped || 0, other = now?.wiped || 0;
+    if (now && other > mine) Object.assign(save, {best:now.best, perfect:now.perfect, wiped:other});
+    else if (now && other === mine) {
+      save.best = Math.max(save.best, now.best || 0);
+      (now.perfect || []).forEach((yes, i) => { if (yes) save.perfect[i] = true; });
+      if (now.bonus?.best > save.bonus.best) save.bonus.best = now.bonus.best;
+    }
+  } catch {}
+  try { localStorage.setItem('maze-save', JSON.stringify(save)); } catch {}
+};
 
 // ---------- codes ----------
 // A code is a number holding every setting that matters plus a seed, so it says exactly how to make a maze and
@@ -1145,8 +1166,11 @@ function mazeArt(maze, f, paper) {
   for (const c of cells) for (const d in DIRS)
     if (!next(c, d)) outer += wall(c, d); else if (d === 'R' || d === 'D') add(inner, c, wall(c, d));
   let h = Object.values(inner).map(d => `<path d="${d}" style="stroke-width:${paper ? paper * .45 : 5 - 1.2 * Math.min(1, f) + .5 * f}" opacity="${paper ? .4 : 1 - .5 * Math.min(1, f)}"/>`).join('') + `<path d="${outer}"${paper ? ` style="stroke-width:${paper}"` : ''}/>`;
+  // ENTR and EXIT stand on yellow. Arrows on their walls get a dark edge so they still show up.
+  const ends = [maze.start, maze.exit], lit = (a, b) => ends.includes(a) || ends.includes(b);
+  h = ends.map(c => { const [x, y] = spot(c); return `<rect class="end" x="${x - 100}" y="${y - 100}" width="200" height="200"/>`; }).join('') + h;
   const thin = paper || 5 * (1 + .8 * f), big = 1 + .5 * f;
-  const arrow = (c, d, turn, color) => `<path transform="translate(${side(c, d).join(' ')}) rotate(${turn}) scale(${big})" style="stroke-width:${thin / big}${color ? ';stroke:' + color : ''}" d="M-15 -21 17 0 -15 21"/>`;
+  const arrow = (c, d, turn, color) => `<path transform="translate(${side(c, d).join(' ')}) rotate(${turn}) scale(${big})" style="stroke-width:${(thin + (color === '#000' ? 9 + 3 * f : 0)) / big}${color ? ';stroke:' + color : ''}" d="M-15 -21 17 0 -15 21"/>`;
   let door = 0; // on paper every joined pair of walls has its own number, so nobody needs to see the color
   for (const [a, b, da, db, glue] of maze.edges) {
     if (!glue) {
@@ -1156,12 +1180,14 @@ function mazeArt(maze, f, paper) {
         x += wobble(2, 12); y += wobble(3, 12); dx = Math.cos(turn); dy = Math.sin(turn);
       }
       const at = (u, v) => (x + big * (u * dx - v * dy)).toFixed(1) + ' ' + (y + big * (u * dy + v * dx)).toFixed(1);
-      add(plain, a, `M${at(-15, -21)}L${at(17, 0)}L${at(-15, 21)}`);
+      const d = `M${at(-15, -21)}L${at(17, 0)}L${at(-15, 21)}`;
+      if (lit(a, b) && !paper) h += `<path d="${d}" style="stroke:#000;stroke-width:${thin + 9 + 3 * f}"/>`;
+      add(plain, a, d);
       continue;
     }
     const color = tint(COLORS[glue.color]), number = paper ? ++door : glue.n;
     for (const [c, d] of [[a, da], [b, db]]) {
-      h += `<path d="${wall(c, d)}" style="stroke:${color};stroke-width:${thin * 2}"/>` + arrow(c, d, TURN[da], color);
+      h += `<path d="${wall(c, d)}" style="stroke:${color};stroke-width:${thin * 2}"/>` + (ends.includes(c) && !paper ? arrow(c, d, TURN[da], '#000') : '') + arrow(c, d, TURN[da], color);
       if (number) {
         const [x, y] = side(c, d, 144), [dx, dy] = {L:[0, 64], U:[-64, 0], R:[0, -64], D:[64, 0]}[d]; // never the same corner
         h += `<text class="num" x="${x + dx}" y="${y + dy + 18}" style="fill:${paper ? '#000' : color}${number > 99 ? ';font-size:42px' : ''}">${number}</text>`;
@@ -1172,7 +1198,7 @@ function mazeArt(maze, f, paper) {
   for (const [c, t] of [[maze.start,'ENTR'],[maze.exit,'EXIT']]) {
     const [x, y] = spot(c);
     // two letters above, two below, one in each corner of the square
-    h += [...t].map((l, i) => `<text x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
+    h += [...t].map((l, i) => `<text class="end" x="${x + (i % 2 ? 48 : -48)}" y="${y + (i < 2 ? -24 : 64)}">${l}</text>`).join('');
   }
   const at = c => `translate(${spot(c).join(' ')})`, line = paper ? paper * 1.1 : 6 + 3 * f, w = `style="stroke-width:${line}"`;
   const things = maze.stars.map(c => paper ? `<path transform="${at(c)}" ${w} d="${ring(46)}"/><path class="star" transform="${at(c)}" ${w} d="${pentagram(46)}"/>`
@@ -1283,6 +1309,7 @@ $('clear').addEventListener('click', () => {
 // ---------- printing ----------
 // A page with a white background and black walls. It is built fresh each time, so it is always the maze on screen.
 function drawSheet() {
+  if (covered()) { $('sheet').innerHTML = '<p>Tap START first.</p>'; return; }
   const {maze} = g, {cols, rows} = maze, pad = maze.edges.some(e => e[4]) ? 84 : 12, W = cols * 200 + 2 * pad, H = rows * 200 + 2 * pad;
   // Fit the page, but don't blow small mazes up: squares are at most 2.4 cm. mm is the size of one drawing unit.
   const wide = cols > rows * 1.25, mm = Math.min(24 / 200, (wide ? 250 : 184) / W, (wide ? 129 : 195) / H), f = Math.max(0, Math.min(1.2, (.06 - mm) * 24));
@@ -1450,8 +1477,9 @@ function setClock() { // for whatever maze is on now
   tick();
 }
 $('uncover').addEventListener('click', () => { clock.since = Date.now(); cover(false); tick(); });
-addEventListener('pagehide', () => { bank(); store(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { bank(); store(); } });
+const leave = () => { if (clock.since && !clock.done) { bank(); store(); } };
+addEventListener('pagehide', leave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
 // Go to a level. A new bonus maze can take a while, so it is made in the background (in a worker, which runs
 // a copy of the maze code above), with a message and a way to stop.
 const script = document.currentScript.textContent;
@@ -1688,7 +1716,7 @@ $('close').addEventListener('click', () => picker.close());
 $('wipe').addEventListener('click', () => { askWipe(true); $('no').focus(); });
 $('no').addEventListener('click', () => askWipe(false));
 $('yes').addEventListener('click', () => {
-  save = blank();
+  save = {...blank(), wiped:Date.now()};
   try { localStorage.removeItem('maze-best'); } catch {}
   picker.close();
   begin(openLevel(0), 0);
